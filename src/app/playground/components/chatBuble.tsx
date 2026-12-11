@@ -1,19 +1,23 @@
 'use client'
 
 import React from 'react'
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { motion } from 'framer-motion'
-import remarkBreaks from 'remark-breaks';
+import remarkBreaks from 'remark-breaks'
 
 interface ChatBubleProps {
-  chat: string;
-  isLoading: boolean;
-  isUser?: boolean; // Add isUser prop
+  chat: string
+  isLoading: boolean
+  isUser?: boolean // Add isUser prop
 }
 
-const ChatBuble: React.FC<ChatBubleProps> = ({ chat, isLoading, isUser = false }) => {
-  const isBot = !isUser; // Determine if it's a bot message
+const ChatBuble: React.FC<ChatBubleProps> = ({
+  chat,
+  isLoading,
+  isUser = false,
+}) => {
+  const isBot = !isUser // Determine if it's a bot message
 
   const chatBubbleVariants = {
     init: {
@@ -22,10 +26,11 @@ const ChatBuble: React.FC<ChatBubleProps> = ({ chat, isLoading, isUser = false }
     steady: {
       opacity: 1,
     },
-    steadyBot: { // Renamed from steadyGemini
+    steadyBot: {
+      // Renamed from steadyGemini
       opacity: 1,
       transition: {
-        delay: .3,
+        delay: 0.3,
       },
     },
   }
@@ -34,18 +39,17 @@ const ChatBuble: React.FC<ChatBubleProps> = ({ chat, isLoading, isUser = false }
       variants={chatBubbleVariants}
       initial='init'
       animate={isBot ? 'steadyBot' : 'steady'} // Use isBot
-      className={`m-3 flex w-full items-start gap-3 font-mono ${isUser ? 'justify-end' : 'justify-start'}`} // Adjust justify based on isUser
+      className={`flex w-full items-start ${isUser ? 'justify-end' : 'justify-start'}`} // Adjust justify based on isUser
     >
-      {isBot && ( // Show AI avatar for bot messages
-        <div className='flex h-[36px] w-[36px] items-center justify-center rounded-full bg-gradient-to-br from-sky-300 to-sky-200 p-4'>
-          <p className='font-bold text-white'>AI</p>
-        </div>
-      )}
       <div
-        className={`p-3 ${isBot ? 'rounded-r-lg bg-white' : 'rounded-l-lg bg-gradient-to-b from-sky-100 to-sky-50 text-gray-700 '}`} // Adjust styling based on isBot
+        className={
+          isBot
+            ? 'max-w-[85%] rounded-2xl border-2 border-gray-200 border-b-4 border-b-gray-300 bg-gray-100 px-4 py-3 text-xs leading-relaxed text-gray-800 md:text-sm'
+            : 'max-w-[82%] rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 bg-sky-500 px-4 py-3 text-xs font-semibold text-white md:text-sm'
+        } // Adjust styling based on isBot
       >
         {isLoading ? (
-          <p className=' text-sm text-gray-400'>
+          <p className='text-sm font-bold opacity-70'>
             please wait
             {'..........'.split('').map((char, index) => (
               <motion.span
@@ -59,13 +63,21 @@ const ChatBuble: React.FC<ChatBubleProps> = ({ chat, isLoading, isUser = false }
             ))}
           </p>
         ) : (
-          <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}
-            components={{ 
-              p: ({ ...props }) => <p className="text-sm text-gray-700 leading-relaxed pb-5" {...props} />,
-              a: ({ ...props }) => <a className="text-sm text-blue-400 leading-relaxed" {...props} />,
-              li: ({ ...props }) => <li className="text-sm text-gray-700 leading-relaxed" {...props} />,
-              ul: ({ ...props }) => <ul className="text-sm text-gray-700 leading-relaxed pb-5" {...props} />,
-            }}>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm, remarkBreaks]}
+            components={{
+              p: ({ ...props }) => (
+                <p className='pb-2 text-sm leading-relaxed last:pb-0' {...props} />
+              ),
+              a: ({ ...props }) => (
+                <a className='font-bold underline' {...props} />
+              ),
+              li: ({ ...props }) => <li className='text-sm leading-relaxed' {...props} />,
+              ul: ({ ...props }) => (
+                <ul className='pb-2 text-sm leading-relaxed last:pb-0' {...props} />
+              ),
+            }}
+          >
             {chat}
           </ReactMarkdown>
         )}

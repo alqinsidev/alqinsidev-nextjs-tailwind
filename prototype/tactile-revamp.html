@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>alqinsidev.net — Tactile Revamp Prototype</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f8fafc;
+      color: #374151;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tactile-press {
+      transition: transform 90ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 150ms ease,
+        border-color 150ms ease;
+    }
+    .tactile-press:hover {
+      transform: translateY(-1px);
+    }
+    .tactile-press:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px !important;
+      margin-bottom: 2px;
+    }
+
+    .tactile-card {
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 160ms ease;
+    }
+    .tactile-card:hover {
+      transform: translateY(-3px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tactile-press,
+      .tactile-card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="fixed top-0 left-0 right-0 z-50 h-20 bg-white/95 backdrop-blur-sm border-b-4 border-sky-200">
+    <div class="max-w-6xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 overflow-hidden font-extrabold text-base md:text-lg tracking-tight tactile-press">
+        <span class="bg-sky-500 text-white px-2.5 py-1 md:px-3">alqinsi</span>
+        <span class="bg-yellow-300 text-gray-800 px-2 md:px-2.5 py-1">dev</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2" aria-label="Main">
+        <a href="#top" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-700 border-2 border-sky-300 border-b-4 border-b-sky-400">Home</a>
+        <a href="#about" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider text-gray-600 border-2 border-transparent hover:text-sky-600 hover:bg-sky-50">About</a>
+        <a href="#projects" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider text-gray-600 border-2 border-transparent hover:text-sky-600 hover:bg-sky-50">Projects</a>
+        <a href="#playground" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider text-gray-600 border-2 border-transparent hover:text-sky-600 hover:bg-sky-50">Playground</a>
+      </nav>
+
+      <button
+        id="menu-open"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menu-drawer"
+        class="md:hidden p-3 rounded-2xl bg-sky-100 text-sky-700 border-2 border-sky-200 border-b-4 border-b-sky-300 tactile-press"
+      >
+        <i class="fa-solid fa-bars w-4 h-4 flex items-center justify-center"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div
+    id="menu-drawer"
+    class="fixed inset-0 z-[60] bg-sky-300 flex flex-col p-5 md:hidden transition-transform duration-300 translate-x-full"
+    aria-hidden="true"
+  >
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 overflow-hidden font-extrabold text-lg">
+        <span class="bg-sky-500 text-white px-3 py-1">alqinsi</span>
+        <span class="bg-yellow-300 text-gray-800 px-2.5 py-1">dev</span>
+      </div>
+      <button
+        id="menu-close"
+        aria-label="Close menu"
+        class="p-3 rounded-2xl bg-white text-sky-700 border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press"
+      >
+        <i class="fa-solid fa-xmark w-5 h-5 flex items-center justify-center"></i>
+      </button>
+    </div>
+
+    <nav class="grid grid-cols-1 gap-2.5 my-auto max-w-xs mx-auto w-full" aria-label="Mobile">
+      <a href="#top" data-drawer-link class="w-full py-3.5 rounded-2xl bg-white text-sky-700 text-center font-extrabold text-sm uppercase tracking-wider border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press">Home</a>
+      <a href="#about" data-drawer-link class="w-full py-3.5 rounded-2xl bg-white text-sky-700 text-center font-extrabold text-sm uppercase tracking-wider border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press">About</a>
+      <a href="#projects" data-drawer-link class="w-full py-3.5 rounded-2xl bg-white text-sky-700 text-center font-extrabold text-sm uppercase tracking-wider border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press">Projects</a>
+      <a href="#playground" data-drawer-link class="w-full py-3.5 rounded-2xl bg-white text-sky-700 text-center font-extrabold text-sm uppercase tracking-wider border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press">Playground</a>
+    </nav>
+
+    <div class="text-center font-mono text-[11px] font-bold uppercase tracking-widest text-sky-900">alqinsidev.net</div>
+  </div>
+
+  <main id="top" class="pt-20">
+
+    <!-- ============ 01 HERO ============ -->
+    <section class="bg-sky-50 border-b-4 border-sky-200">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20 flex flex-col lg:flex-row items-center justify-between gap-10">
+        <div class="max-w-xl text-center lg:text-left">
+          <span class="inline-block px-3 py-1 rounded-xl bg-sky-100 text-sky-700 border-2 border-sky-300 text-[11px] font-extrabold uppercase tracking-wider">
+            Software Engineer &amp; AI Builder
+          </span>
+          <h1 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight text-gray-800 leading-tight">
+            Halo, Saya Padlan !
+          </h1>
+          <p class="mt-4 text-base md:text-lg font-normal text-gray-600 leading-relaxed">
+            Crafting Code &amp; Solving Problems – Welcome to My Tech Journey!
+          </p>
+          <div class="mt-7 flex flex-wrap justify-center lg:justify-start gap-3">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press">
+              <i class="fa-solid fa-layer-group"></i> View Projects
+            </a>
+            <a href="#playground" class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-white hover:bg-sky-50 text-sky-600 text-sm font-extrabold uppercase tracking-wider border-2 border-sky-200 border-b-4 border-b-sky-300 tactile-press">
+              <i class="fa-solid fa-robot"></i> Ask MAVIS
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full max-w-xs lg:max-w-sm rounded-3xl bg-white border-2 border-sky-200 border-b-4 border-b-sky-300 p-4 text-center">
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/alqinsidev-project.appspot.com/o/static-assets%2Fjumbotron.webp?alt=media&token=0df711b5-a59e-47d0-9a25-962693c32850"
+            width="420" height="420" fetchpriority="high" decoding="async"
+            alt="Padlan Alqinsi"
+            class="w-full aspect-square object-contain rounded-2xl bg-sky-50"
+          />
+          <div class="mt-3 text-xs font-extrabold text-gray-800">alqinsidev.net</div>
+          <div class="font-mono text-[10px] text-sky-600 font-bold mt-0.5">STATUS: SHIPPING</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 ABOUT / SKILLS ============ -->
+    <section id="about" class="bg-yellow-50 border-b-4 border-yellow-200">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16">
+        <div class="flex flex-col lg:flex-row gap-10">
+          <div class="lg:w-1/2">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-800">PADLAN ALQINSI</h2>
+            <p class="mt-2 text-sm font-bold uppercase tracking-wider text-yellow-700">Software Engineer, IT Enthusiast</p>
+            <div class="mt-5 space-y-3 text-sm text-gray-600 leading-relaxed">
+              <p>I graduated as an Electrical Engineer and transitioned into software development, where I now focus on building scalable and efficient systems.</p>
+              <p>Throughout my career, I have worked with various programming languages, each tailored to different aspects of software development. I use C, C++, and C# for systems programming and performance-critical applications. For data processing, automation, and machine learning, I leverage Python to extract insights and optimize workflows.</p>
+              <p>On the web and backend side, I have experience with PHP and JavaScript for dynamic applications, while Go has become my go-to language for building high-performance, scalable services.</p>
+              <p>Currently, I am exploring AI and automation, focusing on how these technologies can optimize development workflows and enhance system efficiency.</p>
+            </div>
+          </div>
+
+          <div class="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
+            <div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center"><i class="fa-solid fa-server"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-gray-800">Golang Services</div>
+                  <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Core Stack</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL 5</span>
+            </div>
+
+            <div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center"><i class="fa-solid fa-code"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-gray-800">TypeScript &amp; Next.js</div>
+                  <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Web</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL 4</span>
+            </div>
+
+            <div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center"><i class="fa-brands fa-python"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-gray-800">Python &amp; Automation</div>
+                  <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Data / AI</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL 5</span>
+            </div>
+
+            <div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center"><i class="fa-solid fa-microchip"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-gray-800">C / C++ / C#</div>
+                  <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Systems</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL 4</span>
+            </div>
+
+            <div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center"><i class="fa-solid fa-brain"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-gray-800">LLM &amp; RAG Pipelines</div>
+                  <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">AI</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL 4</span>
+            </div>
+
+            <div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center"><i class="fa-solid fa-cubes"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-gray-800">Docker &amp; Kubernetes</div>
+                  <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Infra</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PROJECTS ============ -->
+    <section id="projects" class="bg-white border-b-4 border-gray-200">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-800">MY PORTFOLIO</h2>
+        <p class="mt-3 max-w-2xl text-sm md:text-base text-gray-600 leading-relaxed">
+          Welcome to my portfolio section. As a software engineer, let me introduce you to some valuable works of mine. Keep visiting this page — I'm constantly expanding it with new projects.
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- Project 1 -->
+          <article class="flex flex-col justify-between rounded-3xl bg-white p-6 border-2 border-gray-200 border-b-4 border-b-gray-300 hover:border-sky-400 hover:border-b-sky-500 tactile-card">
+            <div>
+              <span class="inline-block mb-3 px-3 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-xs font-extrabold uppercase tracking-wider">Featured LLM</span>
+              <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-2">MAVIS AI Playground</h3>
+              <p class="text-sm font-normal text-gray-600 leading-relaxed mb-5">Context-aware conversational assistant powered by streaming tool calls, vector retrieval, and tactile UI feedback.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Next.js</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">TypeScript</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Gemini</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Tailwind 3</span>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t-2 border-gray-100">
+                <a href="#playground" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/alqinsidev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white hover:bg-gray-50 text-gray-700 text-xs font-extrabold uppercase tracking-wider border-2 border-gray-200 border-b-4 border-b-gray-300 tactile-press">
+                  <i class="fa-brands fa-github text-sm"></i> Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="flex flex-col justify-between rounded-3xl bg-white p-6 border-2 border-gray-200 border-b-4 border-b-gray-300 hover:border-sky-400 hover:border-b-sky-500 tactile-card">
+            <div>
+              <span class="inline-block mb-3 px-3 py-1 rounded-xl bg-sky-100 border-b-2 border-sky-300 text-sky-700 text-xs font-extrabold uppercase tracking-wider">Backend</span>
+              <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-2">Go Event Mesh</h3>
+              <p class="text-sm font-normal text-gray-600 leading-relaxed mb-5">Event-driven mesh connecting Go services over gRPC and NATS, with idempotent consumers and backpressure handling.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Go</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">gRPC</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">NATS</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Docker</span>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t-2 border-gray-100">
+                <a href="https://github.com/alqinsidev" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/alqinsidev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white hover:bg-gray-50 text-gray-700 text-xs font-extrabold uppercase tracking-wider border-2 border-gray-200 border-b-4 border-b-gray-300 tactile-press">
+                  <i class="fa-brands fa-github text-sm"></i> Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="flex flex-col justify-between rounded-3xl bg-white p-6 border-2 border-gray-200 border-b-4 border-b-gray-300 hover:border-sky-400 hover:border-b-sky-500 tactile-card">
+            <div>
+              <span class="inline-block mb-3 px-3 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-xs font-extrabold uppercase tracking-wider">Systems</span>
+              <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-2">Distributed Go Event Processor</h3>
+              <p class="text-sm font-normal text-gray-600 leading-relaxed mb-5">Horizontally scaled job processor with worker pools, PostgreSQL persistence, and Redis-backed rate limiting.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Go</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">PostgreSQL</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Redis</span>
+                <span class="px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold">Kubernetes</span>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t-2 border-gray-100">
+                <a href="https://github.com/alqinsidev" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/alqinsidev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white hover:bg-gray-50 text-gray-700 text-xs font-extrabold uppercase tracking-wider border-2 border-gray-200 border-b-4 border-b-gray-300 tactile-press">
+                  <i class="fa-brands fa-github text-sm"></i> Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 MAVIS PLAYGROUND ============ -->
+    <section id="playground" class="bg-sky-100 border-b-4 border-sky-300">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-800 text-center">MAVIS Playground</h2>
+        <p class="mt-3 max-w-xl mx-auto text-center text-sm md:text-base text-gray-600 leading-relaxed">
+          My personal bot. Ask about the stack, the projects, or how to get in touch.
+        </p>
+
+        <div class="mt-8 max-w-xl mx-auto w-full rounded-3xl bg-white border-2 border-sky-300 border-b-4 border-b-sky-400 overflow-hidden shadow-sm">
+          <div class="bg-sky-50 border-b-2 border-sky-200 px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-sky-500 border-b-4 border-sky-700 text-white flex items-center justify-center">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-gray-800">MAVIS v2</div>
+                <div class="flex items-center gap-1.5 text-[11px] font-bold text-sky-700">
+                  <span class="w-2 h-2 rounded-full bg-sky-500"></span> Online
+                </div>
+              </div>
+            </div>
+            <button
+              id="mavis-clear"
+              class="px-3 py-1.5 rounded-xl bg-white text-gray-600 border-2 border-gray-200 border-b-4 text-[11px] font-extrabold uppercase tactile-press"
+            >Clear</button>
+          </div>
+
+          <div id="mavis-feed" class="p-5 space-y-3.5 h-72 overflow-y-auto bg-white" aria-live="polite">
+            <div class="flex justify-start">
+              <div class="max-w-[85%] px-4 py-3 rounded-2xl bg-gray-100 text-gray-800 border-2 border-gray-200 border-b-4 text-xs md:text-sm leading-relaxed">Hi! I am MAVIS, alqinsi's portfolio assistant. Ask me about his Go microservices, Next.js architecture, or AI projects!</div>
+            </div>
+          </div>
+
+          <div class="px-5 py-2.5 bg-sky-50/70 border-t-2 border-sky-100 flex flex-wrap gap-2">
+            <button data-preset="What is your primary tech stack?" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 border-b-4 border-b-sky-300 text-[11px] font-extrabold tactile-press">What is your primary tech stack?</button>
+            <button data-preset="Tell me about MAVIS AI" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 border-b-4 border-b-sky-300 text-[11px] font-extrabold tactile-press">Tell me about MAVIS AI</button>
+            <button data-preset="How do I contact alqinsi?" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 border-b-4 border-b-sky-300 text-[11px] font-extrabold tactile-press">How do I contact alqinsi?</button>
+          </div>
+
+          <form id="mavis-form" class="p-3.5 bg-white border-t-2 border-gray-100 flex items-center gap-2">
+            <label for="mavis-input" class="sr-only">Ask MAVIS</label>
+            <input
+              id="mavis-input"
+              type="text"
+              placeholder="Ask MAVIS something..."
+              autocomplete="off"
+              class="flex-1 px-4 py-2.5 rounded-2xl bg-gray-50 border-2 border-gray-200 focus:border-sky-400 focus:bg-white focus:outline-none text-xs font-bold text-gray-700"
+            />
+            <button type="submit" aria-label="Send message" class="px-5 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white border-2 border-sky-600 border-b-4 border-b-sky-700 text-xs font-extrabold uppercase tracking-wider tactile-press">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-gray-800 border-t-4 border-gray-950 text-gray-200">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 py-12 flex flex-col items-center gap-5">
+      <div class="flex items-center rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 overflow-hidden font-extrabold text-lg tracking-tight">
+        <span class="bg-sky-500 text-white px-3 py-1">alqinsi</span>
+        <span class="bg-yellow-300 text-gray-800 px-2.5 py-1">dev</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://linkedin.com/in/alqinsi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-gray-700 border-2 border-gray-600 border-b-4 border-b-gray-900 flex items-center justify-center hover:text-blue-400 tactile-press">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/alqinsidev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-gray-700 border-2 border-gray-600 border-b-4 border-b-gray-900 flex items-center justify-center hover:text-white tactile-press">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://instagram.com/alqinsi" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-xl bg-gray-700 border-2 border-gray-600 border-b-4 border-b-gray-900 flex items-center justify-center hover:text-pink-400 tactile-press">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://x.com/padlanalqinsi" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-11 h-11 rounded-xl bg-gray-700 border-2 border-gray-600 border-b-4 border-b-gray-900 flex items-center justify-center hover:text-sky-400 tactile-press">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="mailto:padlanalqinsi@gmail.com" aria-label="Email" class="w-11 h-11 rounded-xl bg-gray-700 border-2 border-gray-600 border-b-4 border-b-gray-900 flex items-center justify-center hover:text-red-400 tactile-press">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+
+      <span class="font-mono text-[11px] uppercase tracking-widest text-gray-400">© 2026 alqinsidev.net</span>
+    </div>
+  </footer>
+
+  <!-- ============ RESUME FAB ============ -->
+  <div class="fixed bottom-6 right-4 md:right-6 z-40 flex items-center gap-3 group">
+    <div
+      id="resume-tooltip"
+      class="md:opacity-0 md:translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 transition-all duration-200 px-4 py-2 rounded-2xl bg-gray-800 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-gray-700 border-b-4 border-b-gray-950 whitespace-nowrap hidden md:block"
+    >
+      Check my printed portfolio!
+    </div>
+    <a
+      href="https://drive.google.com/file/d/1uHXgrtIN1T8qM_rhtzLQOjm2Slz_2x4_/view?usp=drive_link"
+      target="_blank" rel="noopener noreferrer"
+      aria-label="Download resume PDF"
+      class="w-14 h-14 rounded-full bg-yellow-400 hover:bg-yellow-300 text-gray-800 border-2 border-yellow-500 border-b-4 border-b-yellow-600 flex items-center justify-center shadow-lg tactile-press"
+    >
+      <i class="fa-solid fa-file-lines text-xl"></i>
+    </a>
+  </div>
+
+  <script>
+    const drawer = document.getElementById('menu-drawer');
+    const openBtn = document.getElementById('menu-open');
+    const closeBtn = document.getElementById('menu-close');
+
+    function setDrawer(open) {
+      drawer.classList.toggle('translate-x-full', !open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) closeBtn.focus();
+      else openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', () => setDrawer(true));
+    closeBtn.addEventListener('click', () => setDrawer(false));
+    drawer.querySelectorAll('[data-drawer-link]').forEach((a) =>
+      a.addEventListener('click', () => setDrawer(false))
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.classList.contains('translate-x-full')) setDrawer(false);
+    });
+
+    // ---- MAVIS ----
+    const feed = document.getElementById('mavis-feed');
+    const input = document.getElementById('mavis-input');
+
+    const REPLIES = [
+      {
+        match: /stack|tech/i,
+        text: 'Core Stack: Next.js + TypeScript + Tailwind 3 on the frontend, Golang & PostgreSQL on the backend, and Python for automation and LLM work.'
+      },
+      {
+        match: /mavis/i,
+        text: 'MAVIS is an interactive AI playground built into alqinsidev.net so visitors can query projects, skills, and architecture decisions.'
+      },
+      {
+        match: /contact|hire|email/i,
+        text: 'Reach alqinsi via the social tiles in the footer (LinkedIn, GitHub, X, or email), or grab his CV with the yellow Resume button.'
+      }
+    ];
+
+    function bubble(text, isUser) {
+      const row = document.createElement('div');
+      row.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      const body = document.createElement('div');
+      body.className = isUser
+        ? 'max-w-[82%] px-4 py-3 rounded-2xl bg-sky-500 text-white border-2 border-sky-600 border-b-4 border-b-sky-700 text-xs md:text-sm font-semibold'
+        : 'max-w-[85%] px-4 py-3 rounded-2xl bg-gray-100 text-gray-800 border-2 border-gray-200 border-b-4 text-xs md:text-sm leading-relaxed';
+      body.textContent = text;
+      row.appendChild(body);
+      feed.appendChild(row);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function ask(text) {
+      const question = text.trim();
+      if (!question) return;
+      bubble(question, true);
+      const hit = REPLIES.find((r) => r.match.test(question));
+      setTimeout(() => {
+        bubble(
+          hit
+            ? hit.text
+            : 'That sounds exciting! alqinsi specializes in Next.js, TypeScript, Tailwind 3, Golang services, and interactive AI experiences.',
+          false
+        );
+      }, 450);
+    }
+
+    document.querySelectorAll('[data-preset]').forEach((btn) =>
+      btn.addEventListener('click', () => ask(btn.dataset.preset))
+    );
+
+    document.getElementById('mavis-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ask(input.value);
+      input.value = '';
+    });
+
+    document.getElementById('mavis-clear').addEventListener('click', () => {
+      feed.innerHTML = '';
+      bubble('Chat cleared! Ask me anything about alqinsidev.net or his engineering work.', false);
+    });
+  </script>
+</body>
+</html>
