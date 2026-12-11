@@ -1,193 +1,142 @@
-# 🚀 Padlan Alqinsi - Personal Portfolio Website
+# Padlan Alqinsi — Personal Portfolio
 
-[![Live Website](https://img.shields.io/badge/Live-www.alqinsidev.net-blue?style=for-the-badge)](https://www.alqinsidev.net)
-[![Next.js](https://img.shields.io/badge/Next.js-14.1.0-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3.0-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+Personal site for Padlan Alqinsi, software engineer. Next.js App Router, TypeScript, Tailwind CSS, and a Gemini-powered FAQ/chat playground.
 
-> A modern, responsive personal portfolio website showcasing software engineering expertise, built with cutting-edge web technologies and AI integration.
+Live: **[www.alqinsidev.net](https://www.alqinsidev.net)**
 
-## 🌟 Live Demo
+## Stack
 
-Visit the live website: **[www.alqinsidev.net](https://www.alqinsidev.net)**
+| Layer     | Choice                                                                        | Version    |
+| --------- | ----------------------------------------------------------------------------- | ---------- |
+| Framework | Next.js (App Router)                                                          | 16.1.6     |
+| UI        | React                                                                         | 19.2.4     |
+| Language  | TypeScript                                                                    | 5.x        |
+| Styling   | Tailwind CSS                                                                  | 3.3.0      |
+| Animation | Framer Motion                                                                 | 12.x       |
+| AI        | `@google/generative-ai` (Gemini)                                              | 0.21.x     |
+| Markdown  | react-markdown + remark-gfm, remark-breaks                                    | 10.x / 4.x |
+| Icons     | react-icons                                                                   | 5.x        |
+| Analytics | Google Tag Manager via `@next/third-parties`, Cloudflare Web Analytics beacon | —          |
+| Data      | Firebase Realtime Database (JSON over REST) + Firebase Storage (images)       | —          |
 
-## ✨ Key Features
+No database SDK — all data is read over HTTPS from Firebase REST endpoints inside route handlers.
 
-### 🤖 AI-Powered Personal Assistant
-- **Gemini AI Integration**: Interactive chatbot powered by Google's Gemini Pro
-- **Real-time Conversations**: Stream-based chat interface for seamless user experience
-- **Personalized Responses**: AI trained with custom prompts to provide information about my background and expertise
+## Pages
 
-### 🎨 Modern UI/UX Design
-- **Responsive Design**: Optimized for all devices and screen sizes
-- **Smooth Animations**: Framer Motion integration for engaging user interactions
-- **Clean Interface**: Modern design with Tailwind CSS for optimal user experience
-- **Dark/Light Theme Support**: Adaptive design for user preferences
+| Route         | File                          | What it does                                                                                                        |
+| ------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `/`           | `src/app/page.tsx`            | Landing hero                                                                                                        |
+| `/about`      | `src/app/about/page.tsx`      | Background and profile                                                                                              |
+| `/portfolio`  | `src/app/portfolio/page.tsx`  | Project grid from `/api/portfolio`, detail modal, asset carousel, floating link to printed portfolio (Google Drive) |
+| `/playground` | `src/app/playground/page.tsx` | Gemini chat (`personalBotSection`, `chatBuble`) and FAQ manager (`customFaqSection`)                                |
 
-### 📱 Dynamic Content Management
-- **Portfolio Showcase**: Dynamic project gallery with detailed case studies
-- **Real-time Data**: Firebase integration for dynamic content updates
-- **Interactive Components**: Carousel displays and modal windows for enhanced content presentation
+Each page directory has its own `layout.tsx` for page-level metadata.
 
-### 🔧 Technical Excellence
-- **Server-Side Rendering**: Next.js 14 with App Router for optimal performance
-- **TypeScript**: Full type safety and enhanced developer experience
-- **API Routes**: Custom backend endpoints for data management
-- **SEO Optimized**: Meta tags, sitemap, and structured data for search engines
+## API routes
 
-## 🛠️ Tech Stack
+| Route                | Method | Source of data                                                                       |
+| -------------------- | ------ | ------------------------------------------------------------------------------------ |
+| `/api/portfolio`     | GET    | `${REALTIME_DB_URL}/portfolio.json`                                                  |
+| `/api/gemini/config` | GET    | `${REALTIME_DB_URL}/gemini.json`, minus `api_key`                                    |
+| `/api/gemini/chat`   | POST   | Gemini `generateContent`                                                             |
+| `/api/gemini/stream` | POST   | Gemini `generateContentStream`, emitted as SSE (`data: {"text":…}` … `data: [DONE]`) |
 
-### Frontend
-- **Framework**: Next.js 14.1.0 (React 18)
-- **Language**: TypeScript 5.0
-- **Styling**: Tailwind CSS 3.3.0
-- **Animations**: Framer Motion 11.0.3
-- **Icons**: React Icons 5.0.1
-- **Content**: React Markdown with GitHub Flavored Markdown support
+Request body for both Gemini routes: `{ history, question, systemInstruction }`.
 
-### Backend & APIs
-- **API Routes**: Next.js API routes for backend functionality
-- **AI Integration**: Google Generative AI (Gemini Pro)
-- **Database**: Firebase Realtime Database
-- **Analytics**: Google Analytics integration
+## Layout
 
-### Development Tools
-- **Code Quality**: ESLint, Prettier with Tailwind plugin
-- **Type Checking**: TypeScript with strict configuration
-- **Build Tool**: Next.js with custom webpack configuration
-- **Package Manager**: Yarn
-
-## 🏗️ Architecture Highlights
-
-### Component Structure
 ```
 src/
-├── app/                    # Next.js App Router
-│   ├── about/             # About page with personal information
-│   ├── api/               # API routes for backend functionality
-│   ├── playground/        # AI chatbot and interactive features
-│   └── portfolio/         # Dynamic portfolio showcase
-├── components/            # Reusable UI components
-│   ├── carousel/          # Image carousel component
-│   ├── navbar/            # Navigation component
-│   └── modal.tsx          # Modal component
-├── domain/                # Type definitions and interfaces
-└── services/              # External service integrations
+├── app/
+│   ├── layout.tsx              # root metadata, Montserrat, GTM, Cloudflare beacon, Navbar/Footer
+│   ├── page.tsx                # landing
+│   ├── about/                  # about page
+│   ├── portfolio/              # portfolio page + projectCard, projectDetailModal
+│   ├── playground/             # chat + FAQ components
+│   └── api/                    # portfolio, gemini/{chat,stream,config}
+├── components/                 # navbar, footer, modal, carousel
+├── domain/response.ts          # Project, Asset types
+└── services/
+    ├── gemini.ts               # server-side Gemini model factory
+    └── gemini-client.ts        # browser fetch wrappers for the API routes
 ```
 
-### API Endpoints
-- `/api/portfolio` - Dynamic portfolio data retrieval
-- `/api/gemini/chat` - AI chatbot conversations
-- `/api/gemini/stream` - Real-time AI response streaming
-- `/api/gemini/config` - AI configuration management
+Path alias: `@/*` → `src/*`.
 
-## 🚀 Getting Started
+## Getting started
 
-### Prerequisites
-- Node.js 18+ 
-- Yarn package manager
-- Firebase project (for data storage)
-- Google AI API key (for Gemini integration)
+Requires Node.js 20+ and Yarn (repo ships `yarn.lock`).
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/alqinsidev/alqinsidev-nextjs-tailwind.git
-   cd alqinsidev-nextjs-tailwind
-   ```
-
-2. **Install dependencies**
-   ```bash
-   yarn install
-   ```
-
-3. **Environment Setup**
-   ```bash
-   cp .env.example .env.local
-   ```
-   
-   Configure the following environment variables:
-   ```env
-   REALTIME_DB_URL=your_firebase_realtime_db_url
-   GENAI_API_KEY=your_google_ai_api_key
-   GEMINI_MODEL_NAME=gemini-2.0-flash
-   ```
-
-4. **Run the development server**
-   ```bash
-   yarn dev
-   ```
-
-5. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-### Build for Production
 ```bash
-yarn build
-yarn start
+corepack enable            # only if yarn is not installed
+yarn install
+cp .env.example .env.local # fill in values
+yarn dev                   # http://localhost:3000
 ```
 
-## 🎯 Project Highlights
+### Environment variables
 
-### Software Engineering Excellence
-- **Clean Architecture**: Modular component structure with clear separation of concerns
-- **Type Safety**: Comprehensive TypeScript implementation
-- **Performance Optimization**: Server-side rendering and optimized bundle sizes
-- **Code Quality**: ESLint and Prettier configuration for consistent code standards
+Server-only unless noted. Do not add `NEXT_PUBLIC_` to secrets.
 
-### AI Integration Expertise
-- **Cutting-edge AI**: Integration with Google's latest Gemini Pro model
-- **Real-time Streaming**: WebSocket-like streaming for responsive AI interactions
-- **Custom Training**: Personalized AI responses using custom system prompts
-- **Error Handling**: Robust error handling for AI service interactions
+| Variable                      | Scope  | Purpose                                           |
+| ----------------------------- | ------ | ------------------------------------------------- |
+| `REALTIME_DB_URL`             | server | Firebase Realtime DB base URL (no trailing slash) |
+| `GENAI_API_KEY`               | server | Google AI Studio API key                          |
+| `GEMINI_MODEL_NAME`           | server | Model id, defaults to `gemini-2.0-flash`          |
+| `NEXT_PUBLIC_GA_ID`           | public | GTM/GA container id                               |
+| `NEXT_PUBLIC_CF_BEACON_TOKEN` | public | Cloudflare Web Analytics token, optional          |
 
-### Modern Web Development
-- **Next.js 14**: Latest features including App Router and Server Components
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Animation Framework**: Smooth animations using Framer Motion
-- **SEO Optimization**: Complete meta tags, sitemap, and structured data
+Firebase shape:
 
-## 📊 Performance Features
+```json
+{
+  "portfolio": [
+    {
+      "name": "",
+      "summary": "",
+      "detail": "",
+      "contribution": "",
+      "tags": [""],
+      "assets": [{ "name": "", "type": "image", "uri": "" }]
+    }
+  ],
+  "gemini": {
+    "parts": [{ "input": "", "output": "" }],
+    "system_prompts": { "faq_section": "" }
+  }
+}
+```
 
-- **Lighthouse Score**: Optimized for performance, accessibility, and SEO
-- **Image Optimization**: Next.js Image component for optimal loading
-- **Code Splitting**: Automatic code splitting for faster page loads
-- **Caching Strategy**: Efficient caching for static and dynamic content
+`api_key` under `gemini` is stripped by `/api/gemini/config` and is not read by the server; keep the key in env only.
 
-## 🔒 Security & Best Practices
+## Scripts
 
-- **Environment Variables**: Secure API key management
-- **Input Validation**: Comprehensive input validation for AI interactions
-- **CORS Configuration**: Proper cross-origin resource sharing setup
-- **Error Boundaries**: Graceful error handling throughout the application
+| Command                           | Status                                                                                                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn dev`                        | works                                                                                                                                                          |
+| `yarn build`                      | works                                                                                                                                                          |
+| `yarn start`                      | works                                                                                                                                                          |
+| `yarn format` / `yarn format:fix` | Prettier check/write                                                                                                                                           |
+| `yarn lint`                       | **broken on Next 16** — `next lint` no longer exists, and the ESLint config fails to load (`@typescript-eslint` plugin cycle). Use `npx tsc --noEmit` for now. |
 
-## 📈 Analytics & Monitoring
+## Conventions
 
-- **Google Analytics**: Integrated analytics for user behavior tracking
-- **Performance Monitoring**: Built-in Next.js analytics
-- **Error Tracking**: Comprehensive error logging and monitoring
+- Prettier: no semicolons, single quotes (including JSX), trailing commas, 2-space indent, 80 columns, `prettier-plugin-tailwindcss`. Not every file conforms yet.
+- ESLint: `next/core-web-vitals` + `eslint:recommended` + `@typescript-eslint/recommended`; `react/no-unescaped-entities` is off.
+- SVG imports become React components via `@svgr/webpack` (both Turbopack and webpack rules in `next.config.mjs`); use `?url` for a raw URL.
+- Remote images must be registered in `images.remotePatterns` in `next.config.mjs`.
+- Interactive code needs `"use client"`; route handlers and `services/gemini.ts` stay server-side.
 
-## 🤝 Contributing
+## Notes
 
-This is a personal portfolio project, but I'm open to suggestions and improvements. Feel free to:
+- `src/services/gemini.ts` and the two Gemini route handlers each build their own model/config; the route handlers are what the UI actually calls. Consolidating them is a known cleanup.
+- `services/gemini.ts` defaults to `gemini-2.0-flash-exp`, the routes to `gemini-2.0-flash`. Set `GEMINI_MODEL_NAME` to pin one.
+- No test suite, no CI.
 
-1. Fork the repository
-2. Create a feature branch
-3. Submit a pull request
+## Contact
 
-## 📄 License
+- Web: [www.alqinsidev.net](https://www.alqinsidev.net)
+- LinkedIn: [linkedin.com/in/padlanalqinsi](https://linkedin.com/in/padlanalqinsi)
+- Email: [contact@alqinsidev.net](mailto:contact@alqinsidev.net)
 
-This project is open source and available under the [MIT License](LICENSE).
-
-## 📞 Contact
-
-**Padlan Alqinsi** - Software Engineer & AI Enthusiast
-
-- 🌐 Website: [www.alqinsidev.net](https://www.alqinsidev.net)
-- 💼 LinkedIn: [Connect with me](https://linkedin.com/in/padlanalqinsi)
-- 📧 Email: [Contact me](mailto:contact@alqinsidev.net)
-
----
-
-*Built with ❤️ using Next.js, TypeScript, and modern web technologies*
+MIT licensed.
