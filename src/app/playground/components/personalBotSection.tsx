@@ -1,166 +1,165 @@
 'use client'
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import ChatBuble from './chatBuble';
-import { FaArrowUp } from 'react-icons/fa';
-import Image from 'next/image';
-import geminiClient from '@/services/gemini-client';
-import { sendGTMEvent } from '@next/third-parties/google';
+
+import React, { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import ChatBuble from './chatBuble'
+import { FaArrowUp } from 'react-icons/fa'
+import { FaRobot } from 'react-icons/fa6'
+import geminiClient from '@/services/gemini-client'
+import { sendGTMEvent } from '@next/third-parties/google'
 
 interface QuestionForm {
-  question: string;
+  question: string
 }
 
 interface GeminiConfig {
-  parts: { input: string; output: string }[];
+  parts: { input: string; output: string }[]
   system_prompts: {
-    faq_section: string;
-  };
+    faq_section: string
+  }
 }
 
 interface PersonalBotSectionProps {
-  geminiConfig: GeminiConfig | null;
+  geminiConfig: GeminiConfig | null
 }
 
-const rightVariants = {
+const fadeVariants = {
   start: {
     opacity: 0,
-    x: 20,
+    y: 12,
   },
   end: {
     opacity: 1,
-    x: 0,
+    y: 0,
     transition: {
-      duration: 1.2,
+      duration: 0.6,
     },
   },
-};
-const leftVariants = {
-  start: {
-    opacity: 0,
-    x: -20,
-  },
-  end: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.7,
-    },
-  },
-};
+}
 
-const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({ geminiConfig }) => {
-  const chatBox = useRef<HTMLDivElement>(null);
-  const inputChatBox = useRef<HTMLTextAreaElement>(null);
-  const [isAsking, setIsAsking] = useState<boolean>(false);
-  const [formData, setFormData] = useState<QuestionForm>({ question: '' });
+const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({
+  geminiConfig,
+}) => {
+  const chatBox = useRef<HTMLDivElement>(null)
+  const inputChatBox = useRef<HTMLTextAreaElement>(null)
+  const [isAsking, setIsAsking] = useState<boolean>(false)
+  const [formData, setFormData] = useState<QuestionForm>({ question: '' })
   interface PersonalBotChatMessage {
-    text: string;
-    isUser: boolean;
+    text: string
+    isUser: boolean
   }
 
   const [conversation, setConversation] = useState<PersonalBotChatMessage[]>([
     { text: 'Ask something about Padlan', isUser: false },
-  ]);
-  const [parts, setParts] = useState<string[]>([]); // This will store raw strings for now, to be converted to ChatHistoryItem
-  const [preloadedHistory, setPreloadedHistory] = useState<{ role: 'user' | 'model'; parts: { text: string }[] }[]>([]);
+  ])
+  const [parts, setParts] = useState<string[]>([]) // This will store raw strings for now, to be converted to ChatHistoryItem
+  const [preloadedHistory, setPreloadedHistory] = useState<
+    { role: 'user' | 'model'; parts: { text: string }[] }[]
+  >([])
 
   const PERSONAL_BOT_SYSTEM_INSTRUCTION =
-    'You are padlan personal assistant that can speak english or bahasa indonesia based on user input. Give your answer using markdown format. Answer user question based on the data, Always give a suggestion by giving 1 or 2 follow up question on the end of your answer to living the conversation. Also use emoticon to give a humble persona';
+    'You are padlan personal assistant that can speak english or bahasa indonesia based on user input. Give your answer using markdown format. Answer user question based on the data, Always give a suggestion by giving 1 or 2 follow up question on the end of your answer to living the conversation. Also use emoticon to give a humble persona'
 
   useEffect(() => {
     if (chatBox.current) {
-      chatBox.current.scrollTop = chatBox.current?.scrollHeight;
+      chatBox.current.scrollTop = chatBox.current?.scrollHeight
     }
-  }, [conversation]);
+  }, [conversation])
 
   useEffect(() => {
     if (geminiConfig) {
-      const formattedPreloadedParts = geminiConfig.parts.flatMap(({ input, output }) => [
-        { role: 'user' as const, parts: [{ text: input }] },
-        { role: 'model' as const, parts: [{ text: output }] },
-      ]);
-      setPreloadedHistory(formattedPreloadedParts);
+      const formattedPreloadedParts = geminiConfig.parts.flatMap(
+        ({ input, output }) => [
+          { role: 'user' as const, parts: [{ text: input }] },
+          { role: 'model' as const, parts: [{ text: output }] },
+        ]
+      )
+      setPreloadedHistory(formattedPreloadedParts)
     }
-  }, [geminiConfig]);
+  }, [geminiConfig])
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setFormData((prevState) => ({
       ...prevState,
       [name]: value,
-    }));
-  };
+    }))
+  }
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && !isAsking) {
-      e.preventDefault();
-      handleSubmit(e);
+      e.preventDefault()
+      handleSubmit(e)
     }
-  };
+  }
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement> | React.KeyboardEvent<HTMLTextAreaElement>) => {
-    let eventSuccess = true;
-    e.preventDefault();
-    setIsAsking(true);
-  
-    const userQuestion = formData.question;
-    setConversation((prev) => [...prev, { text: userQuestion, isUser: true }]); // Append user question first
-    setFormData({ question: '' });
-  
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement> | React.KeyboardEvent<HTMLTextAreaElement>
+  ) => {
+    let eventSuccess = true
+    e.preventDefault()
+    setIsAsking(true)
+
+    const userQuestion = formData.question
+    setConversation((prev) => [...prev, { text: userQuestion, isUser: true }]) // Append user question first
+    setFormData({ question: '' })
+
     // Convert current conversation parts to ChatHistoryItem format for Gemini
     const currentChatHistoryForGemini = parts.map((text, idx) => ({
       role: idx % 2 === 0 ? 'user' : 'model', // Assuming even indices are user, odd are model
       parts: [{ text: text }],
-    })) as { role: 'user' | 'model'; parts: { text: string }[] }[];
+    })) as { role: 'user' | 'model'; parts: { text: string }[] }[]
 
     // Combine preloaded history with current chat history
-    const fullChatHistory = [...preloadedHistory, ...currentChatHistoryForGemini];
-  
+    const fullChatHistory = [...preloadedHistory, ...currentChatHistoryForGemini]
+
     try {
       const responseStream = await geminiClient.askGeminiStream(
         fullChatHistory,
         userQuestion,
         PERSONAL_BOT_SYSTEM_INSTRUCTION
-      );
-      
-      let streamedAnswer = '';
-      const reader = responseStream.getReader();
-      const decoder = new TextDecoder();
-  
+      )
+
+      let streamedAnswer = ''
+      const reader = responseStream.getReader()
+      const decoder = new TextDecoder()
+
       // Append an empty message for the answer
-      setConversation((prev) => [...prev, { text: '', isUser: false }]);
-  
+      setConversation((prev) => [...prev, { text: '', isUser: false }])
+
       try {
-        let reading = true;
+        let reading = true
         while (reading) {
-          const { done, value } = await reader.read();
+          const { done, value } = await reader.read()
           if (done) {
-            reading = false;
-            break;
+            reading = false
+            break
           }
-          
-          const chunk = decoder.decode(value);
-          const lines = chunk.split('\n');
-          
+
+          const chunk = decoder.decode(value)
+          const lines = chunk.split('\n')
+
           for (const line of lines) {
             if (line.startsWith('data: ')) {
-              const data = line.slice(6);
+              const data = line.slice(6)
               if (data === '[DONE]') {
-                reading = false;
-                break;
+                reading = false
+                break
               }
               try {
-                const parsed = JSON.parse(data);
+                const parsed = JSON.parse(data)
                 if (parsed.text) {
-                  streamedAnswer += parsed.text;
+                  streamedAnswer += parsed.text
                   setConversation((prev) => {
-                    const lastMessage = prev[prev.length - 1];
+                    const lastMessage = prev[prev.length - 1]
                     if (lastMessage && !lastMessage.isUser) {
-                      return [...prev.slice(0, -1), { text: streamedAnswer, isUser: false }];
+                      return [
+                        ...prev.slice(0, -1),
+                        { text: streamedAnswer, isUser: false },
+                      ]
                     }
-                    return [...prev, { text: streamedAnswer, isUser: false }];
-                  });
+                    return [...prev, { text: streamedAnswer, isUser: false }]
+                  })
                 }
               } catch {
                 // Ignore parse errors for incomplete JSON
@@ -169,68 +168,101 @@ const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({ geminiConfig })
           }
         }
       } finally {
-        reader.releaseLock();
+        reader.releaseLock()
       }
-  
+
       // Update parts for next turn
-      setParts((prev) => [...prev, userQuestion, streamedAnswer]);
+      setParts((prev) => [...prev, userQuestion, streamedAnswer])
     } catch (error) {
-      eventSuccess = false;
-      setConversation((prev) => [...prev, { text: 'Something went wrong', isUser: false }]);
-      console.error(error);
+      eventSuccess = false
+      setConversation((prev) => [
+        ...prev,
+        { text: 'Something went wrong', isUser: false },
+      ])
+      console.error(error)
     } finally {
       sendGTMEvent({
-        event: "btn_playground_ask_ai_clicked",
-        value: eventSuccess
-      });
-      setIsAsking(false);
+        event: 'btn_playground_ask_ai_clicked',
+        value: eventSuccess,
+      })
+      setIsAsking(false)
     }
-  };
+  }
 
   return (
-    <div className='flex min-h-screen w-full flex-col lg:flex-row-reverse items-center justify-center bg-sky-50'>
-      <motion.div variants={rightVariants} initial="start" animate="end" className='lg:h-[80vh] flex flex-col w-full lg:w-1/3 lg:justify-start justify-center items-center'>
-        <div className='my-5 flex w-full flex-row items-center justify-center gap-5 px-4'>
-          <Image
-            className=''
-            width={120}
-            height={120}
-            src={
-              'https://firebasestorage.googleapis.com/v0/b/alqinsidev-project.appspot.com/o/static-assets%2Fplayground-assets.svg?alt=media&token=624cf2a4-f4b8-48a7-901f-df8310beb98a'
-            }
-            alt='image cannot be loaded'
-          />
-          <div className='flex flex-col justify-center items-center text-center border-2 border-gray-700 p-2 rounded-3xl rounded-bl-none bg-sky-100'>
-            <p className='font-extrabold text-lg text-gray-700'>Get my virtual assistance at the ease of your hand</p>
-            <p className='font-extralight text-xs'>AI Chatbot Powered by Gemini AI </p>
+    <motion.section
+      variants={fadeVariants}
+      initial='start'
+      animate='end'
+      className='mx-auto flex w-full max-w-xl flex-col gap-5'
+    >
+      <div className='flex items-center gap-3'>
+        <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white'>
+          <FaRobot />
+        </div>
+        <div>
+          <h2 className='text-base font-extrabold text-gray-800'>
+            Get my virtual assistance at the ease of your hand
+          </h2>
+          <p className='text-[11px] font-extrabold uppercase tracking-wider text-sky-700'>
+            AI Chatbot Powered by Gemini AI
+          </p>
+        </div>
+      </div>
+
+      <div className='rounded-2xl border-2 border-sky-200 border-b-4 border-b-sky-300 bg-sky-50 p-4 text-sm leading-relaxed text-gray-600'>
+        Leveraging the power of{' '}
+        <span className='font-bold text-gray-800'>Gemini Pro</span>, you can ask
+        my virtual chatbot assistant for digging some information of me!
+      </div>
+
+      <div className='w-full overflow-hidden rounded-3xl border-2 border-sky-300 border-b-4 border-b-sky-400 bg-white shadow-sm'>
+        <div className='flex items-center justify-between border-b-2 border-sky-200 bg-sky-50 px-5 py-3.5'>
+          <div className='flex items-center gap-3'>
+            <div className='flex h-10 w-10 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white'>
+              <FaRobot />
+            </div>
+            <div>
+              <p className='text-sm font-extrabold text-gray-800'>MAVIS v2</p>
+              <div className='flex items-center gap-1.5'>
+                <span className='h-2 w-2 rounded-full bg-sky-500' />
+                <span className='text-[11px] font-bold text-sky-700'>
+                  Online
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-        <div className='text-center lg:ml-10 p-5 m-3 bg-green-50 border-2 border-gray-700 rounded-lg'>
-          <p className='font-lg font-sans text-gray-700'>Leveraging the power of <span className='font-bold'>Gemini Pro</span>, you can ask my virtual chatbot assistant for digging some information of me!</p>
-        </div>
-        <div className='text-center lg:ml-10 p-5 m-3 bg-sky-100 border-2 border-gray-700 rounded-lg'>
-          <p className='font-lg font-sans text-gray-700'>Another related project to Gemini AI, you can access it on my <span className='font-extrabold hover:text-sky-700'><a href="https://github.com/alqinsidev/go-gemini-sandbox" target="_blank">repo</a></span></p>
-        </div>
-      </motion.div>
-      <motion.div variants={leftVariants} initial="start" animate="end" className='mb-4 flex h-[90vh] w-[95%] flex-col items-center justify-between rounded-3xl border-2 border-gray-500 bg-gray-100 md:w-2/3 lg:w-[30vw] lg:h-[80vh]'>
-        <div className='flex h-12 w-full flex-col items-center justify-center rounded-t-3xl border-b-2 bg-white pt-1'>
-          <h1 className='font-bold'>Padlan Personal Bot</h1>
-          <span className='font-extralight text-xs text-gray-300'>v.0.9.0</span>
-        </div>
-        <div ref={chatBox} className='flex h-full w-full flex-col items-center justify-start overflow-y-auto overflow-x-hidden px-3 py-3'>
+
+        <div
+          ref={chatBox}
+          aria-live='polite'
+          className='flex h-72 w-full flex-col overflow-y-auto overflow-x-hidden bg-white p-5 space-y-3.5'
+        >
           {conversation.map((msg, idx) => (
-            <ChatBuble key={idx} chat={msg.text} isLoading={isAsking && !msg.isUser && idx === conversation.length - 1} isUser={msg.isUser} />
+            <ChatBuble
+              key={idx}
+              chat={msg.text}
+              isLoading={isAsking && !msg.isUser && idx === conversation.length - 1}
+              isUser={msg.isUser}
+            />
           ))}
         </div>
-        <div className='mb-1 flex h-20 w-full items-center justify-center hover:cursor-text' onClick={() => inputChatBox.current?.focus()}>
+
+        <div
+          className='flex w-full cursor-text items-center justify-center border-t-2 border-gray-100 bg-white p-3.5'
+          onClick={() => inputChatBox.current?.focus()}
+        >
           <form
-            className='h-15 mx-2 flex w-full items-center justify-between gap-5 rounded-3xl border border-gray-700 bg-white px-3 py-2'
+            className='flex w-full items-center gap-2'
             onSubmit={handleSubmit}
           >
             <textarea
               ref={inputChatBox}
-              className='h-full w-full resize-none text-sm focus:outline-none'
-              placeholder={isAsking ? "Looking for the answer" : "Who is Padlan?"}
+              className='w-full flex-1 resize-none rounded-2xl border-2 border-gray-200 bg-gray-50 px-4 py-2.5 text-xs font-bold text-gray-700 focus:border-sky-400 focus:bg-white focus:outline-none'
+              placeholder={
+                isAsking ? 'Looking for the answer' : 'Who is Padlan?'
+              }
               name='question'
               onChange={handleChange}
               onKeyPress={handleKeyPress}
@@ -238,17 +270,29 @@ const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({ geminiConfig })
               rows={1}
             />
             <button
-              className='rounded-full bg-sky-400 p-3 text-white hover:bg-sky-500 active:bg-gray-300 disabled:bg-gray-300'
+              className='tactile-press cursor-pointer rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 bg-sky-500 px-5 py-2.5 text-white hover:bg-sky-400 disabled:cursor-not-allowed disabled:border-gray-400 disabled:bg-gray-300'
               type='submit'
               disabled={isAsking || formData.question.length === 0}
+              aria-label='Send message'
             >
-              <FaArrowUp className='text-white' />
+              <FaArrowUp />
             </button>
           </form>
         </div>
-      </motion.div>
-    </div>
-  );
-};
+      </div>
 
-export default PersonalBotSection;
+      <p className='text-xs leading-relaxed text-gray-600'>
+        Another related project to Gemini AI, you can access it on my{' '}
+        <a
+          href='https://github.com/alqinsidev/go-gemini-sandbox'
+          target='_blank'
+          className='font-extrabold text-sky-700 hover:underline'
+        >
+          repo
+        </a>
+      </p>
+    </motion.section>
+  )
+}
+
+export default PersonalBotSection

@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  background-color: #f8fafc;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactile-press {
+  transition:
+    transform 90ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.tactile-press:hover {
+  transform: translateY(-1px);
+}
+.tactile-press:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px !important;
+  margin-bottom: 2px;
+}
+
+.tactile-card {
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 160ms ease;
+}
+.tactile-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-press,
+  .tactile-card {
+    transition: none;
+  }
+}
