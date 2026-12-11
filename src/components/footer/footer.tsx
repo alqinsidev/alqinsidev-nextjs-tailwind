@@ -6,7 +6,6 @@ import {
   FaRobot,
   FaXTwitter,
 } from 'react-icons/fa6'
-import Logo from '@/components/ui/Logo'
 
 const socials = [
   {
@@ -54,7 +53,6 @@ const Footer = () => {
   return (
     <footer className='border-t-4 border-gray-950 bg-gray-800 text-gray-200'>
       <div className='mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-12 md:px-6'>
-        <Logo />
         <div className='flex flex-wrap items-center justify-center gap-3'>
           {socials.map(({ href, label, icon: Icon, hover }) => {
             const external = href.startsWith('http')
