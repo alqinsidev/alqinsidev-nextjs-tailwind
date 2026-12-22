@@ -1,10 +1,13 @@
 'use client'
+import Link from 'next/link'
 import {
   FaBrain,
   FaCode,
   FaCubes,
+  FaDatabase,
   FaFlask,
   FaGraduationCap,
+  FaLayerGroup,
   FaMicrochip,
   FaPython,
   FaServer,
@@ -15,155 +18,186 @@ import Journey, { Milestone } from '@/components/ui/Journey'
 
 const skills = [
   {
-    name: 'Golang Services',
-    category: 'Core Stack',
-    icon: <FaServer />,
-  },
-  {
-    name: 'TypeScript & Next.js',
-    category: 'Web',
-    icon: <FaCode />,
-  },
-  {
-    name: 'Python & Automation',
-    category: 'Data / AI',
-    icon: <FaPython />,
-  },
-  {
-    name: 'C / C++ / C#',
-    category: 'Systems',
-    icon: <FaMicrochip />,
-  },
-  {
-    name: 'LLM & RAG Pipelines',
-    category: 'AI',
+    name: 'LLM, RAG & AI Agents',
+    category: 'AI Engineering',
+    detail: 'LangGraph · LangChain · RAG',
     icon: <FaBrain />,
   },
   {
+    name: 'TypeScript & Next.js',
+    category: 'Full-Stack Web',
+    detail: 'React · App Router · SSE UI',
+    icon: <FaCode />,
+  },
+  {
+    name: 'Golang Microservices',
+    category: 'High-Scale Backend',
+    detail: 'Clean Arch · High-RPM APIs',
+    icon: <FaServer />,
+  },
+  {
+    name: 'Python & AI Pipelines',
+    category: 'AI & Automation',
+    detail: 'Orchestration · Extraction',
+    icon: <FaPython />,
+  },
+  {
+    name: 'Redis & Event-Driven',
+    category: 'Data & Scale',
+    detail: 'Caching · Queues · Integration',
+    icon: <FaDatabase />,
+  },
+  {
     name: 'Docker & Kubernetes',
-    category: 'Infra',
+    category: 'Infrastructure',
+    detail: 'Containers · Cloud Deploys',
     icon: <FaCubes />,
   },
 ]
 
 const milestones: Milestone[] = [
   {
-    year: '2018',
-    title: 'Electrical Engineering, B.Eng',
-    note: 'UIN Sunan Gunung Djati, GPA 3.68/4. Focus: telematics & IoT.',
-    icon: <FaGraduationCap />,
-    status: 'done',
-  },
-  {
     year: '2017 – 2018',
     title: 'Research Assistant',
-    note: 'STEI Telematics Lab. Telematics systems & IoT telemetry.',
+    note: 'STEI Telematics Lab. Built telematics systems and IoT telemetry pipelines.',
     icon: <FaFlask />,
     status: 'done',
   },
   {
+    year: '2018',
+    title: 'Electrical Engineering, B.Eng',
+    note: 'UIN Sunan Gunung Djati, GPA 3.68/4.0. Focus: telematics & IoT.',
+    icon: <FaGraduationCap />,
+    status: 'done',
+  },
+  {
     year: '2019 – 2023',
-    title: 'Fullstack / IoT Engineer',
-    note: 'Built ERP, IoT automation, 7+ apps; led a team of 5.',
+    title: 'Full-Stack / IoT Engineer & Tech Lead',
+    note: 'Built ERP, IoT automation, and 7+ production apps; led a team of 5 engineers.',
     icon: <FaMicrochip />,
     status: 'done',
   },
   {
     year: '2023 – 2026',
-    title: 'Backend Engineer',
-    note: 'Event-driven microservices for 2M+ users, AI with RAG.',
+    title: 'Backend & AI Engineer',
+    note: 'Engineered event-driven microservices serving 2M+ users (17K req/min) and RAG AI orchestration.',
     icon: <FaServer />,
     status: 'done',
   },
   {
     year: '2026',
-    title: 'Senior Fullstack / AI Engineer',
-    note: 'AI that turns live conversations into compliance-ready documents.',
+    title: 'Senior Full-Stack AI Engineer',
+    note: 'Building AI systems that turn live conversations into structured, compliance-ready documents.',
     icon: <FaBrain />,
     status: 'current',
   },
 ]
 
-const reveal = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-}
+const stats = [
+  { value: '2M+', label: 'users served' },
+  { value: '17K', label: 'req/min peak' },
+  { value: '7+', label: 'apps shipped' },
+  { value: '5', label: 'engineers led' },
+]
 
 const AboutPage = () => {
   return (
-    <div className='min-h-screen w-full border-b-4 border-yellow-200 bg-yellow-50 pt-20'>
-      <div className='mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16'>
-        <motion.div
-          variants={reveal}
-          initial='hidden'
-          animate='show'
-          className='mx-auto flex max-w-3xl flex-col items-center text-center'
-        >
-          <span className='inline-block rounded-xl border-2 border-yellow-300 bg-yellow-100 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-yellow-700'>
-            Software &amp; AI Engineer
-          </span>
-          <h1 className='mt-4 text-3xl font-extrabold tracking-tight text-gray-800 md:text-5xl'>
-            Padlan Alqinsi
-          </h1>
-          <div className='mt-3 font-mono text-[10px] font-bold uppercase tracking-widest text-sky-600'>
-            STATUS: BUILDING AI THAT SHIPS
-          </div>
-          <p className='mt-5 text-sm leading-relaxed text-gray-600 md:text-base'>
-            I turn manual work into software that ships. Right now I build AI
-            that handles the busywork — turning live conversations into
-            structured, compliance-ready documents with no note-taking in
-            between.
-          </p>
-          <p className='mt-3 text-sm leading-relaxed text-gray-600 md:text-base'>
-            Before that I engineered event-driven microservices serving
-            millions of users, led a 5-engineer team shipping 7+ apps, and got
-            my start in IoT telemetry.
-          </p>
-          <p className='mt-3 text-sm leading-relaxed text-gray-600 md:text-base'>
-            These days I live in AI and automation — RAG pipelines, agentic
-            workflows, and anything that deletes manual steps.
-          </p>
-          <div className='mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2'>
-            {[
-              { value: '2M+', label: 'users' },
-              { value: '7+', label: 'apps' },
-              { value: '17K', label: 'rpm' },
-            ].map((f) => (
-              <span
-                key={f.label}
-                className='font-mono text-[11px] font-bold uppercase tracking-widest text-sky-700'
-              >
-                {f.value} <span className='text-gray-400'>{f.label}</span>
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        <div className='mt-16'>
-          <h2 className='mb-4 text-xs font-extrabold uppercase tracking-widest text-gray-400'>
-            Core Stack{' '}
-            <span className='font-mono text-[10px] font-bold text-yellow-600'>
-              // 06
+    <main className='flex w-full flex-col pt-20'>
+      {/* Intro Band */}
+      <section className='border-b border-yellow-200/70 bg-yellow-50/70'>
+        <div className='mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-24'>
+          <motion.div
+            initial={{ opacity: 0.9, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className='mx-auto flex max-w-2xl flex-col items-center text-center'
+          >
+            <span className='inline-block rounded-full bg-yellow-100 px-3.5 py-1 text-xs font-bold tracking-wide text-yellow-800'>
+              Full-Stack AI Engineer
             </span>
-          </h2>
-          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+            <h1 className='mt-5 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl'>
+              Padlan Alqinsi
+            </h1>
+            <p className='mt-6 text-base leading-relaxed text-gray-600'>
+              I turn manual work into software that ships. Right now I build AI
+              that converts live conversations into compliance-ready documents,
+              with no note-taking in between.
+            </p>
+            <p className='mt-4 text-base leading-relaxed text-gray-600'>
+              Before this, I built Go microservices serving millions of users,
+              shipped a LangGraph AI assistant for government data, led a
+              5-engineer team across 7+ apps, and started out in IoT telemetry.
+            </p>
+
+            <div className='mt-8 grid grid-cols-2 gap-x-6 gap-y-2.5 text-xs font-semibold text-gray-500 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-4'>
+              {stats.map((item, idx) => (
+                <span
+                  key={item.label}
+                  className='inline-flex items-center justify-center'
+                >
+                  {idx > 0 && (
+                    <span
+                      className='mr-4 hidden text-gray-300 sm:inline'
+                      aria-hidden
+                    >
+                      /
+                    </span>
+                  )}
+                  <span className='font-mono font-bold text-sky-700'>
+                    {item.value}
+                  </span>
+                  <span className='ml-1.5'>{item.label}</span>
+                </span>
+              ))}
+            </div>
+
+            <div className='mt-8'>
+              <Link
+                href='/portfolio'
+                className='tactile-press inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 bg-sky-500 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-sky-400'
+              >
+                <FaLayerGroup size={13} aria-hidden />
+                Explore Projects
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Core Stack Band */}
+      <section className='border-b border-gray-200/80 bg-white'>
+        <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
+          <div className='max-w-xl'>
+            <p className='text-xs font-bold uppercase tracking-widest text-sky-600'>
+              Tools
+            </p>
+            <h2 className='mt-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
+              Core Stack
+            </h2>
+          </div>
+          <div className='mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
             {skills.map((skill) => (
               <SkillTile key={skill.name} {...skill} />
             ))}
           </div>
         </div>
+      </section>
 
-        <div className='mt-16'>
-          <h2 className='mb-8 text-xs font-extrabold uppercase tracking-widest text-gray-400'>
-            The Path{' '}
-            <span className='font-mono text-[10px] font-bold text-yellow-600'>
-              // 05 STOPS
-            </span>
-          </h2>
+      {/* Journey Band */}
+      <section className='border-b border-sky-200/70 bg-sky-50/60'>
+        <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
+          <div className='mb-12 max-w-xl'>
+            <p className='text-xs font-bold uppercase tracking-widest text-sky-600'>
+              Background
+            </p>
+            <h2 className='mt-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
+              Experience
+            </h2>
+          </div>
           <Journey milestones={milestones} />
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }
 

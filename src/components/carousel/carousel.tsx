@@ -9,97 +9,108 @@ interface CarouselProps {
   delay?: number
 }
 
-const Carousel: React.FC<CarouselProps> = ({ assets, delay }) => {
-  delay = delay || 3000
+const Carousel: React.FC<CarouselProps> = ({ assets, delay = 5000 }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  // eslint-disable-next-line no-undef
-  const [intervalId, setIntervalId] = useState<NodeJS.Timeout | null>(null)
+  const hasMultiple = assets.length > 1
 
   useEffect(() => {
+    if (!hasMultiple) return
     const id = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % assets.length)
     }, delay)
-    setIntervalId(id)
-
     return () => clearInterval(id)
-  }, [assets.length, delay])
-
-  const resetInterval = () => {
-    if (intervalId) {
-      clearInterval(intervalId)
-      const id = setInterval(() => {
-        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % assets.length)
-      }, delay)
-      setIntervalId(id)
-    }
-  }
+  }, [assets.length, delay, hasMultiple])
 
   const nextImage = () => {
-    resetInterval()
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % assets.length)
   }
 
   const prevImage = () => {
-    resetInterval()
     setCurrentImageIndex((prevIndex) =>
-      prevIndex === 0 ? assets.length - 1 : prevIndex - 1,
+      prevIndex === 0 ? assets.length - 1 : prevIndex - 1
     )
   }
 
   const arrowCls =
-    'p-3 rounded-xl bg-white text-sky-600 border-2 border-gray-200 border-b-4 border-b-gray-300 shadow-sm tactile-press'
+    'flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition-colors hover:border-sky-300 hover:text-sky-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+
+  const isFullBleedVisual =
+    !hasMultiple && assets[0]?.startsWith('/images/')
 
   return (
-    <div className='relative w-full max-w-[400px] mx-auto'>
-      <div className='flex justify-between items-center absolute top-[50%] left-0 w-full z-10 px-2'>
-        <button onClick={prevImage} className={arrowCls} aria-label='Previous image'>
-          <FaArrowLeft className='w-4 h-4' />
-        </button>
-        <button onClick={nextImage} className={arrowCls} aria-label='Next image'>
-          <FaArrowRight className='w-4 h-4' />
-        </button>
-      </div>
+    <div className='relative mx-auto w-full'>
+      <div
+        className={`relative flex h-[260px] items-center justify-center overflow-hidden rounded-2xl border md:h-[290px] ${
+          isFullBleedVisual
+            ? 'border-sky-100 bg-sky-50'
+            : 'border-gray-200/80 bg-gray-50/70 p-4'
+        }`}
+      >
+        {hasMultiple && (
+          <div className='pointer-events-none absolute inset-x-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-between'>
+            <button
+              type='button'
+              onClick={prevImage}
+              className={`pointer-events-auto ${arrowCls}`}
+              aria-label='Previous image'
+            >
+              <FaArrowLeft className='h-3.5 w-3.5' />
+            </button>
+            <button
+              type='button'
+              onClick={nextImage}
+              className={`pointer-events-auto ${arrowCls}`}
+              aria-label='Next image'
+            >
+              <FaArrowRight className='h-3.5 w-3.5' />
+            </button>
+          </div>
+        )}
 
-      <div className='flex justify-center items-center relative h-[300px] rounded-2xl border-2 border-gray-200 border-b-4 border-b-gray-300 bg-white overflow-hidden p-3'>
         <AnimatePresence mode='wait' initial={false}>
           <motion.div
             key={currentImageIndex}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className='w-full h-full flex justify-center items-center absolute inset-0 p-3'
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className={`absolute inset-0 flex h-full w-full items-center justify-center ${
+              isFullBleedVisual ? 'p-0' : 'p-4'
+            }`}
           >
             <Image
               src={assets[currentImageIndex]}
-              alt={`Project image ${currentImageIndex + 1}`}
-              width={400}
-              height={400}
-              className='max-w-full max-h-full object-contain rounded-lg'
-              sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px'
-              quality={90}
+              alt={`Project preview ${currentImageIndex + 1}`}
+              width={640}
+              height={480}
+              className={
+                isFullBleedVisual
+                  ? 'h-full w-full object-contain'
+                  : 'max-h-full max-w-full rounded-lg object-contain'
+              }
+              sizes='(max-width: 1024px) 100vw, 42vw'
             />
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className='flex justify-center mt-4 space-x-2'>
-        {assets.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => {
-              setCurrentImageIndex(index)
-              resetInterval()
-            }}
-            className={`w-3 h-3 rounded-full transition-all duration-200 ${
-              index === currentImageIndex
-                ? 'bg-sky-500 scale-110'
-                : 'bg-gray-300 hover:bg-gray-400'
-            }`}
-            aria-label={`Go to image ${index + 1}`}
-          />
-        ))}
-      </div>
+      {hasMultiple && (
+        <div className='mt-3.5 flex justify-center gap-2'>
+          {assets.map((_, index) => (
+            <button
+              type='button'
+              key={index}
+              onClick={() => setCurrentImageIndex(index)}
+              className={`h-2 rounded-full transition-all duration-200 ${
+                index === currentImageIndex
+                  ? 'w-5 bg-sky-500'
+                  : 'w-2 bg-gray-300 hover:bg-gray-400'
+              }`}
+              aria-label={`Go to image ${index + 1}`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

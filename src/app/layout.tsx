@@ -6,7 +6,6 @@ import { MotionConfig } from 'framer-motion'
 import './globals.css'
 import Navbar from '@/components/navbar/navbar'
 import Footer from '@/components/footer/footer'
-import ResumeFab from '@/components/ui/ResumeFab'
 
 const montserrat = Montserrat({
   weight: ['400', '500', '600', '700', '800', '900'],
@@ -23,26 +22,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://alqinsidev.net'),
   title: {
-    template: '%s | Padlan Alqinsi (alqinsidev)',
-    default: 'Padlan Alqinsi (alqinsidev) - Software Engineer',
+    template: '%s | Padlan Alqinsi',
+    default: 'Padlan Alqinsi | Full-Stack AI Engineer',
   },
   description:
-    "Padlan Alqinsi (alqinsidev) - Software Engineer specializing in scalable solutions, AI integration, and modern web applications. Let's turn your ideas into reality.",
+    'Full-Stack AI Engineer building LLM and RAG workflows, Go and Python backends, and Next.js web apps.',
   openGraph: {
-    title: 'Padlan Alqinsi (alqinsidev) - Software Engineer',
+    title: 'Padlan Alqinsi | Full-Stack AI Engineer',
     description:
-      "Padlan Alqinsi (alqinsidev) - Software Engineer specializing in scalable solutions, AI integration, and modern web applications. Let's turn your ideas into reality.",
+      'Full-Stack AI Engineer building LLM and RAG workflows, Go and Python backends, and Next.js web apps.',
     url: 'https://alqinsidev.net',
-    siteName: 'Padlan Alqinsi (alqinsidev) - Software Engineer',
-    images: [
-      {
-        url: 'https://firebasestorage.googleapis.com/v0/b/alqinsidev-project.appspot.com/o/static-assets%2FOG%20Image.png?alt=media&token=e7011339-58ed-48ef-82cc-8a4fc850ddb4',
-        width: 1200,
-        height: 630,
-        alt: 'Padlan Alqinsi OG Image',
-      },
-    ],
+    siteName: 'Padlan Alqinsi',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Padlan Alqinsi | Full-Stack AI Engineer',
+    description:
+      'Full-Stack AI Engineer building LLM and RAG workflows, Go and Python backends, and Next.js web apps.',
   },
 }
 
@@ -71,13 +68,12 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${montserrat.className} ${jetbrainsMono.variable} antialiased`}
+        className={`${montserrat.className} ${jetbrainsMono.variable} bg-white text-gray-800 antialiased`}
       >
         <MotionConfig reducedMotion='user'>
           <Navbar />
           {children}
           <Footer />
-          <ResumeFab />
         </MotionConfig>
       </body>
     </html>

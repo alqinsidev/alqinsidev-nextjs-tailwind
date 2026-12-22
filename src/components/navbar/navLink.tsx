@@ -8,10 +8,10 @@ const NavLink = ({ link }: { link: UrlLink }) => {
   const pathname = usePathname()
   const active = pathname === link.url
 
-  const className = `rounded-xl border-2 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+  const className = `rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
     active
-      ? 'border-b-4 border-sky-300 border-b-sky-400 bg-sky-100 text-sky-700'
-      : 'border-transparent text-gray-600 hover:bg-sky-50 hover:text-sky-600'
+      ? 'border-sky-200 bg-sky-50 text-sky-700'
+      : 'border-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900'
   }`
 
   if (link.url.startsWith('http')) {

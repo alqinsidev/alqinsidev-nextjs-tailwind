@@ -1,15 +1,15 @@
-import { Metadata } from "next";
+import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: 'Portfolio',
   description:
-    "Explore Padlan Alqinsi's portfolio, showcasing a diverse range of software engineering projects and skills.",
-};
+    'AI assistants, high-traffic Go backends, and web and mobile apps built by Padlan Alqinsi.',
+}
 
 export default function PortfolioLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
-  return <>{children}</>;
+  return <>{children}</>
 }

@@ -202,18 +202,27 @@ const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({
         </div>
         <div>
           <h2 className='text-base font-extrabold text-gray-800'>
-            Get my virtual assistance at the ease of your hand
+            Interactive AI Assistant Sandbox
           </h2>
           <p className='text-[11px] font-extrabold uppercase tracking-wider text-sky-700'>
-            AI Chatbot Powered by Gemini AI
+            Streaming Q&amp;A Powered by Gemini
           </p>
         </div>
       </div>
 
       <div className='rounded-2xl border-2 border-sky-200 border-b-4 border-b-sky-300 bg-sky-50 p-4 text-sm leading-relaxed text-gray-600'>
-        Leveraging the power of{' '}
-        <span className='font-bold text-gray-800'>Gemini Pro</span>, you can ask
-        my virtual chatbot assistant for digging some information of me!
+        Powered by <span className='font-bold text-gray-800'>Gemini</span>{' '}
+        streaming over SSE. Ask about my experience, stack, or projects, or try
+        the latest version at{' '}
+        <a
+          href='https://mavis.alqinsidev.net'
+          target='_blank'
+          rel='noopener noreferrer'
+          className='font-extrabold text-sky-700 underline hover:text-sky-800'
+        >
+          mavis.alqinsidev.net
+        </a>
+        .
       </div>
 
       <div className='w-full overflow-hidden rounded-3xl border-2 border-sky-300 border-b-4 border-b-sky-400 bg-white shadow-sm'>
@@ -282,14 +291,16 @@ const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({
       </div>
 
       <p className='text-xs leading-relaxed text-gray-600'>
-        Another related project to Gemini AI, you can access it on my{' '}
+        Explore another Gemini backend experiment in my{' '}
         <a
           href='https://github.com/alqinsidev/go-gemini-sandbox'
           target='_blank'
+          rel='noopener noreferrer'
           className='font-extrabold text-sky-700 hover:underline'
         >
-          repo
+          Go Gemini Sandbox repo
         </a>
+        .
       </p>
     </motion.section>
   )

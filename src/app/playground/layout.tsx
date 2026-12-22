@@ -1,14 +1,15 @@
-import { Metadata } from "next";
+import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: 'Playground',
-    description: 'Engage with Padlan Alqinsi\'s AI-powered chatbot, built using Gemini Models, and explore a dynamic conversational experience.',
-  };
+  title: 'AI Playground',
+  description:
+    'Interactive Gemini chat and custom FAQ sandbox built by Padlan Alqinsi.',
+}
 
 export default function PlaygroundLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
-  return <>{children}</>;
+  return <>{children}</>
 }
