@@ -159,7 +159,7 @@ export default async function Home() {
               </div>
               <Link
                 href='/portfolio'
-                className='tactile-press inline-flex items-center gap-2 self-start rounded-2xl border-2 border-b-4 border-sky-200 border-b-sky-300 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 hover:bg-sky-50 md:self-auto'
+                className='pill-btn pill-btn-secondary self-start px-5 py-2.5 md:self-auto'
               >
                 All Projects
                 <FaArrowRight size={11} aria-hidden />
@@ -246,18 +246,18 @@ export default async function Home() {
             <div className='flex shrink-0 flex-wrap gap-3.5'>
               <a
                 href={LINKS.email}
-                className='tactile-press inline-flex items-center gap-2 rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 bg-sky-500 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-sky-400'
+                className='pill-btn pill-btn-primary px-6 py-3.5'
               >
-                <FaEnvelope size={13} aria-hidden />
+                <FaEnvelope size={12} aria-hidden />
                 Email Me
               </a>
               <a
                 href={LINKS.mavis}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='tactile-press inline-flex items-center gap-2 rounded-2xl border-2 border-b-4 border-yellow-500 border-b-yellow-600 bg-yellow-400 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-gray-800 hover:bg-yellow-300'
+                className='pill-btn pill-btn-secondary px-6 py-3.5'
               >
-                <FaRobot size={14} aria-hidden />
+                <FaRobot size={13} aria-hidden />
                 Ask MAVIS
               </a>
             </div>

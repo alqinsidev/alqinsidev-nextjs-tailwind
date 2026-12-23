@@ -73,9 +73,9 @@ const Navbar = () => {
               href={LINKS.resume}
               target='_blank'
               rel='noopener noreferrer'
-              className='tactile-press ml-3 inline-flex items-center gap-2 rounded-xl border-2 border-b-4 border-yellow-500 border-b-yellow-600 bg-yellow-400 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-gray-800 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+              className='pill-btn pill-btn-accent ml-3 px-4 py-2'
             >
-              <FaFileLines size={13} aria-hidden />
+              <FaFileLines size={12} aria-hidden />
               Resume
             </a>
           </nav>
@@ -156,9 +156,9 @@ const Navbar = () => {
                 target='_blank'
                 rel='noopener noreferrer'
                 onClick={() => setOpen(false)}
-                className='tactile-press mt-2 inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-b-4 border-yellow-500 border-b-yellow-600 bg-yellow-400 py-3.5 text-center text-sm font-extrabold uppercase tracking-wider text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+                className='pill-btn pill-btn-accent mt-2 w-full py-3.5'
               >
-                <FaFileLines size={14} aria-hidden />
+                <FaFileLines size={13} aria-hidden />
                 Resume (PDF)
               </a>
             </nav>

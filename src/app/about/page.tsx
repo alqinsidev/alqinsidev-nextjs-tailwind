@@ -1,13 +1,13 @@
 'use client'
 import Link from 'next/link'
 import {
+  FaArrowRight,
   FaBrain,
   FaCode,
   FaCubes,
   FaDatabase,
   FaFlask,
   FaGraduationCap,
-  FaLayerGroup,
   FaMicrochip,
   FaPython,
   FaServer,
@@ -154,10 +154,10 @@ const AboutPage = () => {
             <div className='mt-8'>
               <Link
                 href='/portfolio'
-                className='tactile-press inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 bg-sky-500 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-sky-400'
+                className='pill-btn pill-btn-primary px-6 py-3.5'
               >
-                <FaLayerGroup size={13} aria-hidden />
                 Explore Projects
+                <FaArrowRight size={12} aria-hidden />
               </Link>
             </div>
           </motion.div>
@@ -180,6 +180,16 @@ const AboutPage = () => {
               <SkillTile key={skill.name} {...skill} />
             ))}
           </div>
+
+          <figure className='mt-14 max-w-2xl border-l-4 border-sky-500 pl-6'>
+            <p className='font-mono text-[11px] font-bold uppercase tracking-widest text-gray-400'>
+              Rule I Work By
+            </p>
+            <blockquote className='mt-2 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl'>
+              &ldquo;Don&apos;t let AI ship things you don&apos;t
+              understand.&rdquo;
+            </blockquote>
+          </figure>
         </div>
       </section>
 

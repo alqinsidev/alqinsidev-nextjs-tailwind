@@ -4,11 +4,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
+  FaArrowRight,
   FaEnvelope,
   FaGithub,
-  FaLayerGroup,
   FaLinkedin,
-  FaRobot,
 } from 'react-icons/fa6'
 import { LINKS } from '@/lib/links'
 
@@ -37,21 +36,17 @@ const HomeHero = () => {
           </p>
 
           <div className='mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start'>
-            <Link
-              href='/portfolio'
-              className='tactile-press inline-flex items-center justify-center gap-2.5 rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 bg-sky-500 px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-white hover:bg-sky-400'
-            >
-              <FaLayerGroup size={14} aria-hidden />
+            <Link href='/portfolio' className='pill-btn pill-btn-primary px-6 py-3.5'>
               View Projects
+              <FaArrowRight size={12} aria-hidden />
             </Link>
             <a
               href={LINKS.mavis}
               target='_blank'
               rel='noopener noreferrer'
-              className='tactile-press inline-flex items-center justify-center gap-2.5 rounded-2xl border-2 border-b-4 border-sky-200 border-b-sky-300 bg-white px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-sky-700 hover:bg-sky-50'
+              className='pill-btn pill-btn-secondary px-6 py-3.5'
             >
-              <FaRobot size={15} aria-hidden />
-              Ask MAVIS
+              Ask MAVIS About Me
             </a>
           </div>
 

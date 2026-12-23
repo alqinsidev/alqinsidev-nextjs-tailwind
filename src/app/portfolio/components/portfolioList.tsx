@@ -42,17 +42,15 @@ export default function PortfolioList({ projects }: { projects: Project[] }) {
               role='tab'
               aria-selected={active}
               onClick={() => setFilter(item.key)}
-              className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
-                active
-                  ? 'tactile-press border-2 border-b-4 border-sky-600 border-b-sky-700 bg-sky-500 font-extrabold uppercase tracking-wider text-white'
-                  : 'border border-gray-200 bg-white text-gray-600 hover:border-sky-200 hover:bg-sky-50/70 hover:text-sky-700'
+              className={`pill-btn px-4 py-2 ${
+                active ? 'pill-btn-primary' : 'pill-btn-neutral'
               }`}
             >
               {item.label}
               <span
-                className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
+                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
                   active
-                    ? 'bg-sky-600 text-white'
+                    ? 'bg-sky-600/80 text-white'
                     : 'bg-gray-100 text-gray-500'
                 }`}
               >

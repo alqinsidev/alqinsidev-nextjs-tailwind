@@ -11,10 +11,8 @@ const fadeIn = {
   ready: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 }
 
-const primaryCls =
-  'inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press'
-const ghostCls =
-  'inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-2xl bg-white hover:bg-gray-50 text-gray-700 text-xs font-extrabold uppercase tracking-wider border-2 border-gray-200 border-b-4 border-b-gray-300 tactile-press'
+const primaryCls = 'pill-btn pill-btn-primary px-5 py-2.5'
+const ghostCls = 'pill-btn pill-btn-secondary px-5 py-2.5'
 
 const ProjectCard = ({ project }: { project: Project }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
