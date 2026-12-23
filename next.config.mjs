@@ -1,5 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/playground',
+        destination: 'https://mavis.alqinsidev.net',
+        permanent: true,
+      },
+    ]
+  },
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [
