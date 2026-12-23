@@ -1,487 +1,106 @@
-# DESIGN.md — alqinsidev.net Tactile Redesign
+# DESIGN.md — alqinsidev.net Tactile Design System
 
-Design storyboard + token spec for the full "tactile" (Duolingo-physicality) revamp.
-Source of truth: `/Users/padlanalqinsi/Downloads/alqinsidev_net_tactile_design_system_storybook.html`
-Visual reference: `prototype/tactile-revamp.html`
+Living design system spec for `alqinsidev.net` (and companion brand reference for `mavis.alqinsidev.net`).
 
 ---
 
-## 1. Intent
+## 1. Intent & Aesthetic
 
-Replace the current flat/gradient portfolio UI with a tactile, playful "3D ledge" look. Every
-interactive surface sits on a visible 4px bottom edge (`border-b-4` + darker bottom border) and
-physically presses down on click. Zero custom colors — Tailwind v3 default palette only. No new
-dependencies. Existing content and data flow (Firebase `/api/portfolio`, `/api/gemini/*`) stay
-untouched.
+Calm, airy senior-engineering product craft paired with subtle tactile physicality (Duolingo press-feel meets Stripe/Linear restraint). Every interactive control and primary card has a crisp tactile lip, while supporting elements stay flat and borderless so content breathes.
 
-## 2. Audience
-
-Visitors/recruiters browsing a personal portfolio: primary persona is a hiring manager or fellow
-engineer skimming for (a) who Padlan is, (b) proof of engineering work, (c) how to reach him or get
-his resume. Secondary audience: the site owner (Padlan) who maintains content in Firebase.
-
-## 3. Design Vision & Principles
-
-1. **Physicality** — every button/card/tile is a "key" or "chip" with a 4px ledge. Hover lifts
-   (`translateY(-1px)` press / `-3px` card), active press pushes down (`translateY(3px)` + ledge
-   collapses to 2px).
-2. **Playful restraint** — Duolingo-style chunkiness via `font-extrabold uppercase tracking-wider`,
-   rounded-2xl/3xl corners, and the two-tone logo. No sparkles, no glow, no invented metrics.
-3. **Zero custom colors** — only Tailwind v3 default `sky`, `yellow`, `gray` steps. New shades are
-   forbidden; the token table below is closed.
-4. **Two fonts only** — Montserrat for everything, JetBrains Mono for code/tech tags/status.
-5. **Full-page section rhythm** — stacked sections each carry a distinct canvas tint and a
-   `border-b-4` separator; footer closes with a dark `bg-gray-800` block.
+- **Closed Tailwind v3 palette only:** `sky`, `yellow`, `gray`, `white` — zero custom hex themes or gradients.
+- **Two fonts only:** **Montserrat** for all UI & prose, **JetBrains Mono** strictly for metrics, tags, timestamps, and micro-metadata.
+- **Zero blur glows or gimmicks:** No `blur-3xl` halos, no glassmorphism blur cards, no macOS traffic-light dots, no `//` code-comment gimmicks.
 
 ---
 
-## 4. Design Tokens
+## 2. The 20/80 Tactile Rule
 
-### 4.1 Surface + Border + Text tokens
+Reserve tactile depth for the 20% of elements that carry primary interaction or card structure; keep the other 80% flat and quiet:
 
-Every surface is `{surface} {border} {text}`. Hover steps included where defined.
-
-| Token | Surface | Border | Text | Role |
-|---|---|---|---|---|
-| **Primary Sky Action** | `bg-sky-500` `hover:bg-sky-400` | `border-2 border-sky-600 border-b-4 border-b-sky-700` | `text-white` | Main CTAs, primary buttons, active nav pill |
-| **Sky Tinted Canvas** | `bg-sky-50` | `border-2 border-sky-200 border-b-4 border-b-sky-300` | `text-sky-800` | Hero backdrop, MAVIS section chrome |
-| **Navbar Sky Accent** | `bg-sky-300` | `border-2 border-sky-400 border-b-4 border-b-sky-500` | `text-sky-950` | Mobile full-screen drawer, secondary highlights |
-| **Warm Yellow Accent** | `bg-yellow-400` `hover:bg-yellow-300` | `border-2 border-yellow-500 border-b-4 border-b-yellow-600` | `text-gray-800` | Resume FAB, featured badge, `dev` logo pill |
-| **About Warm Canvas** | `bg-yellow-50` | `border-2 border-yellow-200 border-b-4 border-b-yellow-300` | `text-gray-800` | About section, skill-tile backdrop |
-| **Tactile Surface Card** | `bg-white` | `border-2 border-gray-200 border-b-4 border-b-gray-300` | `text-gray-700` | ProjectCard, experience nodes, base card |
-| **Footer Dark Block** | `bg-gray-800` | `border-t-4 border-gray-950` | `text-gray-100` | Root footer |
-
-**Footer note:** the footer uses a *top* ledge (`border-t-4 border-gray-950`) because it is the
-page's bottom edge — there is nothing below it to cast a shadow onto. The dark "code snippet" card
-variant (used inside gray-800 surfaces) is `border-2 border-gray-700 border-b-4 border-b-gray-950`.
-
-### 4.2 Status badge / sub-pill variants
-
-| Variant | Classes |
+| Layer | Treatment |
 |---|---|
-| **Featured (yellow)** | `px-3 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-xs font-extrabold uppercase tracking-wider` |
-| **Sky status** | `px-3 py-1 rounded-xl bg-sky-100 border-b-2 border-sky-300 text-sky-700 text-xs font-extrabold uppercase tracking-wider` |
-| **Mono tech tag** | `px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold` |
-| **LVL badge** | `px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold` |
+| **Action Buttons** (CTAs, filter pills, Resume pill) | Full pill (`.pill-btn`, `rounded-full`) with 1px matching border + crisp **3px `box-shadow` tactile lip** (no dark 2px outer outline). Depresses `2px` on `:active`. |
+| **Brand Logo & Footer Tiles** | Two-tone tactile `alqinsi` (`sky-500`) + `dev` (`yellow-300`) pill with `border-2 border-b-4` + `.tactile-press`. |
+| **Top-Level Cards** (Capabilities, Projects, Skills, Milestones) | Solid `bg-white`, crisp **1px `border`** top/sides + **`border-b-4`** tactile bottom ledge, generous `p-7 lg:p-8`, hover lift via `.tactile-card`. |
+| **Section Dividers** | Clean **1px hairline** (`border-b border-gray-200/80`, `border-sky-200/70`, `border-yellow-200/70`) — never `border-b-4`. |
+| **Supporting UI** (Stats, Tech Tags, Eyebrows, Role Callouts, Icon Tiles) | **Borderless:** typographic metrics with `divide-x`, flat soft-tinted tags (`bg-sky-50/90` or `bg-gray-100/90`), plain uppercase eyebrows, `border-l-2 border-sky-400` role accents. |
 
 ---
 
-## 5. Typography Scale
+## 3. Color & Surface Tokens
 
-Fonts (via `next/font/google`): **Montserrat** weights 400/500/600/700/800/900, **JetBrains Mono**
-weights 500/700. Root body `text-gray-700`.
-
-| Role | Classes |
-|---|---|
-| Hero Display (H1) | `text-4xl md:text-6xl font-extrabold tracking-tight text-gray-800 leading-tight` |
-| Section Heading (H2) | `text-3xl md:text-4xl font-extrabold tracking-tight text-gray-800` |
-| Card Title (H3) | `text-xl md:text-2xl font-extrabold text-gray-800` |
-| Body Lead | `text-base md:text-lg font-normal text-gray-600 leading-relaxed` |
-| Body Small | `text-sm font-normal text-gray-600 leading-relaxed` |
-| Chunky UI Label / Nav | `text-xs font-extrabold uppercase tracking-wider` |
-| Mono Tag / Status | `font-mono text-xs font-bold uppercase tracking-widest text-gray-500` |
-| Mono Micro | `font-mono text-[10px] font-bold uppercase tracking-widest` |
-
----
-
-## 6. Tactile Physics CSS
-
-Add to `src/app/globals.css` verbatim (no Tailwind keyframes needed):
-
-```css
-.tactile-press {
-  transition: transform 90ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 150ms ease,
-    border-color 150ms ease;
-}
-.tactile-press:hover {
-  transform: translateY(-1px);
-}
-.tactile-press:active {
-  transform: translateY(3px);
-  border-bottom-width: 2px !important;
-  margin-bottom: 2px;
-}
-
-.tactile-card {
-  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    border-color 160ms ease;
-}
-.tactile-card:hover {
-  transform: translateY(-3px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tactile-press,
-  .tactile-card {
-    transition: none;
-  }
-}
-```
-
-Also restore `-webkit-tap-highlight-color: transparent;` on `body` and set
-`body { background-color: #f8fafc; }` (Tailwind `slate-50`).
+| Token | Classes | Role |
+|---|---|---|
+| **Sky Canvas** | `bg-sky-50` (`#F0F9FF`) + `border-b border-sky-200/70` | Hero sections (`/` and `/portfolio`), Contact CTA band, Experience band |
+| **Warm Yellow Canvas** | `bg-yellow-50/70` + `border-b border-yellow-200/70` | About intro band, Home "Across the Stack" band |
+| **Pure White Canvas** | `bg-white` + `border-b border-gray-200/80` | Impact metrics strip, Featured Work, Portfolio grid, Core Stack |
+| **Dark Footer** | `bg-gray-800` + `border-t border-gray-700` | Root footer with `text-white`, `text-gray-300`, `text-gray-400` (WCAG AA compliant) |
+| **Primary Pill** | `.pill-btn .pill-btn-primary` (`#0EA5E9` fill, `0 3px 0 #0284C7` lip + soft sky shadow) | Primary CTAs (`View Projects`, `Email Me`, `Live Demo`, active filter) |
+| **Secondary Pill** | `.pill-btn .pill-btn-secondary` (`#FFFFFF` fill, `1px #BAE6FD` border, `0 3px 0 #E0F2FE` lip, `#0284C7` text) | Secondary CTAs (`Ask My AI (MAVIS)`, `All Projects`, `Read Case Study`) |
+| **Neutral Pill** | `.pill-btn .pill-btn-neutral` (`#FFFFFF` fill, `1px #E5E7EB` border, `0 3px 0 #E5E7EB` lip, `#374151` text) | Inactive filter pills |
+| **Accent Yellow Pill** | `.pill-btn .pill-btn-accent` (`#FACC15` fill, `0 3px 0 #CA8A04` lip, `#111827` text) | Sticky Navbar `Resume` CTA |
+| **Category Badge** | `rounded-lg bg-yellow-100 px-2.5 py-1 text-xs font-bold text-yellow-800` | Project lead category tag, `Current` timeline pill |
+| **Tech Tag** | `rounded-lg bg-sky-50/90 px-2.5 py-1 font-mono text-xs font-medium text-sky-700` | Borderless stack chips (muted variant: `bg-gray-100/90 text-gray-600`) |
 
 ---
 
-## 7. Storyboard / Flow
+## 4. Typography & Spatial Scale
 
-```mermaid
-flowchart TD
-  N[Navbar — fixed, h-20, white, border-b-4 sky-200] --> H[Home / landing]
-  N --> A[About]
-  N --> P[Portfolio]
-  N --> PG[Playground]
-  H --> |scroll| A
-  A --> |scroll| P
-  P --> |scroll| PG
-  F[Footer — gray-800, border-t-4 gray-950] <--> |all pages| N
-  R[Resume FAB — fixed bottom-right, yellow, all pages] -.-> |tooltip| D[Download resume PDF]
-
-  subgraph Mobile
-    N --> |hamburger| MD[Full-screen sky-300 drawer]
-    MD --> |tap link / Escape| N
-  end
-
-  subgraph Portfolio
-    PC[ProjectCard] --> |Read more| MOD[ProjectDetailModal]
-  end
-```
-
-Routing is real routes (not anchors): `/`, `/about`, `/portfolio`, `/playground`. The prototype's
-`#top/#about/#projects/#playground` anchors are prototype-only; production uses `next/link`.
+- **Fonts:** `Montserrat` (`400–900`, `--font-montserrat`) + `JetBrains Mono` (`500, 700`, `--font-jetbrains-mono`) attached to `<body>` in `src/app/layout.tsx`.
+- **Type Scale:**
+  - Hero H1: `text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-gray-900`
+  - Page H1: `text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900`
+  - Section H2: `text-2xl md:text-4xl font-extrabold tracking-tight text-gray-900`
+  - Card H3: `text-lg md:text-2xl font-extrabold text-gray-900`
+  - Body Lead: `text-base md:text-lg leading-relaxed text-gray-600`
+  - Body Copy: `text-sm md:text-base leading-relaxed text-gray-600`
+  - Eyebrow: `text-xs font-bold uppercase tracking-widest text-sky-600` (or `text-yellow-700` on yellow canvas)
+  - Metric Figure: `font-mono text-3xl md:text-4xl font-bold tracking-tight text-sky-600`
+- **Spatial Rhythm:**
+  - Max width: `max-w-6xl mx-auto px-6 md:px-8`
+  - Section vertical padding: `py-20 md:py-28` (hero: `py-16 md:py-24 lg:py-28`, metrics strip: `py-12 md:py-16`)
+  - Grid gaps: `gap-6 lg:gap-8` (skill tiles: `gap-5 lg:gap-6`)
+  - Card internal padding: `p-7 lg:p-8` (portfolio cards: `p-7 md:p-9 lg:p-10`)
 
 ---
 
-## 8. Page-by-Page Storyboard
+## 5. Tactile Physics CSS (`src/app/globals.css`)
 
-### 8.0 Shared layout shell
-
-- `<body class="antialiased">` — add `antialiased`.
-- `<Navbar />` fixed top, `<Footer />` fixed flow at bottom, `{children}` between, Resume FAB
-  rendered once in `layout.tsx` (not per-page).
-
-### 8.1 Home (`src/app/page.tsx`)
-
-Section order:
-1. **Hero** — `bg-sky-50 border-b-4 border-sky-200`. Container
-   `max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20 flex flex-col lg:flex-row items-center justify-between gap-10`.
-   Left: status chip → H1 → lead → two CTAs. Right: portrait card.
-2. **About/Skills strip** — `bg-yellow-50 border-b-4 border-yellow-200` (same composition as About
-   page skills grid; reuse the SkillTile component).
-3. **Featured Projects** — `bg-white border-b-4 border-gray-200`, heading + 3-col grid of
-   ProjectCard.
-4. **MAVIS Playground teaser** — `bg-sky-100 border-b-4 border-sky-300`, the MAVIS chat card
-   (shared component), max-w-xl centered.
-
-Responsive: hero stacks column on mobile (`flex-col`, center text) → row on `lg:`. Skills grid
-`grid-cols-1 sm:grid-cols-2`. Projects `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`.
-
-Interaction: hero CTAs `tactile-press`; cards `tactile-card`.
-
-### 8.2 About (`src/app/about/page.tsx`)
-
-- Canvas: `bg-yellow-50 border-b-4 border-yellow-200`.
-- Container `max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16`.
-- Layout `flex flex-col lg:flex-row gap-10`:
-  - Left (`lg:w-1/2`): H2 "PADLAN ALQINSI", role line `text-sm font-bold uppercase tracking-wider text-yellow-700`,
-    4 body paragraphs `text-sm text-gray-600 leading-relaxed`.
-  - Right (`lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start`): 6 SkillTile cards.
-- The current standalone portrait image is replaced by the skill grid (the portrait lives in the
-  Home hero). See Open Questions §13.
-
-### 8.3 Portfolio (`src/app/portfolio/page.tsx`)
-
-- Section 1 (intro): `bg-sky-50 border-b-4 border-sky-200`. Two-column on `md:`: left banner image
-  (keep existing Firebase SVG), right H1 "MY PORTFOLIO" + 2 intro paragraphs.
-- Section 2 (grid): `bg-white border-b-4 border-gray-200`. `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5`
-  of ProjectCard, fed by `/api/portfolio` (unchanged data flow).
-- Resume FAB moved to `layout.tsx` (global).
-
-### 8.4 Playground (`src/app/playground/page.tsx`)
-
-- Canvas: `bg-sky-100 border-b-4 border-sky-300`.
-- Two sections stacked:
-  1. **MAVIS chat** (PersonalBotSection) — `max-w-xl mx-auto` MAVIS card (shared component).
-  2. **FAQ chat** (CustomFaqSection) — same card shell, plus FAQ management sidebar
-     (`lg:w-1/4`) on desktop, stacked on mobile.
-- Keep the streaming Gemini logic and `sendGTMEvent` untouched — restyle only.
+- **`.pill-btn`**: `rounded-full`, `text-xs font-extrabold uppercase tracking-[0.06em]`, springy `100ms` lift (`-1px` on hover, `+2px` press down collapsing bottom shadow lip from `3px` → `1px`), `2px solid #0ea5e9` `:focus-visible` ring.
+- **`.tactile-press`**: Used for two-tone logo, mobile menu buttons, modal close button, and footer social tiles (`-1px` hover, `+3px` press).
+- **`.tactile-card`**: Subtle `160ms` `-3px` hover lift on clickable/featured cards. Keep Framer Motion `y` transforms on an outer wrapper so inline `transform: none` never blocks `.tactile-card:hover`.
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` disables CSS transitions, paired with `<MotionConfig reducedMotion='user'>` in root layout.
 
 ---
 
-## 9. Shared Components
+## 6. Page Architecture
 
-### 9.1 Navbar (`src/components/navbar/navbar.tsx`)
-
-```text
-<header class="fixed top-0 left-0 right-0 z-50 h-20 bg-white/95 backdrop-blur-sm border-b-4 border-sky-200">
-  <div class="max-w-6xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-3">
-    [two-tone logo link]   [desktop nav]   [hamburger md:hidden]
-```
-
-- Logo (clickable, `tactile-press`):
-  `flex items-center rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 overflow-hidden font-extrabold text-base md:text-lg tracking-tight`
-  - `alqinsi` pill: `bg-sky-500 text-white px-2.5 py-1 md:px-3`
-  - `dev` pill: `bg-yellow-300 text-gray-800 px-2 md:px-2.5 py-1`
-- Desktop nav (`hidden md:flex items-center gap-2`):
-  - Active: `px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-700 border-2 border-sky-300 border-b-4 border-b-sky-400`
-  - Inactive: `px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider text-gray-600 border-2 border-transparent hover:text-sky-600 hover:bg-sky-50`
-- Hamburger (`md:hidden`, `tactile-press`):
-  `p-3 rounded-2xl bg-sky-100 text-sky-700 border-2 border-sky-200 border-b-4 border-b-sky-300`
-- Nav links: Home `/`, About `/about`, Portfolio `/portfolio`, Playground `/playground`.
-
-### 9.2 Mobile sky drawer
-
-Replaces the current animated hamburger overlay. `AnimatePresence` + slide, `bg-sky-300`.
-
-```text
-<AnimatePresence>
-  {open && (
-    <motion.div  initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}}
-                 transition={{type:"spring", stiffness:300, damping:30}}
-                 class="fixed inset-0 z-[60] bg-sky-300 flex flex-col p-5 md:hidden"
-                 role="dialog" aria-modal="true" aria-label="Menu">
-      [header row: logo + close button]
-      [nav: stacked full-width white tactile buttons]
-      [footer: font-mono micro "alqinsidev.net"]
-```
-
-- Close button: `p-3 rounded-2xl bg-white text-sky-700 border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press`
-- Nav buttons:
-  `w-full py-3.5 rounded-2xl bg-white text-sky-700 text-center font-extrabold text-sm uppercase tracking-wider border-2 border-sky-400 border-b-4 border-b-sky-600 tactile-press`
-- Footer label: `text-center font-mono text-[11px] font-bold uppercase tracking-widest text-sky-900`
-- Drawer closes on: link tap, close button, `Escape`, backdrop click.
-
-### 9.3 Footer (`src/components/footer/footer.tsx`)
-
-```text
-<footer class="bg-gray-800 border-t-4 border-gray-950 text-gray-200">
-  <div class="max-w-6xl mx-auto px-4 md:px-6 py-12 flex flex-col items-center gap-5">
-    [two-tone logo] [5 social tiles] [mono copyright]
-```
-
-- Social tile: `w-11 h-11 rounded-xl bg-gray-700 border-2 border-gray-600 border-b-4 border-b-gray-900 flex items-center justify-center tactile-press`
-  hover text: LinkedIn `hover:text-blue-400`, GitHub `hover:text-white`, Instagram
-  `hover:text-pink-400`, X `hover:text-sky-400`, Email `hover:text-red-400`.
-- Copyright: `font-mono text-[11px] uppercase tracking-widest text-gray-400` → `© 2026 alqinsidev.net`.
-
-### 9.4 Resume FAB (global, in `layout.tsx`)
-
-```text
-<div class="fixed bottom-6 right-4 md:right-6 z-40 flex items-center gap-3 group">
-  [tooltip: hidden md:block, AnimatePresence on hover/focus]
-  [yellow medallion link]
-```
-
-- Tooltip: `px-4 py-2 rounded-2xl bg-gray-800 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-gray-700 border-b-4 border-b-gray-950 whitespace-nowrap`
-  (text "Check my printed portfolio!"; `group-hover`/`group-focus-within` reveal).
-- Medallion (`<a>`): `w-14 h-14 rounded-full bg-yellow-400 hover:bg-yellow-300 text-gray-800 border-2 border-yellow-500 border-b-4 border-b-yellow-600 flex items-center justify-center shadow-lg tactile-press`
-  with `FaFileLines` icon (`react-icons/fa`).
-- href stays the existing Google Drive resume URL.
+- **Global Shell (`layout.tsx`, `navbar.tsx`, `footer.tsx`):**
+  - Sticky `h-20` white navbar (`border-b border-gray-200/80 bg-white/90 backdrop-blur-md`): two-tone `alqinsi dev` logo left; calm `Home`, `About`, `Portfolio`, `MAVIS AI` links + yellow `.pill-btn-accent` `Resume` pill right. Full-screen `bg-sky-50` accessible mobile drawer (`Escape` close, scroll lock, focus restoration).
+  - Horizontal split `bg-gray-800` footer (name, role, email left; tactile social icon tiles + copyright right). No floating `ResumeFab`.
+- **Home (`/`):**
+  1. `HomeHero` (`bg-sky-50`): `Senior Full-Stack AI Engineer` pill, headline, concrete proof paragraph, 2 pill CTAs (`View Projects →`, `Ask My AI (MAVIS)`), inline LinkedIn/GitHub/Email links, framed portrait card (`Bandung, Indonesia · Remote / Onsite`).
+  2. Impact Metrics Strip (`bg-white`): borderless 4-column typographic strip (`600K+`, `2M+`, `17K`, `7+`) with `lg:divide-x`.
+  3. Across the Stack (`bg-yellow-50/70`): 3 equal tactile pillar cards (`AI & RAG Systems`, `Backend Services`, `Web & Mobile Apps`).
+  4. Recent Work (`bg-white`): top 3 projects from Firebase RTDB (`SteveAI`, `SIPGN`, `JABAR AI`), uniform heights (`line-clamp-3`), up to 3 muted mono tags, deep-linked `/portfolio#<slug>` links.
+  5. Contact Band (`bg-sky-50/70`): white tactile panel with 2 pill CTAs (`Email Me`, `Ask MAVIS AI`).
+- **Portfolio (`/portfolio`):**
+  - Hero (`bg-sky-50`): text left (`Selected Projects`), bespoke 4:3 isometric illustration right (`/images/portfolio-hero.jpg`).
+  - Filter bar (`role="group"` + `aria-pressed` pill tabs with counts): `All Projects`, `AI & LLM`, `Backend & Scale`, `Full-Stack & Mobile`.
+  - Project cards: 2-column **7/5 desktop grid** (content + editorial `border-l-2` `My Role` callout + naturally-sized `.pill-btn` actions left; `Carousel` or full-bleed local `/images/*.jpg` showcase right).
+  - Case Study Modal (`ProjectDetailModal`): clean white header (no traffic-light dots), `max-w-2xl` readable markdown body, `Escape` + backdrop close, automatic focus move & opener restoration.
+- **About (`/about`):**
+  1. Intro (`bg-yellow-50/70`): centered `max-w-2xl` bio, 4 inline/2x2 metrics, `Explore Projects →` pill CTA.
+  2. Core Stack (`bg-white`): 3×2 grid of `SkillTile` cards (single-line mono sub-tags on desktop & mobile) + standalone `border-l-4 border-sky-500` `"Rule I Work By"` blockquote.
+  3. Experience (`bg-sky-50/60`): `Journey` serpentine timeline (`lg+`, `PAD_Y = 145`, outer `-translate-y-1/2` wrapper) / left-rail vertical list (`<lg`, zero left-edge clipping).
+- **OpenGraph (`/opengraph-image`):** Statically prerendered `1200×630` card via `next/og` mirroring the `sky-50` canvas, two-tone `alqinsi dev` badge, `Senior Full-Stack AI Engineer` pill, and 3-metric white tactile card.
 
 ---
 
-## 10. Component Inventory (exact classes)
+## 7. Illustration Style Guide (`public/images/*.jpg`)
 
-### TactileButton (variants + sizes)
-
-Base: `inline-flex items-center justify-center gap-2.5 font-extrabold uppercase tracking-wider tactile-press cursor-pointer select-none`
-
-| Variant | Classes |
-|---|---|
-| primary | `bg-sky-500 hover:bg-sky-400 text-white border-2 border-sky-600 border-b-4 border-b-sky-700` |
-| secondary | `bg-white hover:bg-sky-50 text-sky-600 border-2 border-sky-200 border-b-4 border-b-sky-300` |
-| accent | `bg-yellow-400 hover:bg-yellow-300 text-gray-800 border-2 border-yellow-500 border-b-4 border-b-yellow-600` |
-| ghost | `bg-transparent hover:bg-gray-100 text-gray-600 border-2 border-transparent hover:border-gray-200` |
-
-| Size | Classes |
-|---|---|
-| sm | `px-4 py-2 text-xs rounded-xl` |
-| md | `px-6 py-3 text-sm rounded-2xl` |
-| lg | `px-8 py-4 text-base rounded-2xl` |
-
-### Two-tone logo
-
-`flex items-center rounded-2xl border-2 border-sky-600 border-b-4 border-b-sky-700 overflow-hidden font-extrabold text-base md:text-lg tracking-tight`
-— `alqinsi`: `bg-sky-500 text-white px-2.5 py-1 md:px-3` — `dev`: `bg-yellow-300 text-gray-800 px-2 md:px-2.5 py-1`
-
-### ProjectCard
-
-```text
-<article class="flex flex-col justify-between rounded-3xl bg-white p-6 border-2 border-gray-200 border-b-4 border-b-gray-300 hover:border-sky-400 hover:border-b-sky-500 tactile-card">
-  <div>
-    [badge: yellow-300 or sky-100 status pill]
-    <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-2">{name}</h3>
-    <p class="text-sm font-normal text-gray-600 leading-relaxed mb-5">{summary}</p>
-  </div>
-  <div>
-    [tech tags: flex flex-wrap gap-2 mb-5]
-    <div class="flex items-center gap-3 pt-4 border-t-2 border-gray-100">
-      [Live Demo button: primary, flex-1] [Code button: ghost, flex-1]
-```
-
-- Live Demo: `flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press`
-- Code: `inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white hover:bg-gray-50 text-gray-700 text-xs font-extrabold uppercase tracking-wider border-2 border-gray-200 border-b-4 border-b-gray-300 tactile-press`
-- Read-more modal trigger: `text-sky-600 hover:underline cursor-pointer font-bold` inside contribution block.
-- Existing `Carousel` stays but re-styled: arrows become `tactile-press` white tiles; indicators
-  `bg-sky-500` active / `bg-gray-300` idle; image container `rounded-2xl border-2 border-gray-200 border-b-4 border-b-gray-300`.
-
-### SkillTile
-
-```text
-<div class="rounded-2xl bg-white border-2 border-yellow-300 border-b-4 border-b-yellow-400 p-4 flex items-center justify-between gap-3 tactile-card">
-  <div class="flex items-center gap-3">
-    <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 border-2 border-sky-200 flex items-center justify-center text-base">[icon]</div>
-    <div>
-      <div class="text-sm font-extrabold text-gray-800">{name}</div>
-      <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">{category}</div>
-    </div>
-  </div>
-  <span class="px-2.5 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-[10px] font-extrabold">LVL {n}</span>
-</div>
-```
-
-Skills (from prototype): Golang Services (LVL 5), TypeScript & Next.js (LVL 4), Python &
-Automation (LVL 5), C/C++/C# (LVL 4), LLM & RAG Pipelines (LVL 4), Docker & Kubernetes (LVL 4).
-
-### MAVIS chat card (shared)
-
-```text
-<div class="max-w-xl mx-auto w-full rounded-3xl bg-white border-2 border-sky-300 border-b-4 border-b-sky-400 overflow-hidden shadow-sm">
-  [header  ] <div class="bg-sky-50 border-b-2 border-sky-200 px-5 py-3.5 flex items-center justify-between">
-               [avatar w-10 h-10 rounded-2xl bg-sky-500 border-b-4 border-sky-700 text-white] [name + status]
-               [Clear: px-3 py-1.5 rounded-xl bg-white text-gray-600 border-2 border-gray-200 border-b-4 border-b-gray-300 text-[11px] font-extrabold uppercase tactile-press]
-  [feed    ] <div class="p-5 space-y-3.5 h-72 overflow-y-auto bg-white" aria-live="polite">
-  [presets ] <div class="px-5 py-2.5 bg-sky-50/70 border-t-2 border-sky-100 flex flex-wrap gap-2"> (pill buttons)
-  [input   ] <form class="p-3.5 bg-white border-t-2 border-gray-100 flex items-center gap-2">
-```
-
-- Status dot: `w-2 h-2 rounded-full bg-sky-500` next to `Online` label
-  `text-[11px] font-bold text-sky-700`.
-- User bubble: `max-w-[82%] px-4 py-3 rounded-2xl bg-sky-500 text-white border-2 border-sky-600 border-b-4 border-b-sky-700 text-xs md:text-sm font-semibold`
-- Assistant bubble: `max-w-[85%] px-4 py-3 rounded-2xl bg-gray-100 text-gray-800 border-2 border-gray-200 border-b-4 text-xs md:text-sm leading-relaxed`
-- Preset pill: `px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 border-b-4 border-b-sky-300 text-[11px] font-extrabold tactile-press`
-- Input: `flex-1 px-4 py-2.5 rounded-2xl bg-gray-50 border-2 border-gray-200 focus:border-sky-400 focus:bg-white focus:outline-none text-xs font-bold text-gray-700`
-- Send: `px-5 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white border-2 border-sky-600 border-b-4 border-b-sky-700 text-xs font-extrabold uppercase tracking-wider tactile-press`
-
-### ProjectDetailModal + FAQ Modal
-
-- Overlay: `fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4`
-- Panel: `w-full max-w-[820px] max-h-[90vh] bg-white rounded-3xl border-2 border-gray-300 border-b-4 border-b-gray-400 overflow-hidden shadow-xl`
-- Keep macOS-style titlebar (red/yellow/green dots) but titlebar becomes
-  `flex items-center justify-between bg-gray-100 px-4 py-2 border-b-2 border-gray-200`.
-- Close buttons become `tactile-press` tiles.
-
-### FAQ management sidebar (CustomFaqSection)
-
-- Card: `rounded-2xl bg-white border-2 border-gray-200 border-b-4 border-b-gray-300 p-6`
-- "Add New FAQ": primary TactileButton `md` full width.
-- FAQ list item: `border-2 border-gray-200 border-b-4 border-b-gray-300 rounded-xl p-3 bg-gray-50`
-
----
-
-## 11. Motion Spec
-
-**Primary press physics = CSS classes** (`.tactile-press`, `.tactile-card`) — no JS, reduced-motion
-safe. framer-motion is kept ONLY for entrance/exit + the existing animations, not duplicated for
-press.
-
-| Where | framer-motion mapping |
-|---|---|
-| TactileButton (if JS press desired instead of CSS) | `whileHover={{y:-1}}` `whileTap={{y:3}}` `transition={{type:"spring", stiffness:600, damping:30}}` |
-| Resume FAB | `whileHover={{scale:1.1, y:-2}}` `whileTap={{scale:0.95, y:2}}` (spring 600/30) |
-| ProjectCard / SkillTile lift | prefer `.tactile-card` CSS; framer equiv `whileHover={{y:-3}}` |
-| Hero entrance | keep existing variants (fade/x), retime to `duration: 0.6` max |
-| Carousel crossfade | `AnimatePresence mode="wait"`, opacity only, `duration:0.3` |
-
-**AnimatePresence applies at:**
-1. Mobile drawer (slide x 100%→0, spring 300/30).
-2. Resume FAB tooltip (opacity + x 20→0, `duration:0.2`).
-3. Carousel image swap (opacity crossfade).
-4. Chat bubbles (`opacity` fade, bot delay `0.3`).
-
-**Reduced motion:** wrap app in `<MotionConfig reducedMotion="user">` in `layout.tsx`; CSS already
-handles `.tactile-press`/`.tactile-card` via the media query.
-
----
-
-## 12. Accessibility
-
-- **Contrast:** `text-gray-700` on `bg-white` (7:1+), `text-gray-800` on `bg-yellow-300`/`bg-sky-100`
-  (7:1+), `text-white` on `bg-sky-500` (4.6:1 — use for large/bold text and buttons only), white on
-  `bg-gray-800` (10:1+). Do not use `text-gray-400` for meaningful copy on white.
-- **Focus:** all buttons/links keep default focus ring AND add `focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 focus-visible:outline-offset-2`.
-  Never remove outline without a visible replacement.
-- **Reduced motion:** `.tactile-*` transitions off via CSS; `MotionConfig reducedMotion="user"` for framer.
-- **Drawer keyboard:** `Escape` closes; `aria-expanded` on hamburger; `role="dialog" aria-modal="true"`
-  on drawer; focus moves to close button on open, returns to hamburger on close; body scroll locked
-  (`overflow-hidden`).
-- **Modal keyboard:** keep existing `Escape`/Enter handling; add focus trap; `aria-modal`.
-- **Touch targets:** minimum 44×44px — all tiles/buttons above meet or exceed (hamburger `p-3`,
-  social `w-11 h-11`, FAB `w-14 h-14`).
-- **Images:** keep descriptive `alt` text. No decorative emoji in copy (the FAQ banner emoji 👋 is
-  removed).
-
----
-
-## 13. Migration Notes (current → tactile)
-
-| Current | Tactile target |
-|---|---|
-| `bg-gradient-to-b from-sky-200 to-sky-100` (Home hero) | `bg-sky-50 border-b-4 border-sky-200` |
-| `font-bold` / `font-extralight` scattered | `font-extrabold` + `tracking-tight` (headings) / `font-normal text-gray-600` (body) |
-| `rounded-lg` buttons | `rounded-2xl` + `border-2 border-b-4` ledge |
-| `bg-sky-600` resume FAB (portfolio page) | yellow-400 FAB, moved to `layout.tsx`, global |
-| Navbar hamburger (animated bars + bg-sky-300 overlay) | sky-300 full-screen drawer with white tactile buttons |
-| Navbar links `Home/About/Portfolio/MAVIS AI` | `Home/About/Portfolio/Playground` |
-| `NavLink` active `bg-gray-700` | `bg-sky-100 text-sky-700 border-sky-300 border-b-4 border-b-sky-400` |
-| Footer text links only | gray-700 tactile social tiles + logo + mono copyright |
-| `Badge` `bg-gray-400` pill | mono tech tag `bg-sky-50 ... font-mono` |
-| `ChatBuble` gradient bubbles + "AI" avatar | sky/gray tactile bubbles (avatar optional) |
-| `Modal` flat border | `border-2 border-gray-300 border-b-4 border-b-gray-400 rounded-3xl` |
-| Montserrat weight 400 only (`layout.tsx`) | Montserrat 400–900 + JetBrains Mono via `next/font/google` |
-| `globals.css` bare directives | + `.tactile-press` / `.tactile-card` / reduced-motion / body bg |
-
-**Do not change:** `/api/portfolio` fetch, `/api/gemini/*` streaming, `sendGTMEvent`, Firebase
-content, `domain/response.ts` types, metadata/GTM in `layout.tsx`.
-
----
-
-## 14. Engineering Handoff — Files
-
-**Create**
-- `src/components/ui/TactileButton.tsx` — variants/sizes above.
-- `src/components/ui/Logo.tsx` — two-tone logo.
-- `src/components/ui/ResumeFab.tsx` — yellow FAB + tooltip (global).
-- `src/components/ui/SkillTile.tsx` — skill tile.
-- `src/components/ui/MavisChatCard.tsx` — shared chat card shell (header/feed/presets/input).
-
-**Modify**
-- `src/app/globals.css` — tactile CSS + body styles.
-- `src/app/layout.tsx` — add JetBrains Mono + Montserrat weights, `antialiased`,
-  `<MotionConfig reducedMotion="user">`, render `<ResumeFab />`, keep GTM/metadata.
-- `src/components/navbar/navbar.tsx` — tactile navbar + drawer.
-- `src/components/navbar/navLink.tsx` — tactile active/inactive pills.
-- `src/components/footer/footer.tsx` — tactile dark footer.
-- `src/components/modal.tsx` — tactile panel.
-- `src/components/carousel/carousel.tsx` — tactile arrows/indicators/frame.
-- `src/app/page.tsx` — hero + section rhythm (Home).
-- `src/app/about/page.tsx` — bio + skills grid.
-- `src/app/portfolio/page.tsx` — intro + card grid, remove inline FAB.
-- `src/app/portfolio/components/projectCard.tsx` — tactile card, badges, buttons.
-- `src/app/portfolio/components/projectDetailModal.tsx` — tactile panel.
-- `src/app/playground/page.tsx` — canvas tint + spacing.
-- `src/app/playground/components/personalBotSection.tsx` — use MavisChatCard.
-- `src/app/playground/components/customFaqSection.tsx` — tactile FAQ card + sidebar + modal.
-- `src/app/playground/components/chatBuble.tsx` — tactile bubbles.
-
----
-
-## 15. Resolved Decisions
-
-1. **Nav "MAVIS AI" external link** → footer tile only. Nav stays Home/About/Portfolio/Playground.
-2. **About portrait** → drop from About. Portrait lives only in Home hero.
-3. **Home scope** → full one-page scroll: Hero → About strip → Projects grid → MAVIS teaser.
-4. **Tooltip copy** → "Check my printed portfolio!".
-5. **MAVIS card height** → unify both chat cards on `h-72` feed height.
-6. **LVL badges** → keep playful "LVL n" gamification labels.
+All custom portfolio visuals (`portfolio-hero.jpg`, `steveai-showcase.jpg`, `sipgn-showcase.jpg`, `mavis-showcase.jpg`) follow one unified art direction:
+- 4:3 landscape, 2.5D clean tactile product aesthetic (Duolingo meets Linear).
+- Uniform `#F0F9FF` (`bg-sky-50`) background edge-to-edge so `object-contain` blends seamlessly without borders or cropping.
+- Only `#FFFFFF` cards, `#0EA5E9`/`#38BDF8` sky connectors, `#FDE047`/`#FACC15` yellow accents, soft slate shadows, and **zero text or numbers**.

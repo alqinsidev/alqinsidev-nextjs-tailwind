@@ -1,64 +1,69 @@
 # AGENTS.md
 
-Personal portfolio site. Next.js 16 App Router + React 19 + TypeScript + Tailwind 3. Content and Gemini prompts live in Firebase Realtime Database, fetched over REST from server route handlers. No ORM, no tests, no CI.
+Personal portfolio site (`alqinsidev.net`) for Padlan Alqinsi — Senior Full-Stack AI Engineer. Next.js 16 App Router + React 19 + TypeScript + Tailwind 3. Portfolio project data lives in Firebase Realtime Database (`/portfolio.json`) as the single source of truth, fetched server-side with 5-minute ISR (`revalidate = 300`). Interactive AI chat lives in the sibling app (`alqinsidev-mavis` at `https://mavis.alqinsidev.net`); `/playground` permanently redirects (`308`) there. No ORM, no tests, no CI.
 
 ## Commands
 
 ```bash
-yarn dev            # dev server, :3000
-yarn build          # next build (verified working)
-yarn start          # serve production build
-yarn format:fix     # prettier --write
-npx tsc --noEmit    # type check — the only reliable check
+corepack yarn dev       # dev server, :3000
+corepack yarn build     # next build (verified working)
+corepack yarn start     # serve production build
+corepack yarn format:fix  # prettier --write
+npx tsc --noEmit        # type check — the only reliable check
 ```
 
 `yarn lint` is broken: `next lint` was removed in Next 16, and `.eslintrc.json` fails to load (plugin cycle between `eslint-config-next` and `@typescript-eslint`). Do not run it expecting a result; if lint matters, fix the config first (`next/core-web-vitals` + flat config for ESLint 9) as its own change.
 
-`yarn` is not installed on this machine; use `corepack enable` or `npx`. `yarn.lock` is the source of truth for deps.
+`yarn` is not installed globally on this machine; use `corepack yarn` or `npx`. `yarn.lock` is the source of truth for deps.
 
 ## Map
 
 ```
-src/app/layout.tsx          root metadata, Montserrat, GTM, Cloudflare beacon, Navbar/Footer
-src/app/page.tsx            landing
-src/app/{about,portfolio,playground}/   page + own layout.tsx
-src/app/api/portfolio/      GET projects from Firebase
-src/app/api/gemini/chat/    POST non-streaming answer
-src/app/api/gemini/stream/  POST SSE stream, data: {"text":…} … data: [DONE]
-src/app/api/gemini/config/  GET prompts, strips api_key
-src/components/             navbar, footer, modal, carousel
-src/domain/response.ts      Project, Asset
-src/services/gemini.ts      server-side model factory (not imported by routes — see below)
-src/services/gemini-client.ts  browser fetch wrappers for the API routes
+src/app/layout.tsx              root metadata (alternates.canonical, OG/Twitter), Montserrat + JetBrains Mono, guarded GTM/CF beacon, Navbar/Footer
+src/app/opengraph-image.tsx     statically prerendered 1200x630 tactile OG share card (next/og)
+src/app/globals.css             Tailwind directives + .pill-btn / .tactile-press / .tactile-card physics
+src/app/page.tsx                Home (RSC, revalidate = 300): hero, impact strip, Across the Stack, Recent Work top 3, contact CTA
+src/app/about/                  About page + layout: intro, Core Stack (6 tiles), "Rule I Work By" quote, serpentine Journey
+src/app/portfolio/              Portfolio page (RSC, revalidate = 300) + layout + components (portfolioList, projectCard, projectDetailModal)
+src/app/api/portfolio/route.ts  GET projects via getPortfolioProjects()
+src/components/home/HomeHero.tsx  hero section (client motion)
+src/components/navbar/          fixed Navbar (two-tone logo, links, yellow Resume pill, accessible mobile drawer) + NavLink
+src/components/footer/          horizontal split dark footer (identity + social icon tiles)
+src/components/carousel/        project image carousel (handles full-bleed /images/* visuals vs remote screenshots)
+src/components/ui/              Journey (serpentine desktop lg+ / vertical mobile timeline), SkillTile
+src/domain/response.ts          Project, Asset interfaces
+src/lib/links.ts                centralized external URLs (resume, mavis, linkedin, github, x, email)
+src/services/portfolio.ts       server-only Firebase RTDB loader, slugifyProject(), inferProjectCategory()
+public/images/                  local 4:3 showcase assets (portfolio-hero.jpg, steveai-showcase.jpg, sipgn-showcase.jpg, mavis-showcase.jpg)
 ```
 
 Alias `@/*` → `src/*`.
 
 ## Rules for changes
 
-- Client components need `"use client"`. Route handlers and `services/gemini.ts` must stay server-only.
-- Never import `@google/generative-ai` into a client component; go through `/api/gemini/*` via `gemini-client.ts`.
-- Never expose `GENAI_API_KEY` or `REALTIME_DB_URL` to the client. Only `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_CF_BEACON_TOKEN` are public. `api_key` in Firebase `gemini` node is stripped by `/api/gemini/config` — do not stop stripping it.
+- Client components need `"use client"`. `src/services/portfolio.ts` and `src/app/api/*` must stay server-only.
+- Never expose `REALTIME_DB_URL` to the client. Only `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_CF_BEACON_TOKEN` are public.
+- Portfolio content lives in Firebase RTDB (`/portfolio.json`) as the single source of truth — do not hardcode project entries in code.
+- Keep `alternates: { canonical: './' }` in root `metadata` (never hardcode `<link rel='canonical'>` in `<head>`).
+- Keep `/playground` → `https://mavis.alqinsidev.net` `308` redirect in `next.config.mjs`.
 - New remote image hosts must be added to `images.remotePatterns` in `next.config.mjs`, or `next/image` throws.
 - SVGs import as React components via `@svgr/webpack` (rules for both Turbopack and webpack in `next.config.mjs`); append `?url` for a plain URL.
+- Follow `DESIGN.md` (closed `sky`/`yellow`/`gray` palette, 20/80 tactile rule, `.pill-btn` buttons, Montserrat + JetBrains Mono).
 - Prettier: no semicolons, single quotes including JSX, trailing commas, 2 spaces, 80 cols, `prettier-plugin-tailwindcss`. Match surrounding file even where it drifts from the config.
 
 ## Known debt (leave alone unless asked)
 
-- Gemini model setup, safety settings, and generation config are duplicated in `src/services/gemini.ts`, `api/gemini/chat/route.ts`, and `api/gemini/stream/route.ts`. Routes are what the UI uses.
-- Model default mismatch: `gemini.ts` uses `gemini-2.0-flash-exp`, routes use `gemini-2.0-flash`. `GEMINI_MODEL_NAME` should be set in env.
-- `.env.example` still lists `NEXT_PUBLIC_*` names; runtime reads unprefixed `REALTIME_DB_URL`, `GENAI_API_KEY`, `GEMINI_MODEL_NAME`.
-- `popmotion` is a redundant dependency alongside `framer-motion`.
-- 26 files fail `yarn format` check.
+- `.env.example` still lists legacy `NEXT_PUBLIC_*` and Gemini names; runtime reads unprefixed `REALTIME_DB_URL` plus optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_CF_BEACON_TOKEN`.
+- Unused dependencies still in `package.json`: `@google/generative-ai`, `remark-breaks`, and `popmotion` (redundant alongside `framer-motion`).
+- `next.config.mjs` sets `images.dangerouslyAllowLocalIP: true`.
+- Several files fail `yarn format` check.
 
 ## Env
 
 | Name                          | Scope                                             |
 | ----------------------------- | ------------------------------------------------- |
 | `REALTIME_DB_URL`             | server, Firebase RTDB base URL, no trailing slash |
-| `GENAI_API_KEY`               | server, Google AI Studio key                      |
-| `GEMINI_MODEL_NAME`           | server, defaults to `gemini-2.0-flash`            |
-| `NEXT_PUBLIC_GA_ID`           | public                                            |
+| `NEXT_PUBLIC_GA_ID`           | public, optional                                  |
 | `NEXT_PUBLIC_CF_BEACON_TOKEN` | public, optional                                  |
 
 `.env` and `.env*.local` are gitignored. Do not commit them.
