@@ -237,7 +237,8 @@ const CustomFaqSection: React.FC<CustomFaqSectionProps> = ({ geminiConfig }) => 
           >
             {chatConversation.length === 0 ? (
               <p className='mt-4 text-center text-sm font-bold text-gray-500'>
-                Try me by add new pairs of FAQ!
+                Add a few custom Q&amp;A pairs on the right, then test your
+                grounded assistant here.
               </p>
             ) : (
               chatConversation.map((msg, idx) => (

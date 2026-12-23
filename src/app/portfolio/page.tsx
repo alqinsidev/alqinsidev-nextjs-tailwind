@@ -1,87 +1,47 @@
-/* eslint-disable react/no-unescaped-entities */
-'use client'
-import { Project } from '@/domain/response'
-import React, { useState, useEffect } from 'react'
-import ProjectCard from './components/projectCard'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { getPortfolioProjects } from '@/services/portfolio'
+import PortfolioList from './components/portfolioList'
 
-const rightVariants = {
-  start: { opacity: 0, x: 20 },
-  end: { opacity: 1, x: 0, transition: { duration: 0.6 } },
-}
-const leftVariants = {
-  start: { opacity: 0, x: -20 },
-  end: { opacity: 1, x: 0, transition: { duration: 0.6 } },
-}
+export const revalidate = 300
 
-const PortfolioPage = () => {
-  const [portfolios, setPortfolios] = useState<Project[]>([])
-
-  useEffect(() => {
-    getData()
-  }, [])
-
-  async function getData() {
-    const res = await fetch('/api/portfolio')
-    if (!res.ok) {
-      throw new Error('Failed to fetch data')
-    }
-    const data = await res.json()
-    setPortfolios(data)
-  }
+export default async function PortfolioPage() {
+  const portfolios = await getPortfolioProjects()
 
   return (
-    <div className='w-full flex flex-col'>
-      <section className='bg-sky-50 border-b-4 border-sky-200 pt-20'>
-        <div className='max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16 flex flex-col md:flex-row items-center gap-8 md:gap-12'>
-          <motion.div
-            variants={leftVariants}
-            initial='start'
-            animate='end'
-            className='w-full md:w-1/2 flex justify-center'
-          >
-            <Image
-              src={'https://firebasestorage.googleapis.com/v0/b/alqinsidev-project.appspot.com/o/static-assets%2Fportfolio-banner.svg?alt=media&token=bff577d2-19af-4870-8c60-7fee72b731d6'}
-              width={600}
-              height={500}
-              alt='Portfolio banner illustration'
-              priority
-              className='w-full h-auto max-w-[600px] max-h-[500px] object-contain'
-              sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px'
-            />
-          </motion.div>
-          <motion.div
-            variants={rightVariants}
-            initial='start'
-            animate='end'
-            className='w-full md:w-1/2 flex flex-col justify-center'
-          >
-            <h1 className='text-3xl md:text-4xl font-extrabold tracking-tight text-gray-800 mb-4 text-center md:text-left'>
-              MY PORTFOLIO
+    <main className='flex w-full flex-col'>
+      <section className='border-b border-sky-200/70 bg-sky-50 pt-20'>
+        <div className='mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-16 md:flex-row md:gap-16 md:px-8 md:py-24'>
+          <div className='flex w-full flex-col justify-center text-center md:w-7/12 md:text-left'>
+            <p className='text-xs font-bold uppercase tracking-widest text-sky-600'>
+              Portfolio
+            </p>
+            <h1 className='mt-3 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl'>
+              Selected Projects
             </h1>
-            <p className='text-sm md:text-base text-gray-600 leading-relaxed mb-3 text-center md:text-left'>
-              Welcome to my portfolio section, as a software engineer let me
-              introduce you some valuable work's of mine
+            <p className='mx-auto mt-5 max-w-lg text-base leading-relaxed text-gray-600 md:mx-0'>
+              AI assistants, high-traffic Go backends, and web and mobile apps I
+              have built and shipped.
             </p>
-            <p className='text-sm md:text-base text-gray-600 leading-relaxed text-center md:text-left'>
-              Keep visit this page, I'm constantly expanding my portfolio with
-              new and exciting projects, so be sure to check back and explore
-              the full range of my capabilities.
-            </p>
-          </motion.div>
+          </div>
+          <div className='flex w-full justify-center md:w-5/12'>
+            <Image
+              src='/images/portfolio-hero.jpg'
+              width={640}
+              height={480}
+              alt='Full-Stack AI architecture connecting LLM intelligence, API services, and web interfaces'
+              priority
+              className='h-auto w-full max-w-[460px] rounded-3xl object-contain'
+              sizes='(max-width: 768px) 100vw, (max-width: 1200px) 42vw, 460px'
+            />
+          </div>
         </div>
       </section>
 
-      <section className='bg-white border-b-4 border-gray-200'>
-        <div className='mx-auto flex max-w-6xl flex-col gap-10 px-4 py-12 md:px-6'>
-          {portfolios.map((project: Project) => (
-            <ProjectCard project={project} key={project.name} />
-          ))}
+      <section className='border-b border-gray-200/80 bg-white'>
+        <div className='mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-24'>
+          <PortfolioList projects={portfolios} />
         </div>
       </section>
-    </div>
+    </main>
   )
 }
-
-export default PortfolioPage

@@ -1,14 +1,9 @@
 import { NextResponse } from 'next/server'
+import { getPortfolioProjects } from '@/services/portfolio'
 
 export async function GET() {
   try {
-    const res = await fetch(`${process.env.REALTIME_DB_URL}/portfolio.json`)
-    
-    if (!res.ok) {
-      throw new Error('Failed to fetch portfolio data')
-    }
-    
-    const data = await res.json()
+    const data = await getPortfolioProjects()
     return NextResponse.json(data)
   } catch (error) {
     console.error('Error fetching portfolio data:', error)

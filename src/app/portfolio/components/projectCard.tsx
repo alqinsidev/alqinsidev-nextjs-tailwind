@@ -3,105 +3,143 @@ import Carousel from '@/components/carousel/carousel'
 import { Asset, Project } from '@/domain/response'
 import { motion } from 'framer-motion'
 import React, { useState } from 'react'
+import { FaArrowUpRightFromSquare, FaCode, FaLayerGroup } from 'react-icons/fa6'
 import ProjectDetailModal from './projectDetailModal'
 
 const fadeIn = {
-  initial: { opacity: 0, x: 40 },
-  ready: { opacity: 1, x: 0, transition: { duration: 0.6 } },
+  initial: { opacity: 0, y: 12 },
+  ready: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 }
 
-const primaryCls =
-  'flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold uppercase tracking-wider border-2 border-sky-600 border-b-4 border-b-sky-700 tactile-press'
-const ghostCls =
-  'flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white hover:bg-gray-50 text-gray-700 text-xs font-extrabold uppercase tracking-wider border-2 border-gray-200 border-b-4 border-b-gray-300 tactile-press'
+const primaryCls = 'pill-btn pill-btn-primary px-5 py-2.5'
+const ghostCls = 'pill-btn pill-btn-secondary px-5 py-2.5'
 
 const ProjectCard = ({ project }: { project: Project }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const projectAssetsUrls = project.assets.map((a: Asset) => a.uri)
-  const urls = project as Project & {
-    demoUrl?: string
-    codeUrl?: string
-    url?: string
-    link?: string
-    repo?: string
-    github?: string
-  }
-  const demoHref = urls.demoUrl ?? urls.url ?? urls.link
-  const codeHref = urls.codeUrl ?? urls.repo ?? urls.github
+  const projectAssetsUrls = (project.assets || []).map((a: Asset) => a.uri)
+  const demoHref = project.demoUrl ?? project.url ?? project.link
+  const codeHref = project.codeUrl ?? project.repo ?? project.github
   const hasUrlButton = Boolean(demoHref || codeHref)
 
-  const [featured, ...restTags] = project.tags
+  const [featured, ...restTags] = project.tags || []
+  const anchorId =
+    project.slug ||
+    project.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
 
   const open = () => setIsModalOpen(true)
   const close = () => setIsModalOpen(false)
 
   return (
     <>
-      <motion.article
+      <motion.div
+        id={anchorId}
         variants={fadeIn}
         initial='initial'
         whileInView='ready'
-        viewport={{ once: true }}
-        className='flex flex-col justify-between rounded-3xl bg-white p-6 border-2 border-gray-200 border-b-4 border-b-gray-300 hover:border-sky-400 hover:border-b-sky-500 tactile-card'
+        viewport={{ once: true, amount: 0.15 }}
+        className='scroll-mt-28'
       >
-        <div>
-          {featured && (
-            <span className='inline-block mb-3 px-3 py-1 rounded-xl bg-yellow-300 border-b-2 border-yellow-500 text-gray-800 text-xs font-extrabold uppercase tracking-wider'>
-              {featured}
-            </span>
-          )}
-          <h3 className='text-xl md:text-2xl font-extrabold text-gray-800 mb-2'>
-            {project.name}
-          </h3>
-          <p className='text-sm font-normal text-gray-600 leading-relaxed mb-5'>
-            {project.summary}
-          </p>
-          <div className='w-full flex justify-center mb-5'>
-            <Carousel assets={projectAssetsUrls} delay={5000} />
+        <article className='tactile-card rounded-3xl border border-b-4 border-gray-200 border-b-gray-300 bg-white p-7 hover:border-sky-300 hover:border-b-sky-400 md:p-9 lg:p-10'>
+        <div className='grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12'>
+          {/* Content Column */}
+          <div className='flex flex-col lg:col-span-7'>
+            {featured && (
+              <div>
+                <span className='inline-block rounded-lg bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-800'>
+                  {featured}
+                </span>
+              </div>
+            )}
+
+            <h2 className='mt-3.5 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
+              {project.name}
+            </h2>
+
+            <p className='mt-3.5 max-w-prose text-sm leading-relaxed text-gray-600 md:text-base'>
+              {project.summary}
+            </p>
+
+            {project.contribution && (
+              <div className='mt-5 border-l-2 border-sky-400 pl-4 text-sm leading-relaxed text-gray-600'>
+                <span className='font-bold text-gray-900'>My Role: </span>
+                {project.contribution}
+              </div>
+            )}
+
+            <div className='mt-6 flex flex-wrap gap-2'>
+              {restTags.map((t: string) => (
+                <span
+                  key={t}
+                  className='rounded-lg bg-sky-50/90 px-2.5 py-1 font-mono text-xs font-medium text-sky-700'
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <div className='mt-7 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-6'>
+              {demoHref && (
+                <a
+                  href={demoHref}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className={primaryCls}
+                >
+                  Live Demo
+                  <FaArrowUpRightFromSquare size={11} aria-hidden />
+                </a>
+              )}
+              {codeHref && (
+                <a
+                  href={codeHref}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className={ghostCls}
+                >
+                  <FaCode size={12} aria-hidden />
+                  Code
+                </a>
+              )}
+              <button
+                type='button'
+                onClick={open}
+                className={hasUrlButton ? ghostCls : primaryCls}
+              >
+                Read Case Study
+              </button>
+            </div>
+          </div>
+
+          {/* Media Column */}
+          <div className='lg:col-span-5'>
+            {projectAssetsUrls.length > 0 ? (
+              <Carousel
+                assets={projectAssetsUrls}
+                delay={5000}
+                label={project.name}
+              />
+            ) : (
+              <div className='flex h-[260px] flex-col items-center justify-center rounded-2xl border border-sky-100 bg-sky-50/70 p-8 text-center md:h-[280px]'>
+                <div className='flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-2xl text-white'>
+                  <FaLayerGroup aria-hidden />
+                </div>
+                <p className='mt-4 text-xs font-bold uppercase tracking-widest text-sky-700'>
+                  {featured || 'Case Study'}
+                </p>
+                <p className='mt-2 max-w-xs text-sm font-semibold leading-relaxed text-gray-700'>
+                  {project.name}
+                </p>
+              </div>
+            )}
           </div>
         </div>
-        <div>
-          <div className='flex flex-wrap gap-2 mb-5'>
-            {restTags.map((t: string) => (
-              <span
-                key={t}
-                className='px-3 py-1 rounded-xl bg-sky-50 text-sky-700 border-2 border-sky-200 font-mono text-xs font-bold'
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className='flex items-center gap-3 pt-4 border-t-2 border-gray-100'>
-            {demoHref && (
-              <a
-                href={demoHref}
-                target='_blank'
-                rel='noopener noreferrer'
-                className={primaryCls}
-              >
-                Live Demo
-              </a>
-            )}
-            {codeHref && (
-              <a
-                href={codeHref}
-                target='_blank'
-                rel='noopener noreferrer'
-                className={ghostCls}
-              >
-                Code
-              </a>
-            )}
-            <button
-              onClick={open}
-              className={hasUrlButton ? ghostCls : primaryCls}
-            >
-              Read More
-            </button>
-          </div>
-        </div>
-      </motion.article>
+        </article>
+      </motion.div>
+
       {isModalOpen && (
         <ProjectDetailModal
           project={project}

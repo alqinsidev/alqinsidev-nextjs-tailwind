@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FaBars, FaXmark } from 'react-icons/fa6'
+import { FaBars, FaFileLines, FaXmark } from 'react-icons/fa6'
 import NavLink from './navLink'
+import { LINKS } from '@/lib/links'
 
 export interface UrlLink {
   url: string
@@ -16,7 +17,7 @@ const url: UrlLink[] = [
   { url: '/', label: 'Home' },
   { url: '/about', label: 'About' },
   { url: '/portfolio', label: 'Portfolio' },
-  { url: 'https://mavis.alqinsidev.net', label: 'MAVIS AI', target: '_blank' },
+  { url: LINKS.mavis, label: 'MAVIS AI', target: '_blank' },
 ]
 
 const Navbar = () => {
@@ -50,38 +51,47 @@ const Navbar = () => {
 
   return (
     <>
-      <header className='fixed left-0 right-0 top-0 z-50 h-20 border-b-4 border-sky-200 bg-white/95 backdrop-blur-sm'>
-      <div className='mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 md:px-6'>
-        <Link
-          href='/'
-          className='tactile-press flex items-center overflow-hidden rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 text-base font-extrabold tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:text-lg'
-        >
-          <span className='bg-sky-500 px-2.5 py-1 text-white md:px-3'>
-            alqinsi
-          </span>
-          <span className='bg-yellow-300 px-2 py-1 text-gray-800 md:px-2.5'>
-            dev
-          </span>
-        </Link>
+      <header className='fixed left-0 right-0 top-0 z-50 h-20 border-b border-gray-200/80 bg-white/90 backdrop-blur-md'>
+        <div className='mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-6 md:px-8'>
+          <Link
+            href='/'
+            className='tactile-press flex items-center overflow-hidden rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 text-base font-extrabold tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:text-lg'
+          >
+            <span className='bg-sky-500 px-2.5 py-1 text-white md:px-3'>
+              alqinsi
+            </span>
+            <span className='bg-yellow-300 px-2 py-1 text-gray-800 md:px-2.5'>
+              dev
+            </span>
+          </Link>
 
-        <nav className='hidden items-center gap-2 md:flex'>
-          {url.map((link) => (
-            <NavLink key={link.url} link={link} />
-          ))}
-        </nav>
+          <nav aria-label='Primary navigation' className='hidden items-center gap-1.5 md:flex'>
+            {url.map((link) => (
+              <NavLink key={link.url} link={link} />
+            ))}
+            <a
+              href={LINKS.resume}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='pill-btn pill-btn-accent ml-3 px-4 py-2'
+            >
+              <FaFileLines size={12} aria-hidden />
+              Resume
+            </a>
+          </nav>
 
-        <button
-          ref={hamburgerRef}
-          type='button'
-          aria-label='Open menu'
-          aria-expanded={open}
-          aria-controls='mobile-menu'
-          onClick={() => setOpen(true)}
-          className='tactile-press rounded-2xl border-2 border-b-4 border-sky-200 border-b-sky-300 bg-sky-100 p-3 text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:hidden'
-        >
-          <FaBars size={20} aria-hidden />
-        </button>
-      </div>
+          <button
+            ref={hamburgerRef}
+            type='button'
+            aria-label='Open menu'
+            aria-expanded={open}
+            aria-controls='mobile-menu'
+            onClick={() => setOpen(true)}
+            className='tactile-press rounded-2xl border-2 border-b-4 border-sky-200 border-b-sky-300 bg-sky-50 p-3 text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:hidden'
+          >
+            <FaBars size={18} aria-hidden />
+          </button>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -95,14 +105,14 @@ const Navbar = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className='fixed inset-0 z-[60] flex flex-col bg-sky-300 p-5 md:hidden'
+            className='fixed inset-0 z-[60] flex flex-col bg-sky-50 p-6 md:hidden'
           >
             <div className='flex items-center justify-between'>
-              <div className='flex items-center overflow-hidden rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 text-base font-extrabold tracking-tight md:text-lg'>
-                <span className='bg-sky-500 px-2.5 py-1 text-white md:px-3'>
+              <div className='flex items-center overflow-hidden rounded-2xl border-2 border-b-4 border-sky-600 border-b-sky-700 text-base font-extrabold tracking-tight'>
+                <span className='bg-sky-500 px-2.5 py-1 text-white'>
                   alqinsi
                 </span>
-                <span className='bg-yellow-300 px-2 py-1 text-gray-800 md:px-2.5'>
+                <span className='bg-yellow-300 px-2 py-1 text-gray-800'>
                   dev
                 </span>
               </div>
@@ -111,13 +121,13 @@ const Navbar = () => {
                 type='button'
                 aria-label='Close menu'
                 onClick={() => setOpen(false)}
-                className='tactile-press rounded-2xl border-2 border-b-4 border-sky-400 border-b-sky-600 bg-white p-3 text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+                className='tactile-press rounded-2xl border-2 border-b-4 border-gray-200 border-b-gray-300 bg-white p-3 text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
               >
-                <FaXmark size={20} aria-hidden />
+                <FaXmark size={18} aria-hidden />
               </button>
             </div>
 
-            <nav className='mt-8 flex flex-col gap-3'>
+            <nav aria-label='Mobile navigation' className='mt-10 flex flex-col gap-3'>
               {url.map((link) =>
                 link.url.startsWith('http') ? (
                   <a
@@ -126,7 +136,7 @@ const Navbar = () => {
                     target='_blank'
                     rel='noopener noreferrer'
                     onClick={() => setOpen(false)}
-                    className='tactile-press w-full rounded-2xl border-2 border-b-4 border-sky-400 border-b-sky-600 bg-white py-3.5 text-center text-sm font-extrabold uppercase tracking-wider text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+                    className='tactile-press w-full rounded-2xl border border-b-4 border-gray-200 border-b-gray-300 bg-white py-3.5 text-center text-sm font-bold text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
                   >
                     {link.label}
                   </a>
@@ -135,15 +145,25 @@ const Navbar = () => {
                     key={link.url}
                     href={link.url}
                     onClick={() => setOpen(false)}
-                    className='tactile-press w-full rounded-2xl border-2 border-b-4 border-sky-400 border-b-sky-600 bg-white py-3.5 text-center text-sm font-extrabold uppercase tracking-wider text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+                    className='tactile-press w-full rounded-2xl border border-b-4 border-gray-200 border-b-gray-300 bg-white py-3.5 text-center text-sm font-bold text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
                   >
                     {link.label}
                   </Link>
                 )
               )}
+              <a
+                href={LINKS.resume}
+                target='_blank'
+                rel='noopener noreferrer'
+                onClick={() => setOpen(false)}
+                className='pill-btn pill-btn-accent mt-2 w-full py-3.5'
+              >
+                <FaFileLines size={13} aria-hidden />
+                Resume (PDF)
+              </a>
             </nav>
 
-            <div className='mt-auto text-center font-mono text-[11px] font-bold uppercase tracking-widest text-sky-900'>
+            <div className='mt-auto text-center font-mono text-xs font-medium text-gray-500'>
               alqinsidev.net
             </div>
           </motion.div>
