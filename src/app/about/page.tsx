@@ -15,6 +15,7 @@ import {
 import { motion } from 'framer-motion'
 import SkillTile from '@/components/ui/SkillTile'
 import Journey, { Milestone } from '@/components/ui/Journey'
+import ThinkingFlow from '@/components/about/ThinkingFlow'
 
 const skills = [
   {
@@ -122,8 +123,8 @@ const AboutPage = () => {
               I turn manual work into software that ships. In 2026 I built
               SteveAI for an Australian financial advisory platform (turning
               live meetings into compliance-ready reports on AWS Bedrock) and
-              CDC data pipelines handling 600K+ daily events for Indonesia&apos;s
-              national nutrition program (SIPGN).
+              CDC data pipelines handling 600K+ daily events for
+              Indonesia&apos;s national nutrition program (SIPGN).
             </p>
             <p className='mt-4 text-base leading-relaxed text-gray-600'>
               Before this, I built Go microservices serving millions of users,
@@ -166,11 +167,41 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Core Stack Band */}
+      {/* How I Think Band */}
       <section className='border-b border-gray-200/80 bg-white'>
         <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
-          <div className='max-w-xl'>
+          <div className='max-w-2xl'>
             <p className='text-xs font-bold uppercase tracking-widest text-sky-600'>
+              Mindset
+            </p>
+            <h2 className='mt-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
+              How I Think
+            </h2>
+            <p className='mt-3 text-base leading-relaxed text-gray-600'>
+              Trace the problem flow first, wire away the repetitive steps, and
+              bring in AI where rigid rules stop.
+            </p>
+          </div>
+
+          <ThinkingFlow />
+
+          <figure className='mt-14 max-w-2xl border-l-4 border-sky-500 pl-6'>
+            <p className='font-mono text-[11px] font-bold uppercase tracking-widest text-gray-500'>
+              Rule I Work By
+            </p>
+            <blockquote className='mt-2 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl'>
+              &ldquo;Don&apos;t let AI ship things you don&apos;t
+              understand.&rdquo;
+            </blockquote>
+          </figure>
+        </div>
+      </section>
+
+      {/* Core Stack Band */}
+      <section className='border-b border-yellow-200/70 bg-yellow-50/70'>
+        <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
+          <div className='max-w-xl'>
+            <p className='text-xs font-bold uppercase tracking-widest text-yellow-700'>
               Tools
             </p>
             <h2 className='mt-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
@@ -182,16 +213,6 @@ const AboutPage = () => {
               <SkillTile key={skill.name} {...skill} />
             ))}
           </div>
-
-          <figure className='mt-14 max-w-2xl border-l-4 border-sky-500 pl-6'>
-            <p className='font-mono text-[11px] font-bold uppercase tracking-widest text-gray-500'>
-              Rule I Work By
-            </p>
-            <blockquote className='mt-2 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl'>
-              &ldquo;Don&apos;t let AI ship things you don&apos;t
-              understand.&rdquo;
-            </blockquote>
-          </figure>
         </div>
       </section>
 
