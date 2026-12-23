@@ -108,6 +108,23 @@ body {
   box-shadow: 0 1px 0 #d1d5db;
 }
 
+.pill-btn-dark {
+  background-color: #1f2937;
+  color: #ffffff;
+  border: 1px solid #1f2937;
+  box-shadow: 0 3px 0 #111827;
+}
+.pill-btn-dark:hover:not(:disabled) {
+  background-color: #374151;
+  border-color: #374151;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #111827;
+}
+.pill-btn-dark:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #111827;
+}
+
 .pill-btn-accent {
   background-color: #facc15;
   color: #111827;

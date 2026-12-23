@@ -23,7 +23,8 @@ src/app/layout.tsx              root metadata (alternates.canonical, OG/Twitter)
 src/app/opengraph-image.tsx     statically prerendered 1200x630 tactile OG share card (next/og)
 src/app/globals.css             Tailwind directives + .pill-btn / .tactile-press / .tactile-card physics
 src/app/page.tsx                Home (RSC, revalidate = 300): hero, impact strip, Across the Stack, Recent Work top 3, contact CTA
-src/app/about/                  About page + layout: intro, Core Stack (6 tiles), "Rule I Work By" quote, serpentine Journey
+src/app/about/                  About page + layout: intro, How I Think (ThinkingFlow + "Rule I Work By" quote), Core Stack (6 tiles), serpentine Journey
+src/components/about/ThinkingFlow.tsx  interactive Manual -> Automated workflow pipeline (client motion)
 src/app/portfolio/              Portfolio page (RSC, revalidate = 300) + layout + components (portfolioList, projectCard, projectDetailModal)
 src/app/api/portfolio/route.ts  GET projects via getPortfolioProjects()
 src/components/home/HomeHero.tsx  hero section (client motion)

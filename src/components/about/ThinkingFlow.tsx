@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode, useEffect, useRef, useState } from 'react'
+import { Fragment, ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import {
   FaArrowRight,
@@ -53,7 +53,7 @@ const SCENARIOS: Scenario[] = [
     manualMetric: '~45m / meeting',
     autoMetric: 'Ready in 30s',
     manualNote:
-      'Taking notes splits attention during calls, then takes another hour to clean up.',
+      'Taking notes splits attention during calls, then takes another ~45m to clean up.',
     steps: [
       {
         id: 'mt-1',
@@ -84,7 +84,7 @@ const SCENARIOS: Scenario[] = [
         manualTitle: 'Rewrite Notes',
         manualSub: 'Sort action items',
         thought:
-          'Extract decisions and action items that simple rules cannot catch.',
+          "Extract decisions and action items that simple rules can't catch.",
         icon: <FaBrain aria-hidden />,
         isAI: true,
       },
@@ -161,7 +161,7 @@ const SCENARIOS: Scenario[] = [
     label: 'Incident Triage',
     badge: 'Incident Flow',
     manualMetric: '~2 hrs / incident',
-    autoMetric: 'Root cause + Fix PR',
+    autoMetric: '~2m draft Fix PR',
     manualNote:
       'Users report bugs first, then engineers spend hours digging through logs.',
     steps: [
@@ -206,15 +206,15 @@ const SCENARIOS: Scenario[] = [
         manualTitle: 'Patch & Writeup',
         manualSub: 'Manual postmortem',
         thought:
-          'Send the alert with a draft fix PR so engineers do not start from scratch.',
+          "Send the alert with a draft fix PR so engineers don't start from scratch.",
         icon: <FaCodePullRequest aria-hidden />,
       },
     ],
   },
 ]
 
-const MANUAL_PREVIEW_MS = 2400
-const STEP_ADVANCE_MS = 1400
+const MANUAL_PREVIEW_MS = 1800
+const STEP_ADVANCE_MS = 1100
 
 function HorizontalWire({
   mode,
@@ -282,7 +282,7 @@ function HorizontalWire({
             className='block h-2.5 w-2.5 rounded-full border-2 border-white bg-sky-500 will-change-transform'
             initial={{ x: -5, opacity: 0 }}
             animate={{ x: 39, opacity: [0, 1, 1, 0] }}
-            transition={{ duration: 0.9, ease: 'easeInOut' }}
+            transition={{ duration: 0.95, ease: 'easeInOut' }}
           />
         </span>
       )}
@@ -356,7 +356,7 @@ function VerticalWire({
             className='block h-2.5 w-2.5 rounded-full border-2 border-white bg-sky-500 will-change-transform'
             initial={{ y: -5, opacity: 0 }}
             animate={{ y: 27, opacity: [0, 1, 1, 0] }}
-            transition={{ duration: 0.9, ease: 'easeInOut' }}
+            transition={{ duration: 0.95, ease: 'easeInOut' }}
           />
         </span>
       )}
@@ -366,12 +366,14 @@ function VerticalWire({
 
 const ThinkingFlow = () => {
   const prefersReducedMotion = useReducedMotion() ?? false
+  const patternId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(containerRef, { once: true, amount: 0.3 })
+  const isInView = useInView(containerRef, { once: true, amount: 0.1 })
 
   const [scenarioId, setScenarioId] = useState<ScenarioId>('meeting')
   const [mode, setMode] = useState<FlowMode>('manual')
   const [autoPlayPending, setAutoPlayPending] = useState(true)
+  const [triggeredByUser, setTriggeredByUser] = useState(false)
   const [runId, setRunId] = useState(0)
   // In Automated mode: steps 0..3 execute sequentially once, then settle at 3 (complete)
   const [execStep, setExecStep] = useState(0)
@@ -380,6 +382,7 @@ const ThinkingFlow = () => {
   const scenario =
     SCENARIOS.find((item) => item.id === scenarioId) ?? SCENARIOS[0]
   const isAuto = mode === 'automated'
+  const canAutoPlay = isInView || triggeredByUser
 
   // Respect reduced motion immediately without scroll wait or timed animations
   useEffect(() => {
@@ -394,7 +397,7 @@ const ThinkingFlow = () => {
   useEffect(() => {
     if (
       prefersReducedMotion ||
-      !isInView ||
+      !canAutoPlay ||
       !autoPlayPending ||
       mode !== 'manual'
     ) {
@@ -406,7 +409,7 @@ const ThinkingFlow = () => {
       setExecStep(0)
     }, MANUAL_PREVIEW_MS)
     return () => window.clearTimeout(timer)
-  }, [isInView, prefersReducedMotion, autoPlayPending, mode, runId])
+  }, [canAutoPlay, prefersReducedMotion, autoPlayPending, mode, runId])
 
   // Phase 2: once in Automated, run the pipeline once left-to-right (0 -> 1 -> 2 -> 3) and settle cleanly
   useEffect(() => {
@@ -421,14 +424,17 @@ const ThinkingFlow = () => {
       setExecStep((prev) => Math.min(prev + 1, scenario.steps.length - 1))
     }, STEP_ADVANCE_MS)
     return () => window.clearTimeout(timer)
-  }, [mode, execStep, prefersReducedMotion, scenario.steps.length])
+  }, [mode, execStep, runId, prefersReducedMotion, scenario.steps.length])
 
   const inspectedIndex = selectedStep ?? execStep
   const inspectedStep = scenario.steps[inspectedIndex]
   const showAutoProgress =
-    !isAuto && isInView && autoPlayPending && !prefersReducedMotion
+    !isAuto && canAutoPlay && autoPlayPending && !prefersReducedMotion
+  const announceLive = selectedStep !== null || (!autoPlayPending && !isAuto)
 
   const handleSelectScenario = (id: ScenarioId) => {
+    if (id === scenarioId) return
+    setTriggeredByUser(true)
     setScenarioId(id)
     setSelectedStep(null)
     if (prefersReducedMotion) {
@@ -443,6 +449,8 @@ const ThinkingFlow = () => {
   }
 
   const handleToggleMode = (nextMode: FlowMode) => {
+    if (nextMode === mode) return
+    setTriggeredByUser(true)
     setAutoPlayPending(false)
     setSelectedStep(null)
     setMode(nextMode)
@@ -453,13 +461,13 @@ const ThinkingFlow = () => {
   }
 
   const handleReplay = () => {
+    if (prefersReducedMotion) return
+    setTriggeredByUser(true)
     setSelectedStep(null)
     setExecStep(0)
     setMode('manual')
-    if (!prefersReducedMotion) {
-      setAutoPlayPending(true)
-      setRunId((prev) => prev + 1)
-    }
+    setAutoPlayPending(true)
+    setRunId((prev) => prev + 1)
   }
 
   const handleNodeClick = (index: number) => {
@@ -467,7 +475,7 @@ const ThinkingFlow = () => {
       handleToggleMode('automated')
       return
     }
-    setSelectedStep((prev) => (prev === index ? null : index))
+    setSelectedStep(index)
   }
 
   return (
@@ -475,7 +483,7 @@ const ThinkingFlow = () => {
       {/* Controls Row: Scenario Tabs + Manual -> Automated Switch */}
       <div className='flex flex-col justify-between gap-5 md:flex-row md:items-end'>
         <div>
-          <p className='mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-gray-400'>
+          <p className='mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-gray-500'>
             Workflow
           </p>
           <div
@@ -503,7 +511,7 @@ const ThinkingFlow = () => {
         </div>
 
         <div>
-          <p className='mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-gray-400 md:text-right'>
+          <p className='mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-gray-500 md:text-right'>
             Compare
           </p>
           <div
@@ -516,7 +524,7 @@ const ThinkingFlow = () => {
               aria-pressed={!isAuto}
               onClick={() => handleToggleMode('manual')}
               className={`pill-btn px-4 py-2.5 ${
-                !isAuto ? 'pill-btn-accent' : 'pill-btn-neutral'
+                !isAuto ? 'pill-btn-dark' : 'pill-btn-neutral'
               }`}
             >
               <FaHandPointer size={11} aria-hidden />
@@ -525,7 +533,7 @@ const ThinkingFlow = () => {
             <FaArrowRight
               size={11}
               aria-hidden
-              className={isAuto ? 'text-sky-500' : 'text-gray-400'}
+              className={isAuto ? 'text-sky-500' : 'text-gray-500'}
             />
             <button
               type='button'
@@ -569,15 +577,15 @@ const ThinkingFlow = () => {
         >
           <defs>
             <pattern
-              id='thinking-flow-dots'
+              id={patternId}
               width='22'
               height='22'
               patternUnits='userSpaceOnUse'
             >
-              <circle cx='2' cy='2' r='1.2' fill='#BAE6FD' opacity='0.7' />
+              <circle cx='2' cy='2' r='1.2' fill='#CBD5E1' opacity='0.6' />
             </pattern>
           </defs>
-          <rect width='100%' height='100%' fill='url(#thinking-flow-dots)' />
+          <rect width='100%' height='100%' fill={`url(#${patternId})`} />
         </svg>
 
         <div className='relative z-10 p-6 md:p-8 lg:p-10'>
@@ -587,7 +595,7 @@ const ThinkingFlow = () => {
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors duration-300 ${
                 isAuto
                   ? 'bg-sky-100 text-sky-800'
-                  : 'bg-yellow-100 text-yellow-800'
+                  : 'bg-gray-200/90 text-gray-800'
               }`}
             >
               {isAuto ? (
@@ -608,7 +616,7 @@ const ThinkingFlow = () => {
               <span
                 className={
                   isAuto
-                    ? 'text-gray-400 line-through'
+                    ? 'text-gray-500 line-through'
                     : 'font-bold text-gray-700'
                 }
               >
@@ -619,7 +627,7 @@ const ThinkingFlow = () => {
                   <FaArrowRight
                     size={10}
                     aria-hidden
-                    className='text-sky-400'
+                    className='text-sky-500'
                   />
                   {scenario.autoMetric}
                 </span>
@@ -628,7 +636,7 @@ const ThinkingFlow = () => {
           </div>
 
           {/* 4-Node Connected Pipeline */}
-          <div className='mt-8 flex flex-col lg:grid lg:grid-cols-[1fr_44px_1fr_44px_1fr_44px_1fr] lg:items-center'>
+          <div className='mx-auto mt-8 flex max-w-lg flex-col lg:grid lg:max-w-none lg:grid-cols-[1fr_44px_1fr_44px_1fr_44px_1fr] lg:items-center'>
             {scenario.steps.map((step, idx) => {
               const isReached = isAuto && idx <= execStep
               const isHighlighted = isAuto && inspectedIndex === idx
@@ -636,12 +644,12 @@ const ThinkingFlow = () => {
               const isAINode = isAuto && Boolean(step.isAI)
 
               return (
-                <div key={`${scenario.id}-${step.id}`} className='contents'>
+                <Fragment key={`${scenario.id}-${step.id}`}>
                   <div className='relative z-10 h-full'>
                     <button
                       type='button'
                       onClick={() => handleNodeClick(idx)}
-                      aria-pressed={selectedStep === idx}
+                      aria-pressed={isAuto ? isHighlighted : undefined}
                       className={`group relative flex h-full w-full flex-col rounded-2xl border border-b-4 bg-white p-4 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 lg:p-5 ${
                         isAuto
                           ? isHighlighted
@@ -666,7 +674,7 @@ const ThinkingFlow = () => {
                                 : isHighlighted
                                   ? 'bg-sky-500 text-white'
                                   : 'bg-sky-50 text-sky-600'
-                              : 'bg-gray-100 text-gray-500'
+                              : 'bg-gray-100 text-gray-600'
                           }`}
                         >
                           {isAuto ? step.icon : <FaHandPointer aria-hidden />}
@@ -674,14 +682,12 @@ const ThinkingFlow = () => {
 
                         <div className='flex items-center gap-1.5'>
                           {isCompleted ? (
-                            <span
-                              className='flex h-5 w-5 items-center justify-center rounded-full bg-sky-100 text-sky-600'
-                              aria-label='Completed step'
-                            >
+                            <span className='flex h-5 w-5 items-center justify-center rounded-full bg-sky-100 text-sky-600'>
                               <FaCheck size={9} aria-hidden />
+                              <span className='sr-only'>Completed step</span>
                             </span>
                           ) : (
-                            <span className='font-mono text-[11px] font-bold text-gray-400'>
+                            <span className='font-mono text-[11px] font-bold text-gray-500'>
                               0{idx + 1}
                             </span>
                           )}
@@ -696,7 +702,7 @@ const ThinkingFlow = () => {
                               ? isAINode
                                 ? 'bg-yellow-100 text-yellow-800'
                                 : 'bg-sky-50 text-sky-700'
-                              : 'bg-gray-100 text-gray-500'
+                              : 'bg-gray-100 text-gray-600'
                           }`}
                         >
                           {isAuto ? step.role : 'Human'}
@@ -732,7 +738,7 @@ const ThinkingFlow = () => {
                       />
                     </>
                   )}
-                </div>
+                </Fragment>
               )
             })}
           </div>
@@ -743,7 +749,10 @@ const ThinkingFlow = () => {
               isAuto ? 'border-sky-200/70' : 'border-gray-200'
             }`}
           >
-            <div className='flex min-h-[3.25rem] flex-1 items-center sm:min-h-[2.75rem]'>
+            <div
+              aria-live={announceLive ? 'polite' : 'off'}
+              className='flex min-h-[3.25rem] flex-1 items-center sm:min-h-[2.75rem]'
+            >
               {isAuto ? (
                 <div className='flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-sm leading-relaxed text-gray-700'>
                   <span className='font-mono text-xs font-bold uppercase tracking-wider text-sky-700'>
@@ -753,7 +762,7 @@ const ThinkingFlow = () => {
                 </div>
               ) : (
                 <div className='flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-sm leading-relaxed text-gray-600'>
-                  <span className='font-mono text-xs font-bold uppercase tracking-wider text-yellow-800'>
+                  <span className='font-mono text-xs font-bold uppercase tracking-wider text-gray-700'>
                     Friction
                   </span>
                   <span>{scenario.manualNote}</span>
@@ -772,18 +781,20 @@ const ThinkingFlow = () => {
                 <FaArrowRight size={10} aria-hidden />
               </button>
             ) : (
-              <div className='flex shrink-0 items-center gap-3 self-start sm:self-auto'>
-                <span className='hidden font-mono text-[11px] font-medium text-gray-400 md:inline'>
-                  Click any node to inspect
+              <div className='flex shrink-0 flex-wrap items-center gap-3 self-start sm:self-auto'>
+                <span className='font-mono text-[11px] font-medium text-gray-500'>
+                  Select any node to inspect
                 </span>
-                <button
-                  type='button'
-                  onClick={handleReplay}
-                  className='pill-btn pill-btn-neutral px-3.5 py-2'
-                >
-                  <FaRotateRight size={10} aria-hidden />
-                  Replay
-                </button>
+                {!prefersReducedMotion && (
+                  <button
+                    type='button'
+                    onClick={handleReplay}
+                    className='pill-btn pill-btn-neutral px-3.5 py-2'
+                  >
+                    <FaRotateRight size={10} aria-hidden />
+                    Replay
+                  </button>
+                )}
               </div>
             )}
           </div>

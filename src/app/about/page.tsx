@@ -178,13 +178,12 @@ const AboutPage = () => {
               How I Think
             </h2>
             <p className='mt-3 text-base leading-relaxed text-gray-600'>
-              I was automating repetitive work well before the AI boom. I still
-              map the problem flow first and cut out manual steps, and now use
-              LLMs for the parts fixed rules can&apos;t handle.
+              Automation has always been how I approach engineering. Map the
+              flow first, cut out the repetitive steps, and hand the
+              judgment-heavy parts to an LLM.
             </p>
-            <p className='mt-3 text-sm font-medium leading-relaxed text-gray-500'>
-              Pick a workflow below to see how I turn manual habits into
-              automated systems.
+            <p className='mt-3 text-base font-semibold leading-relaxed text-gray-900'>
+              If a role is just a repeatable loop, this is how it gets replaced.
             </p>
           </div>
 
@@ -198,6 +197,12 @@ const AboutPage = () => {
               &ldquo;Don&apos;t let AI ship things you don&apos;t
               understand.&rdquo;
             </blockquote>
+            <figcaption className='mt-3 text-sm leading-relaxed text-gray-600 md:text-base'>
+              Knowing the fundamentals and how things actually work still
+              matters. Own the architecture and the hard decisions, and use AI
+              for leverage, not to think for you. The moment you stop reading
+              and mastering what you ship, you become replaceable too.
+            </figcaption>
           </figure>
         </div>
       </section>

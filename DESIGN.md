@@ -33,12 +33,13 @@ Reserve tactile depth for the 20% of elements that carry primary interaction or 
 | Token | Classes | Role |
 |---|---|---|
 | **Sky Canvas** | `bg-sky-50` (`#F0F9FF`) + `border-b border-sky-200/70` | Hero sections (`/` and `/portfolio`), Contact CTA band, Experience band |
-| **Warm Yellow Canvas** | `bg-yellow-50/70` + `border-b border-yellow-200/70` | About intro band, Home "Across the Stack" band |
-| **Pure White Canvas** | `bg-white` + `border-b border-gray-200/80` | Impact metrics strip, Featured Work, Portfolio grid, Core Stack |
+| **Warm Yellow Canvas** | `bg-yellow-50/70` + `border-b border-yellow-200/70` | About intro & Core Stack bands, Home "Across the Stack" band |
+| **Pure White Canvas** | `bg-white` + `border-b border-gray-200/80` | Impact metrics strip, Featured Work, Portfolio grid, About "How I Think" band |
 | **Dark Footer** | `bg-gray-800` + `border-t border-gray-700` | Root footer with `text-white`, `text-gray-300`, `text-gray-400` (WCAG AA compliant) |
 | **Primary Pill** | `.pill-btn .pill-btn-primary` (`#0EA5E9` fill, `0 3px 0 #0284C7` lip + soft sky shadow) | Primary CTAs (`View Projects`, `Email Me`, `Live Demo`, active filter) |
 | **Secondary Pill** | `.pill-btn .pill-btn-secondary` (`#FFFFFF` fill, `1px #BAE6FD` border, `0 3px 0 #E0F2FE` lip, `#0284C7` text) | Secondary CTAs (`Ask My AI (MAVIS)`, `All Projects`, `Read Case Study`) |
-| **Neutral Pill** | `.pill-btn .pill-btn-neutral` (`#FFFFFF` fill, `1px #E5E7EB` border, `0 3px 0 #E5E7EB` lip, `#374151` text) | Inactive filter pills |
+| **Neutral Pill** | `.pill-btn .pill-btn-neutral` (`#FFFFFF` fill, `1px #E5E7EB` border, `0 3px 0 #E5E7EB` lip, `#374151` text) | Inactive filter pills, `Replay` |
+| **Dark Neutral Pill** | `.pill-btn .pill-btn-dark` (`#1F2937` fill, `0 3px 0 #111827` lip, `#FFFFFF` text) | Active `Manual` state in About `ThinkingFlow` (reserves yellow for AI node & Resume) |
 | **Accent Yellow Pill** | `.pill-btn .pill-btn-accent` (`#FACC15` fill, `0 3px 0 #CA8A04` lip, `#111827` text) | Sticky Navbar `Resume` CTA |
 | **Category Badge** | `rounded-lg bg-yellow-100 px-2.5 py-1 text-xs font-bold text-yellow-800` | Project lead category tag, `Current` timeline pill |
 | **Tech Tag** | `rounded-lg bg-sky-50/90 px-2.5 py-1 font-mono text-xs font-medium text-sky-700` | Borderless stack chips (muted variant: `bg-gray-100/90 text-gray-600`) |
@@ -92,8 +93,9 @@ Reserve tactile depth for the 20% of elements that carry primary interaction or 
   - Case Study Modal (`ProjectDetailModal`): clean white header (no traffic-light dots), `max-w-2xl` readable markdown body, `Escape` + backdrop close, automatic focus move & opener restoration.
 - **About (`/about`):**
   1. Intro (`bg-yellow-50/70`): centered `max-w-2xl` bio, 4 inline/2x2 metrics, `Explore Projects →` pill CTA.
-  2. Core Stack (`bg-white`): 3×2 grid of `SkillTile` cards (single-line mono sub-tags on desktop & mobile) + standalone `border-l-4 border-sky-500` `"Rule I Work By"` blockquote.
-  3. Experience (`bg-sky-50/60`): `Journey` serpentine timeline (`lg+`, `PAD_Y = 145`, outer `-translate-y-1/2` wrapper) / left-rail vertical list (`<lg`, zero left-edge clipping).
+  2. How I Think (`bg-white`): interactive `ThinkingFlow` Manual → Automated pipeline (`Meeting Notes`, `Ask Your Data`, `Incident Triage`) with yellow reserved for the bounded `AI Node`, anchored by the standalone `border-l-4 border-sky-500` `"Rule I Work By"` blockquote.
+  3. Core Stack (`bg-yellow-50/70`): 3×2 grid of `SkillTile` cards (single-line mono sub-tags on desktop & mobile).
+  4. Experience (`bg-sky-50/60`): `Journey` serpentine timeline (`lg+`, `PAD_Y = 145`, outer `-translate-y-1/2` wrapper) / left-rail vertical list (`<lg`, zero left-edge clipping).
 - **OpenGraph (`/opengraph-image`):** Statically prerendered `1200×630` card via `next/og` mirroring the `sky-50` canvas, two-tone `alqinsi dev` badge, `Senior Full-Stack AI Engineer` pill, and 3-metric white tactile card.
 
 ---
