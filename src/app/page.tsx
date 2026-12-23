@@ -18,7 +18,7 @@ const stats = [
   {
     value: '600K+',
     label: 'Daily Events',
-    detail: 'National CDC pipelines (SIPGN)',
+    detail: 'Real-time CDC streaming pipelines',
   },
   {
     value: '2M+',

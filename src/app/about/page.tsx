@@ -88,7 +88,7 @@ const milestones: Milestone[] = [
   {
     year: '2026',
     title: 'Senior Full-Stack AI Engineer',
-    note: 'Built SteveAI for Padua Solutions (Australia) turning live advisory meetings into compliance reports, and national CDC data pipelines for SIPGN.',
+    note: 'Built SteveAI for Padua Solutions (Australia) turning live advisory meetings into compliance reports, and national-scale CDC data pipelines handling 600K+ daily events.',
     icon: <FaBrain />,
     status: 'current',
   },
@@ -123,8 +123,8 @@ const AboutPage = () => {
               I turn manual work into software that ships. In 2026 I built
               SteveAI for an Australian financial advisory platform (turning
               live meetings into compliance-ready reports on AWS Bedrock) and
-              CDC data pipelines handling 600K+ daily events for
-              Indonesia&apos;s national nutrition program (SIPGN).
+              real-time CDC data pipelines handling 600K+ daily events for a
+              nationwide public-sector data platform.
             </p>
             <p className='mt-4 text-base leading-relaxed text-gray-600'>
               Before this, I built Go microservices serving millions of users,
