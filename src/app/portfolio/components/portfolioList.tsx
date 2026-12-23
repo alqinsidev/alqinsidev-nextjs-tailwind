@@ -21,6 +21,10 @@ export default function PortfolioList({ projects }: { projects: Project[] }) {
       ? projects
       : projects.filter((p) => (p.category ?? 'backend') === filter)
 
+  const useHybridLayout = filter === 'all' && filtered.length > 2
+  const featuredProjects = useHybridLayout ? filtered.slice(0, 2) : filtered
+  const archiveProjects = useHybridLayout ? filtered.slice(2) : []
+
   return (
     <div>
       <div
@@ -67,11 +71,41 @@ export default function PortfolioList({ projects }: { projects: Project[] }) {
           </p>
         </div>
       ) : (
-        <div className='flex flex-col gap-8 lg:gap-10'>
-          {filtered.map((project: Project) => (
-            <ProjectCard project={project} key={project.name} />
-          ))}
-        </div>
+        <>
+          <div className='flex flex-col gap-8 lg:gap-10'>
+            {featuredProjects.map((project: Project) => (
+              <ProjectCard
+                project={project}
+                variant='featured'
+                key={project.name}
+              />
+            ))}
+          </div>
+
+          {archiveProjects.length > 0 && (
+            <>
+              <div className='mb-8 mt-14 flex items-center gap-4 md:mb-10 md:mt-16'>
+                <h2 className='shrink-0 text-xs font-bold uppercase tracking-widest text-gray-500'>
+                  More Shipped Systems
+                </h2>
+                <div className='h-px flex-1 bg-gray-200/80' aria-hidden />
+                <span className='shrink-0 font-mono text-xs font-medium text-gray-400'>
+                  {archiveProjects.length} projects
+                </span>
+              </div>
+
+              <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8'>
+                {archiveProjects.map((project: Project) => (
+                  <ProjectCard
+                    project={project}
+                    variant='compact'
+                    key={project.name}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </>
       )}
     </div>
   )

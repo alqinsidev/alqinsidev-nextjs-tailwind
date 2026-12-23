@@ -8,12 +8,14 @@ interface CarouselProps {
   assets: string[]
   delay?: number
   label?: string
+  compact?: boolean
 }
 
 const Carousel: React.FC<CarouselProps> = ({
   assets,
   delay = 5000,
   label = 'Project',
+  compact = false,
 }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const hasMultiple = assets.length > 1
@@ -45,7 +47,9 @@ const Carousel: React.FC<CarouselProps> = ({
   return (
     <div className='relative mx-auto w-full'>
       <div
-        className={`relative flex h-[260px] items-center justify-center overflow-hidden rounded-2xl border md:h-[290px] ${
+        className={`relative flex items-center justify-center overflow-hidden rounded-2xl border ${
+          compact ? 'h-[205px] md:h-[220px]' : 'h-[260px] md:h-[290px]'
+        } ${
           isFullBleedVisual
             ? 'border-sky-100 bg-sky-50'
             : 'border-gray-200/80 bg-gray-50/70 p-4'
@@ -100,7 +104,9 @@ const Carousel: React.FC<CarouselProps> = ({
       </div>
 
       {hasMultiple && (
-        <div className='mt-3.5 flex justify-center gap-2'>
+        <div
+          className={`flex justify-center gap-2 ${compact ? 'mt-2.5' : 'mt-3.5'}`}
+        >
           {assets.map((_, index) => (
             <button
               type='button'
