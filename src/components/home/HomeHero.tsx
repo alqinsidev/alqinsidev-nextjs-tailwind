@@ -89,7 +89,7 @@ const HomeHero = () => {
             className='aspect-square w-full rounded-2xl bg-sky-50 object-contain'
           />
           <div className='mt-3.5 pb-1 font-mono text-xs font-semibold text-gray-600'>
-            Bandung, Indonesia · Remote (ID &amp; AU)
+            Bandung, Indonesia · Remote
           </div>
         </div>
       </div>
