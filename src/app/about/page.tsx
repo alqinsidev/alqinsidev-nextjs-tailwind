@@ -6,10 +6,10 @@ import {
   FaCode,
   FaCubes,
   FaDatabase,
+  FaDiagramProject,
   FaFlask,
   FaGraduationCap,
   FaMicrochip,
-  FaPython,
   FaServer,
 } from 'react-icons/fa6'
 import { motion } from 'framer-motion'
@@ -19,39 +19,39 @@ import ThinkingFlow from '@/components/about/ThinkingFlow'
 
 const skills = [
   {
-    name: 'LLM, RAG & AI Agents',
+    name: 'AI & Agent Systems',
     category: 'AI Engineering',
     detail: 'Bedrock · LangGraph · Langfuse',
     icon: <FaBrain />,
   },
   {
-    name: 'TypeScript & Next.js',
-    category: 'Full-Stack Web',
-    detail: 'React · App Router · GraphQL',
-    icon: <FaCode />,
+    name: 'Workflow Automation',
+    category: 'Orchestration',
+    detail: 'n8n · FastAPI · Transcribe',
+    icon: <FaDiagramProject />,
   },
   {
-    name: 'Golang Microservices',
-    category: 'High-Scale Backend',
-    detail: 'Clean Arch · High-RPM APIs',
+    name: 'Backend & Systems',
+    category: 'Languages & APIs',
+    detail: 'Go · Python · Rust · GraphQL',
     icon: <FaServer />,
   },
   {
-    name: 'Python & AI Pipelines',
-    category: 'AI & Automation',
-    detail: 'FastAPI · Transcribe · Agents',
-    icon: <FaPython />,
+    name: 'Full-Stack Web',
+    category: 'Web & Runtimes',
+    detail: 'TS · Next.js · Nuxt · Bun',
+    icon: <FaCode />,
   },
   {
-    name: 'CDC, Kafka & Search',
-    category: 'Data & Scale',
+    name: 'Streaming & Search',
+    category: 'Data at Scale',
     detail: 'Debezium · Redpanda · Redis · ES',
     icon: <FaDatabase />,
   },
   {
-    name: 'AWS, K8s & GitOps',
-    category: 'Cloud & Infra',
-    detail: 'AWS · Docker · ArgoCD · Vault',
+    name: 'Cloud & Infra',
+    category: 'Platform & IaC',
+    detail: 'AWS · GCP · K3s · OpenTofu',
     icon: <FaCubes />,
   },
 ]
@@ -207,16 +207,21 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Core Stack Band */}
+      {/* Tools & Stack Band */}
       <section className='border-b border-yellow-200/70 bg-yellow-50/70'>
         <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
-          <div className='max-w-xl'>
+          <div className='max-w-2xl'>
             <p className='text-xs font-bold uppercase tracking-widest text-yellow-700'>
               Tools
             </p>
             <h2 className='mt-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
-              Core Stack
+              Tools I Ship With
             </h2>
+            <p className='mt-3 text-base leading-relaxed text-gray-600'>
+              In the LLM era, syntax isn&apos;t the bottleneck. Fundamentals
+              are. I pick whatever tool fits the problem, across languages,
+              runtimes, and infra.
+            </p>
           </div>
           <div className='mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
             {skills.map((skill) => (

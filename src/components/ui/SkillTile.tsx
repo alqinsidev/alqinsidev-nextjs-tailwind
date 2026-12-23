@@ -9,8 +9,11 @@ type Props = {
 
 const SkillTile = ({ name, category, detail, icon }: Props) => {
   return (
-    <div className='tactile-card flex items-start gap-4 rounded-2xl border border-b-4 border-gray-200 border-b-gray-300 bg-white p-5 hover:border-sky-300 hover:border-b-sky-400 md:p-6'>
-      <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-base text-sky-600'>
+    <div className='flex items-start gap-4 rounded-2xl border border-b-4 border-yellow-200/90 border-b-yellow-300 bg-white p-5 md:p-6'>
+      <div
+        aria-hidden='true'
+        className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-base text-sky-600'
+      >
         {icon}
       </div>
       <div className='min-w-0'>
