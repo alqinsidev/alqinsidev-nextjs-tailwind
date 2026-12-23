@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import { getPortfolioProjects } from '@/services/portfolio'
+import PortfolioHeroVisual from '@/components/portfolio/PortfolioHeroVisual'
 import PortfolioList from './components/portfolioList'
 
 export const revalidate = 300
@@ -24,15 +24,7 @@ export default async function PortfolioPage() {
             </p>
           </div>
           <div className='flex w-full justify-center md:w-5/12'>
-            <Image
-              src='/images/portfolio-hero.jpg'
-              width={640}
-              height={480}
-              alt='Full-Stack AI architecture connecting LLM intelligence, API services, and web interfaces'
-              priority
-              className='h-auto w-full max-w-[460px] rounded-3xl object-contain'
-              sizes='(max-width: 768px) 100vw, (max-width: 1200px) 42vw, 460px'
-            />
+            <PortfolioHeroVisual />
           </div>
         </div>
       </section>
