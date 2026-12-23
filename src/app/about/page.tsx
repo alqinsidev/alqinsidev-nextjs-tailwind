@@ -178,9 +178,9 @@ const AboutPage = () => {
               How I Think
             </h2>
             <p className='mt-3 text-base leading-relaxed text-gray-600'>
-              Before AI was everywhere, I was already automating repetitive
-              work. I map the problem flow first, strip out the manual steps,
-              and use LLMs where fixed rules stop working.
+              I was automating repetitive work well before the AI boom. I still
+              map the problem flow first and cut out manual steps, and now use
+              LLMs for the parts fixed rules can&apos;t handle.
             </p>
             <p className='mt-3 text-sm font-medium leading-relaxed text-gray-500'>
               Pick a workflow below to see how I turn manual habits into
