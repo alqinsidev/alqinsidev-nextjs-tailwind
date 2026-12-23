@@ -7,9 +7,14 @@ import { FaArrowLeft, FaArrowRight } from 'react-icons/fa'
 interface CarouselProps {
   assets: string[]
   delay?: number
+  label?: string
 }
 
-const Carousel: React.FC<CarouselProps> = ({ assets, delay = 5000 }) => {
+const Carousel: React.FC<CarouselProps> = ({
+  assets,
+  delay = 5000,
+  label = 'Project',
+}) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const hasMultiple = assets.length > 1
 
@@ -54,7 +59,7 @@ const Carousel: React.FC<CarouselProps> = ({ assets, delay = 5000 }) => {
               className={`pointer-events-auto ${arrowCls}`}
               aria-label='Previous image'
             >
-              <FaArrowLeft className='h-3.5 w-3.5' />
+              <FaArrowLeft className='h-3.5 w-3.5' aria-hidden />
             </button>
             <button
               type='button'
@@ -62,7 +67,7 @@ const Carousel: React.FC<CarouselProps> = ({ assets, delay = 5000 }) => {
               className={`pointer-events-auto ${arrowCls}`}
               aria-label='Next image'
             >
-              <FaArrowRight className='h-3.5 w-3.5' />
+              <FaArrowRight className='h-3.5 w-3.5' aria-hidden />
             </button>
           </div>
         )}
@@ -80,7 +85,7 @@ const Carousel: React.FC<CarouselProps> = ({ assets, delay = 5000 }) => {
           >
             <Image
               src={assets[currentImageIndex]}
-              alt={`Project preview ${currentImageIndex + 1}`}
+              alt={`${label} preview ${currentImageIndex + 1}`}
               width={640}
               height={480}
               className={
@@ -107,6 +112,7 @@ const Carousel: React.FC<CarouselProps> = ({ assets, delay = 5000 }) => {
                   : 'w-2 bg-gray-300 hover:bg-gray-400'
               }`}
               aria-label={`Go to image ${index + 1}`}
+              aria-current={index === currentImageIndex ? 'true' : undefined}
             />
           ))}
         </div>

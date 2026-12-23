@@ -21,28 +21,32 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://alqinsidev.net'),
+  alternates: {
+    canonical: './',
+  },
   title: {
     template: '%s | Padlan Alqinsi',
-    default: 'Padlan Alqinsi | Full-Stack AI Engineer',
+    default: 'Padlan Alqinsi | Senior Full-Stack AI Engineer',
   },
   description:
-    'Full-Stack AI Engineer building LLM and RAG workflows, Go and Python backends, and Next.js web apps.',
+    'Senior Full-Stack AI Engineer building LLM and RAG systems, Go and Python backends, and Next.js web apps.',
   openGraph: {
-    title: 'Padlan Alqinsi | Full-Stack AI Engineer',
+    title: 'Padlan Alqinsi | Senior Full-Stack AI Engineer',
     description:
-      'Full-Stack AI Engineer building LLM and RAG workflows, Go and Python backends, and Next.js web apps.',
+      'Senior Full-Stack AI Engineer building LLM and RAG systems, Go and Python backends, and Next.js web apps.',
     url: 'https://alqinsidev.net',
     siteName: 'Padlan Alqinsi',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Padlan Alqinsi | Full-Stack AI Engineer',
+    title: 'Padlan Alqinsi | Senior Full-Stack AI Engineer',
     description:
-      'Full-Stack AI Engineer building LLM and RAG workflows, Go and Python backends, and Next.js web apps.',
+      'Senior Full-Stack AI Engineer building LLM and RAG systems, Go and Python backends, and Next.js web apps.',
   },
 }
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID
 const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN
 
 export default function RootLayout({
@@ -52,13 +56,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GA_ID || ''} />
+      {gaId && <GoogleTagManager gtmId={gaId} />}
       <head>
         <meta
           name='google-site-verification'
           content='xj216UYIB7vh92OXrvro-OBv-R6X13ju5xw87JhdTiM'
         />
-        <link rel='canonical' href='https://alqinsidev.net/' />
         {cfBeaconToken && (
           <script
             defer
@@ -68,7 +71,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${montserrat.className} ${jetbrainsMono.variable} bg-white text-gray-800 antialiased`}
+        className={`${montserrat.className} ${montserrat.variable} ${jetbrainsMono.variable} bg-white text-gray-800 antialiased`}
       >
         <MotionConfig reducedMotion='user'>
           <Navbar />

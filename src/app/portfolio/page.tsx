@@ -2,6 +2,8 @@ import Image from 'next/image'
 import { getPortfolioProjects } from '@/services/portfolio'
 import PortfolioList from './components/portfolioList'
 
+export const revalidate = 300
+
 export default async function PortfolioPage() {
   const portfolios = await getPortfolioProjects()
 

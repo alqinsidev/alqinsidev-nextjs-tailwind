@@ -51,8 +51,8 @@ const Footer = () => {
           <div className='text-base font-extrabold tracking-tight text-white'>
             Padlan Alqinsi
           </div>
-          <div className='mt-1 text-sm text-gray-400'>
-            Full-Stack AI Engineer
+          <div className='mt-1 text-sm text-gray-300'>
+            Senior Full-Stack AI Engineer
           </div>
           <a
             href={LINKS.email}
@@ -81,7 +81,7 @@ const Footer = () => {
               )
             })}
           </div>
-          <p className='text-xs text-gray-500'>
+          <p className='text-xs text-gray-400'>
             © 2026 Padlan Alqinsi. Built with Next.js.
           </p>
         </div>

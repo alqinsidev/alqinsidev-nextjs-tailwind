@@ -25,7 +25,7 @@ export default function PortfolioList({ projects }: { projects: Project[] }) {
     <div>
       <div
         className='mb-10 flex flex-wrap gap-2.5 md:mb-12'
-        role='tablist'
+        role='group'
         aria-label='Filter projects by focus area'
       >
         {FILTERS.map((item) => {
@@ -39,8 +39,7 @@ export default function PortfolioList({ projects }: { projects: Project[] }) {
             <button
               key={item.key}
               type='button'
-              role='tab'
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setFilter(item.key)}
               className={`pill-btn px-4 py-2 ${
                 active ? 'pill-btn-primary' : 'pill-btn-neutral'

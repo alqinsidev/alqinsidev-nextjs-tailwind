@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Padlan Alqinsi | Full-Stack AI Engineer'
+export const alt = 'Padlan Alqinsi | Senior Full-Stack AI Engineer'
 export const size = {
   width: 1200,
   height: 630,
@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            Full-Stack AI Engineer
+            Senior Full-Stack AI Engineer
           </div>
         </div>
 
@@ -132,6 +132,16 @@ export default function OpenGraphImage() {
               <span
                 style={{ fontSize: 32, fontWeight: 800, color: '#0284c7' }}
               >
+                600K+
+              </span>
+              <span style={{ fontSize: 16, fontWeight: 700, color: '#4b5563' }}>
+                Daily CDC Events
+              </span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <span
+                style={{ fontSize: 32, fontWeight: 800, color: '#0284c7' }}
+              >
                 2M+
               </span>
               <span style={{ fontSize: 16, fontWeight: 700, color: '#4b5563' }}>
@@ -146,16 +156,6 @@ export default function OpenGraphImage() {
               </span>
               <span style={{ fontSize: 16, fontWeight: 700, color: '#4b5563' }}>
                 Req / Min Peak
-              </span>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span
-                style={{ fontSize: 32, fontWeight: 800, color: '#0284c7' }}
-              >
-                7+
-              </span>
-              <span style={{ fontSize: 16, fontWeight: 700, color: '#4b5563' }}>
-                Apps Shipped
               </span>
             </div>
           </div>

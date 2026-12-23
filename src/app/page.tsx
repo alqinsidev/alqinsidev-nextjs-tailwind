@@ -12,7 +12,14 @@ import HomeHero from '@/components/home/HomeHero'
 import { getPortfolioProjects, slugifyProject } from '@/services/portfolio'
 import { LINKS } from '@/lib/links'
 
+export const revalidate = 300
+
 const stats = [
+  {
+    value: '600K+',
+    label: 'Daily Events',
+    detail: 'National CDC pipelines (SIPGN)',
+  },
   {
     value: '2M+',
     label: 'Users',
@@ -28,11 +35,6 @@ const stats = [
     label: 'Apps Shipped',
     detail: 'Including leading a team of 5',
   },
-  {
-    value: '8+ yrs',
-    label: 'Experience',
-    detail: 'IoT, Go backends, and AI',
-  },
 ]
 
 const pillars = [
@@ -40,8 +42,8 @@ const pillars = [
     title: 'AI & RAG Systems',
     icon: FaBrain,
     description:
-      'LangGraph workflows, RAG retrieval, and structured extraction. Currently building AI that turns live conversations into compliance-ready documents.',
-    tags: ['LangGraph', 'RAG', 'LLMs'],
+      'AWS Bedrock (Claude), LangGraph workflows, and RAG retrieval. Built AI turning live advisory meetings into compliance-ready reports.',
+    tags: ['Bedrock', 'LangGraph', 'RAG'],
   },
   {
     title: 'Backend Services',
@@ -240,7 +242,7 @@ export default async function Home() {
               </h2>
               <p className='mt-3 text-base leading-relaxed text-gray-600'>
                 If your team is building AI products or high-traffic web
-                services, send an email or ask MAVIS about my work.
+                services, send an email or chat with my AI assistant (MAVIS).
               </p>
             </div>
             <div className='flex shrink-0 flex-wrap gap-3.5'>
@@ -258,7 +260,7 @@ export default async function Home() {
                 className='pill-btn pill-btn-secondary px-6 py-3.5'
               >
                 <FaRobot size={13} aria-hidden />
-                Ask MAVIS
+                Ask MAVIS AI
               </a>
             </div>
           </div>

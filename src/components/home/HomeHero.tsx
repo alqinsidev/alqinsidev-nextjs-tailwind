@@ -17,7 +17,7 @@ const HomeHero = () => {
       <div className='mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-12 px-6 py-16 md:px-8 md:py-24 lg:flex-row lg:gap-16 lg:py-28'>
         <div className='max-w-xl text-center lg:text-left'>
           <span className='inline-block rounded-full bg-sky-100 px-3.5 py-1 text-xs font-bold tracking-wide text-sky-700'>
-            Full-Stack AI Engineer
+            Senior Full-Stack AI Engineer
           </span>
 
           <motion.h1
@@ -30,9 +30,9 @@ const HomeHero = () => {
           </motion.h1>
 
           <p className='mx-auto mt-6 max-w-lg text-base font-normal leading-relaxed text-gray-600 md:text-lg lg:mx-0'>
-            I build AI software across the full stack, from Go and Python
-            services to Next.js apps. Lately, I work on LLM and RAG systems that
-            replace manual workflows.
+            I build LLM and RAG systems, Go and Python backends, and Next.js
+            apps, from Australian fintech AI on AWS Bedrock to national data
+            platforms serving 2M+ users.
           </p>
 
           <div className='mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start'>
@@ -46,7 +46,7 @@ const HomeHero = () => {
               rel='noopener noreferrer'
               className='pill-btn pill-btn-secondary px-6 py-3.5'
             >
-              Ask MAVIS About Me
+              Ask My AI (MAVIS)
             </a>
           </div>
 
@@ -88,8 +88,8 @@ const HomeHero = () => {
             priority
             className='aspect-square w-full rounded-2xl bg-sky-50 object-contain'
           />
-          <div className='mt-3.5 pb-1 font-mono text-xs font-semibold text-gray-500'>
-            alqinsidev.net
+          <div className='mt-3.5 pb-1 font-mono text-xs font-semibold text-gray-600'>
+            8+ yrs · AI, Go, Python &amp; Next.js
           </div>
         </div>
       </div>

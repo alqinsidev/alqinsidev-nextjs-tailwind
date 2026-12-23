@@ -3,7 +3,7 @@ import Carousel from '@/components/carousel/carousel'
 import { Asset, Project } from '@/domain/response'
 import { motion } from 'framer-motion'
 import React, { useState } from 'react'
-import { FaArrowUpRightFromSquare, FaCode, FaRobot } from 'react-icons/fa6'
+import { FaArrowUpRightFromSquare, FaCode, FaLayerGroup } from 'react-icons/fa6'
 import ProjectDetailModal from './projectDetailModal'
 
 const fadeIn = {
@@ -35,14 +35,15 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
   return (
     <>
-      <motion.article
+      <motion.div
         id={anchorId}
         variants={fadeIn}
         initial='initial'
         whileInView='ready'
         viewport={{ once: true, amount: 0.15 }}
-        className='tactile-card scroll-mt-28 rounded-3xl border border-b-4 border-gray-200 border-b-gray-300 bg-white p-7 hover:border-sky-300 hover:border-b-sky-400 md:p-9 lg:p-10'
+        className='scroll-mt-28'
       >
+        <article className='tactile-card rounded-3xl border border-b-4 border-gray-200 border-b-gray-300 bg-white p-7 hover:border-sky-300 hover:border-b-sky-400 md:p-9 lg:p-10'>
         <div className='grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12'>
           {/* Content Column */}
           <div className='flex flex-col lg:col-span-7'>
@@ -116,24 +117,28 @@ const ProjectCard = ({ project }: { project: Project }) => {
           {/* Media Column */}
           <div className='lg:col-span-5'>
             {projectAssetsUrls.length > 0 ? (
-              <Carousel assets={projectAssetsUrls} delay={5000} />
+              <Carousel
+                assets={projectAssetsUrls}
+                delay={5000}
+                label={project.name}
+              />
             ) : (
               <div className='flex h-[260px] flex-col items-center justify-center rounded-2xl border border-sky-100 bg-sky-50/70 p-8 text-center md:h-[280px]'>
                 <div className='flex h-14 w-14 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-2xl text-white'>
-                  <FaRobot aria-hidden />
+                  <FaLayerGroup aria-hidden />
                 </div>
                 <p className='mt-4 text-xs font-bold uppercase tracking-widest text-sky-700'>
-                  Live Interactive AI
+                  {featured || 'Case Study'}
                 </p>
-                <p className='mt-2 max-w-xs text-sm leading-relaxed text-gray-600'>
-                  Streaming conversational assistant grounded in my engineering
-                  experience and architecture decisions.
+                <p className='mt-2 max-w-xs text-sm font-semibold leading-relaxed text-gray-700'>
+                  {project.name}
                 </p>
               </div>
             )}
           </div>
         </div>
-      </motion.article>
+        </article>
+      </motion.div>
 
       {isModalOpen && (
         <ProjectDetailModal

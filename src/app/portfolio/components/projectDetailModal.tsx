@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, FC } from 'react'
+import React, { useEffect, useRef, FC } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { FaXmark } from 'react-icons/fa6'
@@ -16,15 +16,17 @@ const ProjectDetailModal: FC<ProjectDetailModalProps> = ({
   onClose,
   isOpen,
 }) => {
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    if (!isOpen) return
+    const opener = document.activeElement as HTMLElement | null
+    document.body.style.overflow = 'hidden'
+    closeBtnRef.current?.focus()
 
     return () => {
       document.body.style.overflow = ''
+      opener?.focus()
     }
   }, [isOpen])
 
@@ -54,10 +56,11 @@ const ProjectDetailModal: FC<ProjectDetailModalProps> = ({
             {project.name}
           </h2>
           <button
+            ref={closeBtnRef}
             type='button'
             onClick={onClose}
             aria-label='Close case study'
-            className='tactile-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-b-4 border-gray-200 border-b-gray-300 bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+            className='tactile-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-b-4 border-gray-200 border-b-gray-300 bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
           >
             <FaXmark size={16} aria-hidden />
           </button>
@@ -117,7 +120,7 @@ const ProjectDetailModal: FC<ProjectDetailModalProps> = ({
                 ),
               }}
             >
-              {project.detail.replace(/\s{2,}/g, '\n\n')}
+              {(project.detail || '').replace(/ {2,}/g, '\n\n')}
             </ReactMarkdown>
           </div>
         </div>

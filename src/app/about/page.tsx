@@ -20,13 +20,13 @@ const skills = [
   {
     name: 'LLM, RAG & AI Agents',
     category: 'AI Engineering',
-    detail: 'LangGraph · LangChain · RAG',
+    detail: 'Bedrock · LangGraph · Langfuse',
     icon: <FaBrain />,
   },
   {
     name: 'TypeScript & Next.js',
     category: 'Full-Stack Web',
-    detail: 'React · App Router · SSE UI',
+    detail: 'React · App Router · GraphQL',
     icon: <FaCode />,
   },
   {
@@ -38,19 +38,19 @@ const skills = [
   {
     name: 'Python & AI Pipelines',
     category: 'AI & Automation',
-    detail: 'Orchestration · Extraction',
+    detail: 'FastAPI · Transcribe · Agents',
     icon: <FaPython />,
   },
   {
-    name: 'Redis & Event-Driven',
+    name: 'CDC, Kafka & Search',
     category: 'Data & Scale',
-    detail: 'Caching · Queues · Integration',
+    detail: 'Debezium · Redpanda · Redis · ES',
     icon: <FaDatabase />,
   },
   {
-    name: 'Docker & Kubernetes',
-    category: 'Infrastructure',
-    detail: 'Containers · Cloud Deploys',
+    name: 'AWS, K8s & GitOps',
+    category: 'Cloud & Infra',
+    detail: 'AWS · Docker · ArgoCD · Vault',
     icon: <FaCubes />,
   },
 ]
@@ -87,17 +87,17 @@ const milestones: Milestone[] = [
   {
     year: '2026',
     title: 'Senior Full-Stack AI Engineer',
-    note: 'Building AI systems that turn live conversations into structured, compliance-ready documents.',
+    note: 'Built SteveAI for Padua Solutions (Australia) turning live advisory meetings into compliance reports, and national CDC data pipelines for SIPGN.',
     icon: <FaBrain />,
     status: 'current',
   },
 ]
 
 const stats = [
+  { value: '600K+', label: 'daily CDC events' },
   { value: '2M+', label: 'users served' },
   { value: '17K', label: 'req/min peak' },
   { value: '7+', label: 'apps shipped' },
-  { value: '5', label: 'engineers led' },
 ]
 
 const AboutPage = () => {
@@ -113,15 +113,17 @@ const AboutPage = () => {
             className='mx-auto flex max-w-2xl flex-col items-center text-center'
           >
             <span className='inline-block rounded-full bg-yellow-100 px-3.5 py-1 text-xs font-bold tracking-wide text-yellow-800'>
-              Full-Stack AI Engineer
+              Senior Full-Stack AI Engineer
             </span>
             <h1 className='mt-5 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl'>
               Padlan Alqinsi
             </h1>
             <p className='mt-6 text-base leading-relaxed text-gray-600'>
-              I turn manual work into software that ships. Right now I build AI
-              that converts live conversations into compliance-ready documents,
-              with no note-taking in between.
+              I turn manual work into software that ships. In 2026 I built
+              SteveAI for an Australian financial advisory platform (turning
+              live meetings into compliance-ready reports on AWS Bedrock) and
+              CDC data pipelines handling 600K+ daily events for Indonesia&apos;s
+              national nutrition program (SIPGN).
             </p>
             <p className='mt-4 text-base leading-relaxed text-gray-600'>
               Before this, I built Go microservices serving millions of users,
@@ -182,7 +184,7 @@ const AboutPage = () => {
           </div>
 
           <figure className='mt-14 max-w-2xl border-l-4 border-sky-500 pl-6'>
-            <p className='font-mono text-[11px] font-bold uppercase tracking-widest text-gray-400'>
+            <p className='font-mono text-[11px] font-bold uppercase tracking-widest text-gray-500'>
               Rule I Work By
             </p>
             <blockquote className='mt-2 text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl'>

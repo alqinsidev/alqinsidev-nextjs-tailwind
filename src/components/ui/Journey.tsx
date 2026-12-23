@@ -17,7 +17,7 @@ const W = 1200
 const LEFT_X = 470
 const RIGHT_X = 730
 const STEP_Y = 210
-const PAD_Y = 100
+const PAD_Y = 145
 
 const nodeCls: Record<Status, string> = {
   done: 'border-sky-600 border-b-sky-700 bg-sky-500 text-white',
@@ -57,7 +57,7 @@ function Card({ m }: { m: Milestone }) {
       }`}
     >
       <div className='flex items-center justify-between gap-2'>
-        <div className='font-mono text-xs font-semibold text-gray-400'>
+        <div className='font-mono text-xs font-semibold text-gray-500'>
           {m.year}
         </div>
         {isCurrent && (
@@ -96,6 +96,7 @@ function Node({ m, compact = false }: { m: Milestone; compact?: boolean }) {
 }
 
 const Journey = ({ milestones }: { milestones: Milestone[] }) => {
+  if (milestones.length === 0) return null
   const { pts, H, full, seg } = geometry(milestones.length)
 
   const cur = milestones.findIndex((m) => m.status === 'current')
@@ -114,6 +115,7 @@ const Journey = ({ milestones }: { milestones: Milestone[] }) => {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio='none'
+          aria-hidden='true'
           className='absolute inset-0 h-full w-full'
         >
           <path
@@ -148,23 +150,25 @@ const Journey = ({ milestones }: { milestones: Milestone[] }) => {
                 <Node m={m} />
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className='absolute'
+              <div
+                className='absolute -translate-y-1/2'
                 style={{
                   top: `${(p.y / H) * 100}%`,
-                  transform: 'translateY(-50%)',
                   width: '34%',
                   ...(left
                     ? { left: 0, paddingRight: '1.25rem' }
                     : { right: 0, paddingLeft: '1.25rem' }),
                 }}
               >
-                <Card m={m} />
-              </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                >
+                  <Card m={m} />
+                </motion.div>
+              </div>
             </div>
           )
         })}

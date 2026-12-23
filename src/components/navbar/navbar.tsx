@@ -65,7 +65,7 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <nav className='hidden items-center gap-1.5 md:flex'>
+          <nav aria-label='Primary navigation' className='hidden items-center gap-1.5 md:flex'>
             {url.map((link) => (
               <NavLink key={link.url} link={link} />
             ))}
@@ -127,7 +127,7 @@ const Navbar = () => {
               </button>
             </div>
 
-            <nav className='mt-10 flex flex-col gap-3'>
+            <nav aria-label='Mobile navigation' className='mt-10 flex flex-col gap-3'>
               {url.map((link) =>
                 link.url.startsWith('http') ? (
                   <a
