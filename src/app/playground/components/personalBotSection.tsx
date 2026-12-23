@@ -17,6 +17,7 @@ interface GeminiConfig {
   system_prompts: {
     faq_section: string
   }
+  last_indexed?: string
 }
 
 interface PersonalBotSectionProps {
@@ -241,6 +242,11 @@ const PersonalBotSection: React.FC<PersonalBotSectionProps> = ({
               </div>
             </div>
           </div>
+          {geminiConfig?.last_indexed && (
+            <span className='font-mono text-[11px] font-semibold text-gray-500'>
+              Last indexed: {geminiConfig.last_indexed}
+            </span>
+          )}
         </div>
 
         <div

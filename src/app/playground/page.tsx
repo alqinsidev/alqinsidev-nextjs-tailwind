@@ -10,6 +10,7 @@ interface GeminiConfig {
   system_prompts: {
     faq_section: string
   }
+  last_indexed?: string
 }
 
 const PlaygroundPage = () => {
