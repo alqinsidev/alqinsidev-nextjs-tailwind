@@ -3,12 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import {
-  FaArrowRight,
-  FaEnvelope,
-  FaGithub,
-  FaLinkedin,
-} from 'react-icons/fa6'
+import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa6'
 import { LINKS } from '@/lib/links'
 
 const HomeHero = () => {
@@ -36,7 +31,13 @@ const HomeHero = () => {
           </p>
 
           <div className='mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start'>
-            <Link href='/portfolio' className='pill-btn pill-btn-primary px-6 py-3.5'>
+            <Link
+              href='/portfolio'
+              data-mavis-explain="Explore Padlan's full case studies & live demos."
+              data-mavis-side='left'
+              data-mavis-bubble='bottom-right'
+              className='pill-btn pill-btn-primary px-6 py-3.5'
+            >
               View Projects
               <FaArrowRight size={12} aria-hidden />
             </Link>
@@ -44,6 +45,8 @@ const HomeHero = () => {
               href={LINKS.mavis}
               target='_blank'
               rel='noopener noreferrer'
+              data-mavis-explain='Open my full AI chat tab — ask anything about Padlan!'
+              data-mavis-side='right'
               className='pill-btn pill-btn-secondary px-6 py-3.5'
             >
               Ask My AI (MAVIS)
@@ -55,6 +58,9 @@ const HomeHero = () => {
               href={LINKS.linkedin}
               target='_blank'
               rel='noopener noreferrer'
+              data-mavis-explain='Connect with Padlan on LinkedIn.'
+              data-mavis-side='left'
+              data-mavis-bubble='bottom-right'
               className='inline-flex items-center gap-1.5 transition-colors hover:text-sky-600'
             >
               <FaLinkedin size={14} aria-hidden />
@@ -64,6 +70,9 @@ const HomeHero = () => {
               href={LINKS.github}
               target='_blank'
               rel='noopener noreferrer'
+              data-mavis-explain="Browse Padlan's repositories on GitHub."
+              data-mavis-side='right'
+              data-mavis-bubble='bottom-right'
               className='inline-flex items-center gap-1.5 transition-colors hover:text-sky-600'
             >
               <FaGithub size={14} aria-hidden />
@@ -71,6 +80,8 @@ const HomeHero = () => {
             </a>
             <a
               href={LINKS.email}
+              data-mavis-explain='Send Padlan a direct email.'
+              data-mavis-side='right'
               className='inline-flex items-center gap-1.5 transition-colors hover:text-sky-600'
             >
               <FaEnvelope size={13} aria-hidden />
@@ -79,7 +90,15 @@ const HomeHero = () => {
           </div>
         </div>
 
-        <div className='w-full max-w-[300px] rounded-3xl border border-b-4 border-sky-200 border-b-sky-300 bg-white p-3.5 text-center sm:max-w-xs lg:max-w-[340px]'>
+        <div
+          data-mavis-explain='Based in Bandung, Indonesia — open to remote & onsite roles.'
+          className='relative w-full max-w-[300px] rounded-3xl border border-b-4 border-sky-200 border-b-sky-300 bg-white p-3.5 text-center sm:max-w-xs lg:max-w-[340px]'
+        >
+          <span
+            data-mavis-anchor='hero'
+            aria-hidden
+            className='pointer-events-none absolute -right-3 -top-11 hidden h-1 w-1 lg:block xl:-right-5'
+          />
           <Image
             src='https://br-late-morning-a1jkb182.storage.c-1.ap-southeast-1.aws.neon.tech/alqinsidev/static-assets/jumbotron.webp'
             width={420}

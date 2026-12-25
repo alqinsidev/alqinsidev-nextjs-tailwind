@@ -9,6 +9,7 @@ import {
   FaServer,
 } from 'react-icons/fa6'
 import HomeHero from '@/components/home/HomeHero'
+import MavisHomeGuide from '@/components/home/MavisHomeGuide'
 import { getPortfolioProjects, slugifyProject } from '@/services/portfolio'
 import { LINKS } from '@/lib/links'
 
@@ -19,21 +20,25 @@ const stats = [
     value: '600K+',
     label: 'Daily Events',
     detail: 'Real-time CDC streaming pipelines',
+    explain: 'Debezium + Kafka + Redpanda Connect CDC streaming.',
   },
   {
     value: '2M+',
     label: 'Users',
     detail: 'Across public and enterprise apps',
+    explain: 'National public-sector & enterprise apps in production.',
   },
   {
     value: '17K',
     label: 'Req / Min',
     detail: 'Peak API traffic handled',
+    explain: 'Peak sustained API traffic with Go & Redis caching.',
   },
   {
     value: '7+',
     label: 'Apps Shipped',
     detail: 'Including leading a team of 5',
+    explain: 'Shipped end-to-end — including leading a team of 5.',
   },
 ]
 
@@ -44,6 +49,7 @@ const pillars = [
     description:
       'AWS Bedrock (Claude), LangGraph workflows, and RAG retrieval. Built AI turning live advisory meetings into compliance-ready reports.',
     tags: ['Bedrock', 'LangGraph', 'RAG'],
+    explain: 'AWS Bedrock (Claude), LangGraph workflows & pgvector RAG.',
   },
   {
     title: 'Backend Services',
@@ -51,6 +57,7 @@ const pillars = [
     description:
       'Go and Python microservices with Redis caching and event queues, built for platforms with millions of users.',
     tags: ['Golang', 'Python', 'Redis'],
+    explain: 'High-throughput Go & Python microservices with Redis.',
   },
   {
     title: 'Web & Mobile Apps',
@@ -58,6 +65,7 @@ const pillars = [
     description:
       'TypeScript and Next.js interfaces with streaming responses, plus React Native apps shipped in production.',
     tags: ['TypeScript', 'Next.js', 'SSE UI'],
+    explain: 'Next.js streaming UIs & production React Native apps.',
   },
 ]
 
@@ -66,7 +74,8 @@ export default async function Home() {
   const featuredProjects = projects.slice(0, 3)
 
   return (
-    <main className='flex w-full flex-col'>
+    <main className='relative flex w-full flex-col'>
+      <MavisHomeGuide />
       <HomeHero />
 
       {/* Impact Metrics Strip */}
@@ -76,6 +85,8 @@ export default async function Home() {
             {stats.map((item) => (
               <div
                 key={item.label}
+                data-mavis-explain={item.explain}
+                data-mavis-action='thumbsup'
                 className='lg:px-8 lg:first:pl-0 lg:last:pr-0'
               >
                 <div className='font-mono text-3xl font-bold tracking-tight text-sky-600 md:text-4xl'>
@@ -96,17 +107,24 @@ export default async function Home() {
       {/* Capabilities */}
       <section className='border-b border-yellow-200/70 bg-yellow-50/70'>
         <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
-          <div className='max-w-2xl'>
-            <p className='text-xs font-bold uppercase tracking-widest text-yellow-700'>
-              What I Do
-            </p>
-            <h2 className='mt-3 text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl'>
-              Across the Stack
-            </h2>
-            <p className='mt-4 text-base leading-relaxed text-gray-600'>
-              I write the backend, wire up the LLM pipeline, and build the
-              frontend users interact with.
-            </p>
+          <div className='flex items-center justify-between gap-8'>
+            <div className='max-w-2xl'>
+              <p className='text-xs font-bold uppercase tracking-widest text-yellow-700'>
+                What I Do
+              </p>
+              <h2 className='mt-3 text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl'>
+                Across the Stack
+              </h2>
+              <p className='mt-4 text-base leading-relaxed text-gray-600'>
+                I write the backend, wire up the LLM pipeline, and build the
+                frontend users interact with.
+              </p>
+            </div>
+            <span
+              data-mavis-anchor='stack'
+              aria-hidden
+              className='pointer-events-none mr-4 hidden h-1 w-1 shrink-0 lg:block'
+            />
           </div>
 
           <div className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8'>
@@ -115,6 +133,8 @@ export default async function Home() {
               return (
                 <div
                   key={pillar.title}
+                  data-mavis-explain={pillar.explain}
+                  data-mavis-action='think'
                   className='tactile-card flex flex-col justify-between rounded-3xl border border-b-4 border-yellow-200/90 border-b-yellow-300 bg-white p-7 lg:p-8'
                 >
                   <div>
@@ -159,13 +179,21 @@ export default async function Home() {
                   Recent Work
                 </h2>
               </div>
-              <Link
-                href='/portfolio'
-                className='pill-btn pill-btn-secondary self-start px-5 py-2.5 md:self-auto'
-              >
-                All Projects
-                <FaArrowRight size={11} aria-hidden />
-              </Link>
+              <div className='flex items-center gap-12 self-start md:self-auto'>
+                <span
+                  data-mavis-anchor='work'
+                  aria-hidden
+                  className='pointer-events-none hidden h-1 w-1 shrink-0 lg:block'
+                />
+                <Link
+                  href='/portfolio'
+                  data-mavis-explain='Filter all projects by AI, Backend, or Full-Stack.'
+                  className='pill-btn pill-btn-secondary px-5 py-2.5'
+                >
+                  All Projects
+                  <FaArrowRight size={11} aria-hidden />
+                </Link>
+              </div>
             </div>
 
             <div className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8'>
@@ -176,6 +204,9 @@ export default async function Home() {
                 return (
                   <article
                     key={project.name}
+                    data-mavis-project={project.name}
+                    data-mavis-project-summary={project.summary}
+                    data-mavis-project-tag={leadTag ?? ''}
                     className='tactile-card flex flex-col justify-between rounded-3xl border border-b-4 border-gray-200 border-b-gray-300 bg-white p-7 hover:border-sky-300 hover:border-b-sky-400 lg:p-8'
                   >
                     <div>
@@ -235,7 +266,12 @@ export default async function Home() {
       {/* Contact Band */}
       <section className='border-b border-sky-200/70 bg-sky-50/70'>
         <div className='mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28'>
-          <div className='flex flex-col items-start justify-between gap-8 rounded-3xl border border-b-4 border-sky-200 border-b-sky-300 bg-white p-8 md:flex-row md:items-center md:p-12 lg:p-14'>
+          <div className='relative flex flex-col items-start justify-between gap-8 rounded-3xl border border-b-4 border-sky-200 border-b-sky-300 bg-white p-8 md:flex-row md:items-center md:p-12 lg:p-14'>
+            <span
+              data-mavis-anchor='contact'
+              aria-hidden
+              className='pointer-events-none absolute -top-11 right-10 hidden h-1 w-1 lg:block'
+            />
             <div className='max-w-xl'>
               <h2 className='text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl'>
                 Let&apos;s work together.
@@ -248,6 +284,7 @@ export default async function Home() {
             <div className='flex shrink-0 flex-wrap gap-3.5'>
               <a
                 href={LINKS.email}
+                data-mavis-explain='Send Padlan a direct email — he usually replies fast!'
                 className='pill-btn pill-btn-primary px-6 py-3.5'
               >
                 <FaEnvelope size={12} aria-hidden />
@@ -257,6 +294,7 @@ export default async function Home() {
                 href={LINKS.mavis}
                 target='_blank'
                 rel='noopener noreferrer'
+                data-mavis-explain='Open my full chat tab to ask anything about Padlan!'
                 className='pill-btn pill-btn-secondary px-6 py-3.5'
               >
                 <FaRobot size={13} aria-hidden />

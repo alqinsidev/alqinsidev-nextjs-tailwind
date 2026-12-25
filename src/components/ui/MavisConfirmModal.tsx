@@ -2,11 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  FaArrowUpRightFromSquare,
-  FaRobot,
-  FaXmark,
-} from 'react-icons/fa6'
+import { FaArrowUpRightFromSquare, FaRobot, FaXmark } from 'react-icons/fa6'
 import { LINKS } from '@/lib/links'
 
 const MAVIS_HOST = new URL(LINKS.mavis).hostname
@@ -73,7 +69,7 @@ const MavisConfirmModal = () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('keydown', onKeyDown)
       const hasOtherDialog = Boolean(
-        document.querySelector('[role="dialog"]:not(#mavis-confirm-dialog)')
+        document.querySelector('[role="dialog"]:not(#mavis-confirm-dialog)'),
       )
       if (!hasOtherDialog) {
         document.body.style.overflow = ''
@@ -163,7 +159,10 @@ const MavisConfirmModal = () => {
                 target='_blank'
                 rel='noopener noreferrer'
                 data-mavis-confirmed='true'
-                onClick={close}
+                onClick={() => {
+                  window.dispatchEvent(new CustomEvent('mavis:launch'))
+                  close()
+                }}
                 className='pill-btn pill-btn-primary px-5 py-2.5'
               >
                 Open MAVIS
