@@ -1,4 +1,18 @@
-import { Project } from '@/domain/response'
+import { neon } from '@neondatabase/serverless'
+import { Asset, Project } from '@/domain/response'
+
+interface PortfolioProjectRow {
+  slug: string
+  name: string
+  summary: string
+  contribution: string
+  detail: string
+  category: 'ai' | 'backend' | 'fullstack' | null
+  tags: string[] | null
+  assets: Asset[] | null
+  demo_url: string | null
+  code_url: string | null
+}
 
 const AI_KEYWORDS = [
   'llm',
@@ -46,29 +60,50 @@ export function inferProjectCategory(
 }
 
 export async function getPortfolioProjects(): Promise<Project[]> {
-  const dbUrl = process.env.REALTIME_DB_URL
-  if (!dbUrl) return []
+  const dbUrl = process.env.DATABASE_URL
+  if (!dbUrl) {
+    console.error('DATABASE_URL is not set')
+    return []
+  }
 
   try {
-    const res = await fetch(`${dbUrl}/portfolio.json`, {
-      next: { revalidate: 300 },
+    const sql = neon(dbUrl)
+    const rows = (await sql`
+      SELECT
+        slug,
+        name,
+        summary,
+        contribution,
+        detail,
+        category,
+        tags,
+        assets,
+        demo_url,
+        code_url
+      FROM portfolio_projects
+      WHERE published = true
+      ORDER BY sort_order ASC, id ASC
+    `) as PortfolioProjectRow[]
+
+    return rows.map((row) => {
+      const project: Project = {
+        slug: row.slug || slugifyProject(row.name || 'project'),
+        name: row.name || 'Untitled Project',
+        summary: row.summary || '',
+        contribution: row.contribution || '',
+        detail: row.detail || '',
+        tags: Array.isArray(row.tags) ? row.tags : [],
+        assets: Array.isArray(row.assets) ? row.assets : [],
+        ...(row.demo_url ? { demoUrl: row.demo_url } : {}),
+        ...(row.code_url ? { codeUrl: row.code_url } : {}),
+        ...(row.category ? { category: row.category } : {}),
+      }
+
+      return {
+        ...project,
+        category: inferProjectCategory(project),
+      }
     })
-    if (!res.ok) return []
-
-    const data = await res.json()
-    if (!Array.isArray(data)) return []
-
-    return data.filter(Boolean).map((p: Project) => ({
-      ...p,
-      name: p.name || 'Untitled Project',
-      slug: p.slug || slugifyProject(p.name || 'project'),
-      assets: Array.isArray(p.assets) ? p.assets : [],
-      tags: Array.isArray(p.tags) ? p.tags : [],
-      summary: p.summary || '',
-      contribution: p.contribution || '',
-      detail: p.detail || '',
-      category: inferProjectCategory(p),
-    }))
   } catch (error) {
     console.error('Error fetching portfolio projects:', error)
     return []

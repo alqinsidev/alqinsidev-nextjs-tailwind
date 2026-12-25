@@ -81,7 +81,7 @@ const HomeHero = () => {
 
         <div className='w-full max-w-[300px] rounded-3xl border border-b-4 border-sky-200 border-b-sky-300 bg-white p-3.5 text-center sm:max-w-xs lg:max-w-[340px]'>
           <Image
-            src='https://firebasestorage.googleapis.com/v0/b/alqinsidev-project.appspot.com/o/static-assets%2Fjumbotron.webp?alt=media&token=0df711b5-a59e-47d0-9a25-962693c32850'
+            src='https://br-late-morning-a1jkb182.storage.c-1.ap-southeast-1.aws.neon.tech/alqinsidev/static-assets/jumbotron.webp'
             width={420}
             height={420}
             alt='Padlan Alqinsi, Full-Stack AI Engineer'

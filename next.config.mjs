@@ -19,8 +19,9 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'firebasestorage.googleapis.com',
+        hostname: '**.aws.neon.tech',
         port: '',
+        pathname: '/alqinsidev/**',
       },
       {
         protocol: 'https',

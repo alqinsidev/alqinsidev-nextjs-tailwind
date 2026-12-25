@@ -1504,6 +1504,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@neondatabase/serverless@^1.2.2":
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/@neondatabase/serverless/-/serverless-1.2.2.tgz#15816d1f8f36e7208f8351d6e1e4a280ae4f5f8a"
+  integrity sha512-Zkq+/V9o34IKntqe8c0JMjxQ+MLF/t695x4IXHMKchHk/rn8rqpC1oZ3qouh1UFMDr/nRlrCtSlcsaxTmeclJg==
+
 "@next/env@16.5.1":
   version "16.5.1"
   resolved "https://registry.yarnpkg.com/@next/env/-/env-16.5.1.tgz#9edf7ecbe6b48cd83c5601c5c7b09f45a00b4955"

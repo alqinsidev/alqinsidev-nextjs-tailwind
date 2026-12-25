@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal portfolio site (`alqinsidev.net`) for Padlan Alqinsi — Senior Full-Stack AI Engineer. Next.js 16 App Router + React 19 + TypeScript + Tailwind 3. Portfolio project data lives in Firebase Realtime Database (`/portfolio.json`) as the single source of truth, fetched server-side with 5-minute ISR (`revalidate = 300`). Interactive AI chat lives in the sibling app (`alqinsidev-mavis` at `https://mavis.alqinsidev.net`); `/playground` permanently redirects (`308`) there. No ORM, no tests, no CI.
+Personal portfolio site (`alqinsidev.net`) for Padlan Alqinsi — Senior Full-Stack AI Engineer. Next.js 16 App Router + React 19 + TypeScript + Tailwind 3. Portfolio project data lives in Neon Postgres (`alqinsidev` DB, `portfolio_projects` table) as the single source of truth, fetched server-side via `@neondatabase/serverless` with 5-minute ISR (`revalidate = 300`), and remote assets live in Neon Object Storage (`alqinsidev` public bucket). Interactive AI chat lives in the sibling app (`alqinsidev-mavis` at `https://mavis.alqinsidev.net`); `/playground` permanently redirects (`308`) there. No ORM, no tests, no CI.
 
 ## Commands
 
@@ -34,7 +34,7 @@ src/components/carousel/        project image carousel (handles full-bleed /imag
 src/components/ui/              Journey (serpentine desktop lg+ / vertical mobile timeline), SkillTile
 src/domain/response.ts          Project, Asset interfaces
 src/lib/links.ts                centralized external URLs (resume, mavis, linkedin, github, x, email)
-src/services/portfolio.ts       server-only Firebase RTDB loader, slugifyProject(), inferProjectCategory()
+src/services/portfolio.ts       server-only Neon Postgres loader (`portfolio_projects`), slugifyProject(), inferProjectCategory()
 public/images/                  local 4:3 showcase assets (portfolio-hero.jpg, steveai-showcase.jpg, sipgn-showcase.jpg, mavis-showcase.jpg)
 ```
 
@@ -43,8 +43,8 @@ Alias `@/*` → `src/*`.
 ## Rules for changes
 
 - Client components need `"use client"`. `src/services/portfolio.ts` and `src/app/api/*` must stay server-only.
-- Never expose `REALTIME_DB_URL` to the client. Only `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_CF_BEACON_TOKEN` are public.
-- Portfolio content lives in Firebase RTDB (`/portfolio.json`) as the single source of truth — do not hardcode project entries in code.
+- Never expose `DATABASE_URL` to the client. Only `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_CF_BEACON_TOKEN` are public.
+- Portfolio content lives in Neon Postgres (`portfolio_projects` table) as the single source of truth — do not hardcode project entries in code.
 - Keep `alternates: { canonical: './' }` in root `metadata` (never hardcode `<link rel='canonical'>` in `<head>`).
 - Keep `/playground` → `https://mavis.alqinsidev.net` `308` redirect in `next.config.mjs`.
 - New remote image hosts must be added to `images.remotePatterns` in `next.config.mjs`, or `next/image` throws.
@@ -54,18 +54,17 @@ Alias `@/*` → `src/*`.
 
 ## Known debt (leave alone unless asked)
 
-- `.env.example` still lists legacy `NEXT_PUBLIC_*` and Gemini names; runtime reads unprefixed `REALTIME_DB_URL` plus optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_CF_BEACON_TOKEN`.
 - Unused dependencies still in `package.json`: `@google/generative-ai`, `remark-breaks`, and `popmotion` (redundant alongside `framer-motion`).
 - `next.config.mjs` sets `images.dangerouslyAllowLocalIP: true`.
 - Several files fail `yarn format` check.
 
 ## Env
 
-| Name                          | Scope                                             |
-| ----------------------------- | ------------------------------------------------- |
-| `REALTIME_DB_URL`             | server, Firebase RTDB base URL, no trailing slash |
-| `NEXT_PUBLIC_GA_ID`           | public, optional                                  |
-| `NEXT_PUBLIC_CF_BEACON_TOKEN` | public, optional                                  |
+| Name                          | Scope                                                 |
+| ----------------------------- | ----------------------------------------------------- |
+| `DATABASE_URL`                | server, pooled Neon Postgres URL (`alqinsidev` DB)    |
+| `NEXT_PUBLIC_GA_ID`           | public, optional                                      |
+| `NEXT_PUBLIC_CF_BEACON_TOKEN` | public, optional                                      |
 
 `.env` and `.env*.local` are gitignored. Do not commit them.
 
