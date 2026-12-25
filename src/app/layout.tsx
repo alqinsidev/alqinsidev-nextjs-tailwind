@@ -6,6 +6,7 @@ import { MotionConfig } from 'framer-motion'
 import './globals.css'
 import Navbar from '@/components/navbar/navbar'
 import Footer from '@/components/footer/footer'
+import MavisConfirmModal from '@/components/ui/MavisConfirmModal'
 
 const montserrat = Montserrat({
   weight: ['400', '500', '600', '700', '800', '900'],
@@ -77,6 +78,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <Footer />
+          <MavisConfirmModal />
         </MotionConfig>
       </body>
     </html>
