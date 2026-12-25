@@ -13,6 +13,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@next/third-parties": "^16.4.5",
+    "baseline-browser-mapping": "^2.11.0",
     "framer-motion": "^12.35.0",
     "next": "^16.4.5",
     "react": "^19.2.4",
@@ -23,6 +24,8 @@
   },
   "resolutions": {
     "baseline-browser-mapping": "^2.11.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
     "mdast-util-to-hast": "^13.2.1",
     "source-map-js": "^1.2.2",
     "tailwindcss/postcss": "^8.5.23"
