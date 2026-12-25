@@ -54,7 +54,6 @@ Alias `@/*` → `src/*`.
 
 ## Known debt (leave alone unless asked)
 
-- Unused dependencies still in `package.json`: `@google/generative-ai`, `remark-breaks`, and `popmotion` (redundant alongside `framer-motion`).
 - `next.config.mjs` sets `images.dangerouslyAllowLocalIP: true`.
 - Several files fail `yarn format` check.
 

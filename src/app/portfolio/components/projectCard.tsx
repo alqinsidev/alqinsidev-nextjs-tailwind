@@ -26,8 +26,8 @@ const ProjectCard = ({
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   const projectAssetsUrls = (project.assets || []).map((a: Asset) => a.uri)
-  const demoHref = project.demoUrl ?? project.url ?? project.link
-  const codeHref = project.codeUrl ?? project.repo ?? project.github
+  const demoHref = project.demoUrl
+  const codeHref = project.codeUrl
   const hasUrlButton = Boolean(demoHref || codeHref)
 
   const [featured, ...restTags] = project.tags || []

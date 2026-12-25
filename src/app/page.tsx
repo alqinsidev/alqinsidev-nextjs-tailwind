@@ -171,7 +171,7 @@ export default async function Home() {
             <div className='mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8'>
               {featuredProjects.map((project) => {
                 const [leadTag, ...otherTags] = project.tags
-                const demoHref = project.demoUrl ?? project.url ?? project.link
+                const demoHref = project.demoUrl
                 const slug = project.slug || slugifyProject(project.name)
                 return (
                   <article

@@ -14,19 +14,9 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'alqinsidev.netlify.app',
-        port: '',
-      },
-      {
-        protocol: 'https',
         hostname: '**.aws.neon.tech',
         port: '',
         pathname: '/alqinsidev/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        port: '',
       },
       {
         protocol: 'https',

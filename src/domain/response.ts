@@ -14,9 +14,5 @@ export interface Project {
   detail: string
   demoUrl?: string
   codeUrl?: string
-  url?: string
-  link?: string
-  repo?: string
-  github?: string
   category?: 'ai' | 'backend' | 'fullstack'
 }
