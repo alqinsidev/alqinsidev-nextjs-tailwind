@@ -1,6 +1,6 @@
 export const LINKS = {
   resume:
-    'https://drive.google.com/file/d/1uHXgrtIN1T8qM_rhtzLQOjm2Slz_2x4_/view?usp=drive_link',
+    'https://drive.google.com/drive/u/0/folders/11rzrFhMdQ4QPtwvTpoWvpoDV9oEQXLCZ',
   mavis: 'https://mavis.alqinsidev.net',
   linkedin: 'https://linkedin.com/in/alqinsi',
   github: 'https://github.com/alqinsidev',
