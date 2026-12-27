@@ -1,5 +1,7 @@
+import { FaFileLines } from 'react-icons/fa6'
 import { getPortfolioProjects } from '@/services/portfolio'
 import PortfolioHeroVisual from '@/components/portfolio/PortfolioHeroVisual'
+import { LINKS } from '@/lib/links'
 import PortfolioList from './components/portfolioList'
 
 export const revalidate = 300
@@ -22,6 +24,26 @@ export default async function PortfolioPage() {
               AI assistants, high-traffic Go backends, and web and mobile apps I
               have built and shipped.
             </p>
+            <div className='mt-6 flex flex-wrap justify-center gap-2.5 md:justify-start'>
+              <a
+                href={LINKS.resume}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='pill-btn pill-btn-accent px-4 py-2.5'
+              >
+                <FaFileLines size={12} aria-hidden />
+                Resume (PDF)
+              </a>
+              <a
+                href={LINKS.portfolioPdf}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='pill-btn pill-btn-neutral px-4 py-2.5'
+              >
+                <FaFileLines size={12} aria-hidden />
+                Portfolio (PDF)
+              </a>
+            </div>
           </div>
           <div className='flex w-full justify-center md:w-5/12'>
             <PortfolioHeroVisual />

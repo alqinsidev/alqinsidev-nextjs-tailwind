@@ -161,6 +161,16 @@ const Navbar = () => {
                 <FaFileLines size={13} aria-hidden />
                 Resume (PDF)
               </a>
+              <a
+                href={LINKS.portfolioPdf}
+                target='_blank'
+                rel='noopener noreferrer'
+                onClick={() => setOpen(false)}
+                className='pill-btn pill-btn-neutral w-full py-3.5'
+              >
+                <FaFileLines size={13} aria-hidden />
+                Portfolio (PDF)
+              </a>
             </nav>
 
             <div className='mt-auto text-center font-mono text-xs font-medium text-gray-500'>

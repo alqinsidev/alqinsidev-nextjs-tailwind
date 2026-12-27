@@ -2,24 +2,18 @@
 
 import { useState } from 'react'
 import { Project } from '@/domain/response'
+import {
+  countByFilter,
+  FILTERS,
+  matchesFilter,
+  type FilterKey,
+} from '@/lib/portfolioFilters'
 import ProjectCard from './projectCard'
-
-type FilterKey = 'all' | 'ai' | 'backend' | 'fullstack'
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'All Projects' },
-  { key: 'ai', label: 'AI & LLM' },
-  { key: 'backend', label: 'Backend & Scale' },
-  { key: 'fullstack', label: 'Full-Stack & Mobile' },
-]
 
 export default function PortfolioList({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<FilterKey>('all')
 
-  const filtered =
-    filter === 'all'
-      ? projects
-      : projects.filter((p) => (p.category ?? 'backend') === filter)
+  const filtered = projects.filter((p) => matchesFilter(p, filter))
 
   const useHybridLayout = filter === 'all' && filtered.length > 2
   const featuredProjects = useHybridLayout ? filtered.slice(0, 2) : filtered
@@ -34,11 +28,7 @@ export default function PortfolioList({ projects }: { projects: Project[] }) {
       >
         {FILTERS.map((item) => {
           const active = filter === item.key
-          const count =
-            item.key === 'all'
-              ? projects.length
-              : projects.filter((p) => (p.category ?? 'backend') === item.key)
-                  .length
+          const count = countByFilter(projects, item.key)
           return (
             <button
               key={item.key}
