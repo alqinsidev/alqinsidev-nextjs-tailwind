@@ -78,10 +78,10 @@ Reserve tactile depth for the 20% of elements that carry primary interaction or 
 ## 6. Page Architecture
 
 - **Global Shell (`layout.tsx`, `navbar.tsx`, `footer.tsx`):**
-  - Sticky `h-20` white navbar (`border-b border-gray-200/80 bg-white/90 backdrop-blur-md`): two-tone `alqinsi dev` logo left; calm `Home`, `About`, `Portfolio`, `MAVIS AI`, `Land` links + yellow `.pill-btn-accent` `Resume` pill right. Full-screen `bg-sky-50` accessible mobile drawer (`Escape` close, scroll lock, focus restoration).
+  - Sticky `h-20` white navbar (`border-b border-gray-200/80 bg-white/90 backdrop-blur-md`): two-tone `alqinsi dev` logo left; calm `Home`, `About`, `Portfolio`, `MAVIS AI` links + yellow `.pill-btn-accent` `Resume` pill right. Full-screen `bg-sky-50` accessible mobile drawer (`Escape` close, scroll lock, focus restoration).
   - Horizontal split `bg-gray-800` footer (name, role, email left; tactile social icon tiles + copyright right). No floating `ResumeFab`.
 - **Home (`/`):**
-  1. `HomeHero` (`bg-sky-50`): `Senior Full-Stack AI Engineer` pill, headline, concrete proof paragraph, primary `View Projects →` pill and secondary `Ask My AI (MAVIS)` and `Explore Land` pills, inline LinkedIn/GitHub/Email links, framed portrait card (`Bandung, Indonesia · Remote / Onsite`).
+  1. `HomeHero` (`bg-sky-50`): `Senior Full-Stack AI Engineer` pill, headline, concrete proof paragraph, 2 pill CTAs (`View Projects →`, `Ask My AI (MAVIS)`), inline LinkedIn/GitHub/Email links, framed portrait card (`Bandung, Indonesia · Remote / Onsite`).
   2. Impact Metrics Strip (`bg-white`): borderless 4-column typographic strip (`600K+`, `2M+`, `17K`, `7+`) with `lg:divide-x`.
   3. Across the Stack (`bg-yellow-50/70`): 3 equal tactile pillar cards (`AI & RAG Systems`, `Backend Services`, `Web & Mobile Apps`).
   4. Recent Work (`bg-white`): top 3 projects from Firebase RTDB (`SteveAI`, `SIPGN`, `JABAR AI`), uniform heights (`line-clamp-3`), up to 3 muted mono tags, deep-linked `/portfolio#<slug>` links.
@@ -106,10 +106,3 @@ All custom portfolio visuals (`portfolio-hero.jpg`, `steveai-showcase.jpg`, `sip
 - 4:3 landscape, 2.5D clean tactile product aesthetic (Duolingo meets Linear).
 - Uniform `#F0F9FF` (`bg-sky-50`) background edge-to-edge so `object-contain` blends seamlessly without borders or cropping.
 - Only `#FFFFFF` cards, `#0EA5E9`/`#38BDF8` sky connectors, `#FDE047`/`#FACC15` yellow accents, soft slate shadows, and **zero text or numbers**.
-
-## 8. Connected spatial portfolio
-
-[Alqinsi Land](https://land.alqinsidev.net) is the interactive edition, sharing this visual language.
-For known portfolio projects, cards expose a quiet **Explore in 3D** link using the verified slug-to-project-ID mapping in `src/lib/land-links.ts`.
-The 2D portfolio remains the canonical accessible route and its content remains sourced from Neon; unknown projects have no invalid 3D link.
-Land links open separately and preserve the portfolio session. The spatial client uses its own [HUD guide](https://github.com/alqinsidev/alqinsi-land/blob/main/DESIGN.md) with the same palette, fonts and tactile rule.

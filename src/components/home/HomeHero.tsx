@@ -51,16 +51,6 @@ const HomeHero = () => {
             >
               Ask My AI (MAVIS)
             </a>
-            <a
-              href={LINKS.land}
-              target='_blank'
-              rel='noopener noreferrer'
-              data-mavis-explain='Explore Padlan’s projects as MAVIS in a 3D world.'
-              className='pill-btn pill-btn-secondary px-6 py-3.5'
-            >
-              Explore Land
-              <FaArrowRight size={12} aria-hidden />
-            </a>
           </div>
 
           <div className='mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-gray-500 lg:justify-start'>
