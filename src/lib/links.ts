@@ -4,7 +4,6 @@ export const LINKS = {
   portfolioPdf:
     'https://drive.google.com/file/d/15V3k1FunCqp-bPpS1dg6rrVksvgPTeZb/view',
   mavis: 'https://mavis.alqinsidev.net',
-  land: 'https://land.alqinsidev.net',
   linkedin: 'https://linkedin.com/in/alqinsi',
   github: 'https://github.com/alqinsidev',
   x: 'https://x.com/padlanalqinsi',

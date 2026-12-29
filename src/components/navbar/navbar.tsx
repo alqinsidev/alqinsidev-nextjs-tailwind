@@ -18,7 +18,6 @@ const url: UrlLink[] = [
   { url: '/about', label: 'About' },
   { url: '/portfolio', label: 'Portfolio' },
   { url: LINKS.mavis, label: 'MAVIS AI', target: '_blank' },
-  { url: LINKS.land, label: 'Land', target: '_blank' },
 ]
 
 const Navbar = () => {
