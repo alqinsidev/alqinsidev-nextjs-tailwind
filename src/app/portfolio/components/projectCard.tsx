@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import React, { useState } from 'react'
 import { FaArrowUpRightFromSquare, FaCode, FaLayerGroup } from 'react-icons/fa6'
 import ProjectDetailModal from './projectDetailModal'
+import { landProjectLink } from '@/lib/land-links'
 
 const fadeIn = {
   initial: { opacity: 0, y: 12 },
@@ -37,6 +38,8 @@ const ProjectCard = ({
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '')
+
+  const landHref = landProjectLink(anchorId)
 
   const open = () => setIsModalOpen(true)
   const close = () => setIsModalOpen(false)
@@ -154,6 +157,11 @@ const ProjectCard = ({
                   >
                     Case Study
                   </button>
+                  {landHref && (
+                    <a href={landHref} target='_blank' rel='noopener noreferrer' className='inline-flex items-center gap-1.5 py-3 text-xs font-bold text-sky-700 hover:underline focus-visible:outline-sky-700'>
+                      Explore in 3D <FaArrowUpRightFromSquare size={10} aria-hidden />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -249,6 +257,11 @@ const ProjectCard = ({
                 >
                   Read Case Study
                 </button>
+                {landHref && (
+                  <a href={landHref} target='_blank' rel='noopener noreferrer' className='inline-flex items-center gap-1.5 py-3 text-sm font-bold text-sky-700 hover:underline focus-visible:outline-sky-700'>
+                    Explore in 3D <FaArrowUpRightFromSquare size={11} aria-hidden />
+                  </a>
+                )}
               </div>
             </div>
 
